@@ -1,4 +1,5 @@
 import { useState, type CSSProperties, type ReactNode } from "react"
+import { CheckCircle2 } from "lucide-react"
 
 import type { SessionView } from "@/api/client"
 import { AppSidebar, type PanelId } from "@/components/app/AppSidebar"
@@ -9,6 +10,7 @@ import {
 import { MobileBottomNav } from "@/components/app/MobileBottomNav"
 import { SiteHeader } from "@/components/app/SiteHeader"
 import { WorkflowStepper } from "@/components/app/WorkflowStepper"
+import { Alert, AlertDescription } from "@/components/ui/alert"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import type { AuthUser } from "@/lib/auth"
 import { getStageProgress, STAGES } from "@/lib/stages"
@@ -44,6 +46,7 @@ export function AppShell({
 }: AppShellProps) {
   const [picked, setPicked] = useState<PanelId | null>(null)
   const [dialogAction, setDialogAction] = useState<ConfirmAction | null>(null)
+  const [sessionEnded, setSessionEnded] = useState(false)
 
   const progress = getStageProgress(session?.state)
   const activePanel: PanelId =
@@ -57,6 +60,7 @@ export function AppShell({
     if (action === "end_session") {
       await onEndSession()
       setPicked(null)
+      setSessionEnded(true)
       return
     }
     if (action === "sign_out") {
@@ -110,6 +114,17 @@ export function AppShell({
           </section>
 
           {topAlert}
+
+          {/* Pesan hilang sendiri begitu sesi baru dibuat (unggah CV berikutnya). */}
+          {sessionEnded && !session && (
+            <Alert role="status" className="border-primary/20 bg-secondary">
+              <CheckCircle2 className="text-primary" aria-hidden="true" />
+              <AlertDescription className="text-foreground">
+                Sesi analisis sudah diakhiri. CV, hasil analisis, dan
+                rekomendasinya sudah dihapus.
+              </AlertDescription>
+            </Alert>
+          )}
 
           <div className="hidden md:block">
             <WorkflowStepper

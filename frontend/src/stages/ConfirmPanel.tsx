@@ -1,6 +1,12 @@
 import { useState } from "react"
 import { useMutation } from "@tanstack/react-query"
-import { AlertCircle, FileSearch, LoaderCircle, Plus } from "lucide-react"
+import {
+  AlertCircle,
+  FileSearch,
+  LoaderCircle,
+  Plus,
+  Undo2,
+} from "lucide-react"
 
 import type {
   CvConfirmationRequest,
@@ -44,6 +50,11 @@ export function ConfirmPanel({
   const [facts, setFacts] = useState<CvFact[]>(() => profile.facts)
   const [removedFactIds, setRemovedFactIds] = useState<string[]>([])
   const [editing, setEditing] = useState<CvFact | "new" | null>(null)
+  // ponytail: hanya penghapusan terakhir yang bisa diurungkan; poin lama tetap bisa dikembalikan dengan pindah tahap sebelum disimpan.
+  const [lastRemoved, setLastRemoved] = useState<{
+    fact: CvFact
+    index: number
+  } | null>(null)
 
   const mutation = useMutation({
     mutationFn: onConfirm,
@@ -85,12 +96,23 @@ export function ConfirmPanel({
   }
 
   function handleRemoveFact(factId: string) {
+    const index = facts.findIndex((item) => item.fact_id === factId)
+    if (index === -1) return
+    setLastRemoved({ fact: facts[index], index })
     setFacts((prev) => prev.filter((item) => item.fact_id !== factId))
     if (originalFactById.has(factId)) {
       setRemovedFactIds((prev) =>
         prev.includes(factId) ? prev : [...prev, factId]
       )
     }
+  }
+
+  function handleUndoRemove() {
+    if (!lastRemoved) return
+    const { fact, index } = lastRemoved
+    setFacts((prev) => [...prev.slice(0, index), fact, ...prev.slice(index)])
+    setRemovedFactIds((prev) => prev.filter((id) => id !== fact.fact_id))
+    setLastRemoved(null)
   }
 
   function handleConfirm() {
@@ -131,6 +153,30 @@ export function ConfirmPanel({
       description={stage.description}
     >
       <div className="space-y-6">
+        {lastRemoved && (
+          // key memaksa mount ulang supaya fokus pindah ke Urungkan di setiap penghapusan.
+          <div
+            key={lastRemoved.fact.fact_id}
+            role="status"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-secondary px-4 py-3"
+          >
+            <p className="line-clamp-2 min-w-0 flex-1 text-sm break-words text-foreground">
+              Poin “{lastRemoved.fact.text}” dihapus.
+            </p>
+            <Button
+              type="button"
+              variant="outline"
+              autoFocus
+              disabled={mutation.isPending}
+              onClick={handleUndoRemove}
+              className="h-11 rounded-xl md:h-8"
+            >
+              <Undo2 className="size-4" aria-hidden="true" />
+              Urungkan
+            </Button>
+          </div>
+        )}
+
         {facts.length > 0 ? (
           <>
             <div className="flex flex-wrap items-center justify-between gap-3">

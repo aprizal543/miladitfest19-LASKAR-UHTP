@@ -25,10 +25,11 @@ const JD_PLACEHOLDER = `Contoh:
 const characterCountFormatter = new Intl.NumberFormat("id-ID")
 
 export type TargetPanelProps = {
+  hasAnalysis: boolean
   onSubmit: (body: AnalysisRequest) => Promise<void>
 }
 
-export function TargetPanel({ onSubmit }: TargetPanelProps) {
+export function TargetPanel({ hasAnalysis, onSubmit }: TargetPanelProps) {
   const stage = STAGES[2]
   const titleId = useId()
   const titleErrorId = useId()
@@ -143,6 +144,13 @@ export function TargetPanel({ onSubmit }: TargetPanelProps) {
             <AlertCircle aria-hidden="true" />
             <AlertDescription>{mutation.error.message}</AlertDescription>
           </Alert>
+        )}
+
+        {hasAnalysis && (
+          <p className="text-sm text-muted-foreground">
+            Sesi ini sudah punya hasil analisis. Memulai analisis baru akan
+            mengganti hasil analisis dan rekomendasi sebelumnya.
+          </p>
         )}
 
         <div>

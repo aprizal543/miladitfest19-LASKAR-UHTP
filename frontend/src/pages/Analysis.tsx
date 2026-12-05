@@ -169,6 +169,7 @@ export function Analysis() {
     if (panel === 3) {
       return (
         <TargetPanel
+          hasAnalysis={!!session?.analysis}
           onSubmit={async (body) => {
             await analysis.startAnalysis(body)
             selectPanel(4)

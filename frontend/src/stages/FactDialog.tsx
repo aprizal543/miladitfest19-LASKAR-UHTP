@@ -125,11 +125,11 @@ export function FactDialog({
               type="button"
               variant="outline"
               onClick={() => onOpenChange(false)}
-              className="min-h-11 rounded-xl px-4"
+              className="h-11 rounded-xl px-5 font-semibold"
             >
               Batal
             </Button>
-            <Button type="submit" className="min-h-11 rounded-xl px-4">
+            <Button type="submit" className="h-11 rounded-xl px-5 font-semibold">
               Simpan
             </Button>
           </DialogFooter>

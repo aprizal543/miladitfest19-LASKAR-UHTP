@@ -105,11 +105,17 @@ export function ConfirmDialog({
           )}
 
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={isProcessing}>Batal</AlertDialogCancel>
+            <AlertDialogCancel
+              disabled={isProcessing}
+              className="h-11 rounded-xl px-5 font-semibold"
+            >
+              Batal
+            </AlertDialogCancel>
             <AlertDialogAction
               variant={copy.variant}
               disabled={isProcessing}
               onClick={handleConfirm}
+              className="h-11 rounded-xl px-5 font-semibold"
             >
               {isProcessing ? "Memproses..." : copy.confirmLabel}
             </AlertDialogAction>

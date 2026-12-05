@@ -166,7 +166,8 @@ export function RecommendationDialog({
                 <Button
                   type="button"
                   variant="outline"
-                  className="rounded-xl"
+                  size="lg"
+                  className="h-11 rounded-xl px-5 font-semibold"
                   disabled={isPending}
                 >
                   Batal

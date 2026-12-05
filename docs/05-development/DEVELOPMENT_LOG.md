@@ -24,3 +24,12 @@
 - **Kesiapan merge (2026-12-05 11:01 WIB):** seluruh perubahan remote tetap dipertahankan. Direktori `frontend/node_modules` belum tersedia; build/lint tidak dijalankan dan dependency tidak dipasang. Pemeriksaan ini hanya mengubah dokumentasi.
 - **Kendala:** sinkronisasi selesai; push checkpoint H1.1 menunggu fetch final dan commit merge.
 - **Tahap berikutnya:** push aturan H1.1 ke `main`, lalu lanjutkan inventaris environment dan discovery skills.
+
+## FE1 - Scaffold frontend dan landing page
+
+- **ID:** FE1; **waktu:** 2026-12-05 10.51-11.04 WIB; **pengembang:** Khairul dengan bantuan AI agent (Claude sebagai perencana dan reviewer, agy/Gemini sebagai pelaksana); **modul:** `frontend/`.
+- **Perubahan:** scaffold Vite, React, TypeScript, Tailwind CSS v4, dan shadcn/ui (Radix, preset Nova) dengan komponen `button`, `card`, `badge`, `separator` (`31fb097`). Token Swiss Light Precision dari `DESIGN_SYSTEM.md`, font Plus Jakarta Sans, dan landing page enam section (header, hero, fitur, lima tahap, CTA akhir, footer) mengikuti desain Figma tim (`c19e3a4`). Tombol CTA sementara menuju `/analisis`.
+- **Penyesuaian terhadap Figma:** bagian pencarian dan kategori lowongan, pratinjau berisi skor kesiapan kerja, tombol Daftar/Masuk terpisah, serta tautan ke halaman yang belum ada tidak dibangun karena berada di luar scope MVP atau bertentangan dengan larangan skor dan klaim tanpa dasar. Warna mengikuti token dokumentasi; ilustrasi hasil diberi label "Contoh".
+- **Pemeriksaan aktual:** `npm run build` lulus; `npm run lint` lulus tanpa error; tidak ada warna hex di luar `src/index.css`. Tampilan di browser desktop dan lebar 375 px belum diperiksa.
+- **Kendala:** logo PNG dari Figma masih berukuran besar (sekitar 340 KB dan 170 KB).
+- **Tahap berikutnya:** pemeriksaan tampilan landing; AppShell, antarmuka login Google, dan lapisan data mode fixture sintetis.

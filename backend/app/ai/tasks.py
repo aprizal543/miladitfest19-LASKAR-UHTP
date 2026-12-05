@@ -1,18 +1,20 @@
 """Three bounded LLM tasks with strict internal validation and source checks."""
 
+import hashlib
 import json
 import re
 from dataclasses import dataclass
 from typing import Literal, Protocol
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from app.parsers.documents import EvidenceBlock
 
 
 class AIValidationError(ValueError):
-    def __init__(self, code: str):
+    def __init__(self, code: str, *, field_errors: tuple[tuple[str, str], ...] = ()):
         self.code = code
+        self.field_errors = field_errors
         super().__init__(code)
 
 
@@ -90,7 +92,7 @@ class MappingCandidate:
     status: Literal["uncertain"] = "uncertain"
 
 
-def _schema(array_name: str, fields: list[str]) -> dict:
+def _schema(array_name: str, fields: dict[str, dict]) -> dict:
     return {
         "type": "object",
         "properties": {
@@ -98,37 +100,117 @@ def _schema(array_name: str, fields: list[str]) -> dict:
                 "type": "array",
                 "items": {
                     "type": "object",
-                    "properties": {name: {"type": "string"} for name in fields},
-                    "required": fields,
+                    "properties": fields,
+                    "required": list(fields),
+                    "additionalProperties": False,
                 },
             }
         },
         "required": [array_name],
+        "additionalProperties": False,
     }
 
 
-CV_SCHEMA = _schema("facts", ["category", "value", "evidence_id", "quote"])
-JOB_SCHEMA = _schema(
-    "requirements", ["label", "importance", "group_id", "group_logic", "evidence_id", "quote"]
+CV_SCHEMA = _schema(
+    "facts",
+    {
+        "category": {
+            "type": "string",
+            "enum": ["education", "skill", "experience", "project", "certification", "other"],
+        },
+        "value": {"type": "string"},
+        "evidence_id": {"type": "string"},
+        "quote": {"type": "string"},
+    },
 )
-MAP_SCHEMA = _schema("links", ["requirement_id", "fact_id", "evidence_id", "quote", "suggestion"])
+JOB_SCHEMA = _schema(
+    "requirements",
+    {
+        "label": {"type": "string"},
+        "importance": {"type": "string", "enum": ["required", "preferred", "unspecified"]},
+        "group_id": {"type": "string"},
+        "group_logic": {"type": "string", "enum": ["NONE", "AND", "OR"]},
+        "evidence_id": {"type": "string"},
+        "quote": {"type": "string"},
+    },
+)
+MAP_SCHEMA = _schema(
+    "links",
+    {
+        "requirement_id": {"type": "string"},
+        "fact_id": {"type": "string"},
+        "evidence_id": {"type": "string"},
+        "quote": {"type": "string"},
+        "suggestion": {"type": "string"},
+    },
+)
 
 
-def _parse(text: str, model: type[StrictModel]):
+def schema_fingerprint(schema: dict) -> str:
+    encoded = json.dumps(schema, sort_keys=True, separators=(",", ":")).encode()
+    return hashlib.sha256(encoded).hexdigest()[:16]
+
+
+def _record_validation(
+    adapter: Adapter,
+    *,
+    task: str,
+    json_parse: str,
+    domain_validation: str,
+    field_errors: tuple[tuple[str, str], ...] = (),
+    evidence_validation: str = "not_run",
+    semantic_validation: str = "not_run",
+) -> None:
+    recorder = getattr(adapter, "record_validation", None)
+    if recorder is not None:
+        recorder(
+            task=task,
+            json_parse=json_parse,
+            domain_validation=domain_validation,
+            field_errors=field_errors,
+            evidence_validation=evidence_validation,
+            semantic_validation=semantic_validation,
+        )
+
+
+def _parse(adapter: Adapter, task: str, text: str, model: type[StrictModel]):
     try:
         raw = json.loads(text)
     except json.JSONDecodeError as exc:
+        _record_validation(adapter, task=task, json_parse="invalid", domain_validation="not_run")
         raise AIValidationError("invalid_json") from exc
     try:
-        return model.model_validate(raw)
-    except ValueError as exc:
-        raise AIValidationError("domain_validation") from exc
+        parsed = model.model_validate(raw)
+    except ValidationError as exc:
+        safe_errors = tuple(
+            (".".join(str(part) for part in item["loc"]), item["type"])
+            for item in exc.errors(include_input=False, include_context=False, include_url=False)
+        )
+        _record_validation(
+            adapter,
+            task=task,
+            json_parse="valid",
+            domain_validation="invalid",
+            field_errors=safe_errors,
+        )
+        raise AIValidationError("domain_validation", field_errors=safe_errors) from exc
+    _record_validation(adapter, task=task, json_parse="valid", domain_validation="valid")
+    return parsed
 
 
 def _source_check(evidence_id: str, quote: str, blocks: list[EvidenceBlock]) -> None:
     block = next((item for item in blocks if item.evidence_id == evidence_id), None)
     if block is None or " ".join(quote.split()) not in " ".join(block.text.split()):
         raise AIValidationError("invalid_evidence")
+
+
+def _is_explicitly_excluded(quote: str) -> bool:
+    patterns = (
+        r"\b(?:tidak|bukan)\s+(?:diwajibkan|diperlukan|persyaratan)\b",
+        r"\b(?:diwajibkan|diperlukan)\s+(?:tidak|bukan)\b",
+        r"\b(?:not\s+required|not\s+mandatory|not\s+necessary|not\s+a\s+requirement|no\s+need\s+for)\b",
+    )
+    return any(re.search(pattern, quote, flags=re.IGNORECASE) for pattern in patterns)
 
 
 def _prompt(task: str, blocks: list[EvidenceBlock], extra: dict | None = None) -> str:
@@ -145,48 +227,151 @@ def _prompt(task: str, blocks: list[EvidenceBlock], extra: dict | None = None) -
 
 
 async def extract_cv(adapter: Adapter, blocks: list[EvidenceBlock]) -> tuple[Fact, ...]:
+    prompt = (
+        "Ekstraksi informasi CV. Setiap skill harus menjadi tepat satu fakta terpisah. "
+        "category wajib tepat salah satu: education, skill, experience, project, "
+        "certification, other. Semua property schema wajib berupa string, bukan null. "
+        "Gunakan hanya evidence_id yang diberikan dan quote persis dari sumber. "
+        "Pertahankan tanggal serta rentang tahun. "
+        "Jangan menyimpulkan kelulusan dari rentang tahun. "
+        "Jangan mengarang keahlian, pengalaman, sertifikasi, proficiency, tanggung jawab, "
+        "atau pencapaian. Jangan menggabungkan beberapa skill dalam satu fakta. "
+        "Jangan menambahkan property di luar schema."
+        + json.dumps(
+            {"source": [{"id": b.evidence_id, "text": b.text} for b in blocks]}, ensure_ascii=False
+        )
+    )
     response = _parse(
-        await adapter.generate("cv_extraction", _prompt("Ekstraksi CV", blocks), CV_SCHEMA),
+        adapter,
+        "cv_extraction",
+        await adapter.generate("cv_extraction", prompt, CV_SCHEMA),
         FactResponse,
     )
     result = []
     seen = set()
     for item in response.facts:
-        _source_check(item.evidence_id, item.quote, blocks)
+        try:
+            _source_check(item.evidence_id, item.quote, blocks)
+        except AIValidationError:
+            _record_validation(
+                adapter,
+                task="cv_extraction",
+                json_parse="valid",
+                domain_validation="valid",
+                evidence_validation="invalid",
+            )
+            raise
         if item.category == "skill" and re.search(r"[,;]", item.value):
+            _record_validation(
+                adapter,
+                task="cv_extraction",
+                json_parse="valid",
+                domain_validation="invalid",
+                field_errors=(("facts.value", "multiple_skills_in_fact"),),
+            )
             raise AIValidationError("multiple_skills_in_fact")
         key = (item.category, item.value.casefold(), item.evidence_id)
         if key in seen:
+            _record_validation(
+                adapter,
+                task="cv_extraction",
+                json_parse="valid",
+                domain_validation="invalid",
+                field_errors=(("facts", "duplicate_fact"),),
+            )
             raise AIValidationError("duplicate_fact")
         seen.add(key)
         result.append(
             Fact(f"f{len(result) + 1}", item.category, item.value, item.evidence_id, item.quote)
         )
+    _record_validation(
+        adapter,
+        task="cv_extraction",
+        json_parse="valid",
+        domain_validation="valid",
+        evidence_validation="valid",
+    )
     return tuple(result)
 
 
 async def extract_job(
     adapter: Adapter, blocks: list[EvidenceBlock], *, target_title: str | None = None
 ) -> tuple[Requirement, ...]:
+    prompt = (
+        "Ekstrak hanya persyaratan yang benar-benar dinyatakan dalam deskripsi pekerjaan. "
+        "Judul jabatan hanya konteks dan bukan sumber persyaratan. importance wajib tepat "
+        "required, preferred, atau unspecified; jangan menaikkan preferred menjadi required. "
+        "group_logic wajib tepat NONE, AND, atau OR. Untuk NONE, group_id wajib string kosong. "
+        "Untuk AND/OR, gunakan group_id tidak kosong yang sama hanya bagi anggota kelompok "
+        "alternatif/kombinasi yang memang dinyatakan; setiap kelompok minimal dua anggota "
+        "dengan group_logic dan importance konsisten. Pertahankan alternatif OR. Jangan "
+        "menggabungkan skill berbeda, menyimpulkan proficiency, atau menghasilkan requirement "
+        "dari judul saja. Kutipan wajib persis dari JD. Abaikan pernyataan yang secara eksplisit "
+        "menyangkal atau mengecualikan suatu persyaratan. Semua string wajib terisi sesuai schema; "
+        "jangan mengembalikan null atau property tambahan."
+        + json.dumps(
+            {
+                "source": [{"id": b.evidence_id, "text": b.text} for b in blocks],
+                "context": {"target_title": target_title} if target_title else {},
+            },
+            ensure_ascii=False,
+        )
+    )
     response = _parse(
-        await adapter.generate(
-            "job_extraction",
-            _prompt(
-                "Ekstraksi JD. Jabatan hanya konteks; requirement harus bersumber dari JD.",
-                blocks,
-                {"target_title": target_title} if target_title else None,
-            ),
-            JOB_SCHEMA,
-        ),
+        adapter,
+        "job_extraction",
+        await adapter.generate("job_extraction", prompt, JOB_SCHEMA),
         RequirementResponse,
     )
     result = []
+    seen: set[str] = set()
+    groups: dict[str, list[ProposedRequirement]] = {}
     for item in response.requirements:
-        _source_check(item.evidence_id, item.quote, blocks)
+        try:
+            _source_check(item.evidence_id, item.quote, blocks)
+        except AIValidationError:
+            _record_validation(
+                adapter,
+                task="job_extraction",
+                json_parse="valid",
+                domain_validation="valid",
+                evidence_validation="invalid",
+            )
+            raise
+        if _is_explicitly_excluded(item.quote):
+            _record_validation(
+                adapter,
+                task="job_extraction",
+                json_parse="valid",
+                domain_validation="valid",
+                evidence_validation="valid",
+                semantic_validation="explicitly_excluded_requirement",
+            )
+            raise AIValidationError("negated_requirement")
         if (item.group_logic != "NONE" and not item.group_id) or (
             item.group_logic == "NONE" and item.group_id
         ):
+            _record_validation(
+                adapter,
+                task="job_extraction",
+                json_parse="valid",
+                domain_validation="invalid",
+                field_errors=(("requirements.group_id", "invalid_group"),),
+            )
             raise AIValidationError("invalid_group")
+        label_key = " ".join(item.label.split()).casefold()
+        if label_key in seen:
+            _record_validation(
+                adapter,
+                task="job_extraction",
+                json_parse="valid",
+                domain_validation="invalid",
+                field_errors=(("requirements.label", "duplicate_requirement"),),
+            )
+            raise AIValidationError("duplicate_requirement")
+        seen.add(label_key)
+        if item.group_logic != "NONE":
+            groups.setdefault(item.group_id, []).append(item)
         result.append(
             Requirement(
                 f"r{len(result) + 1}",
@@ -198,6 +383,27 @@ async def extract_job(
                 item.quote,
             )
         )
+    for members in groups.values():
+        if (
+            len(members) < 2
+            or len({member.group_logic for member in members}) != 1
+            or len({member.importance for member in members}) != 1
+        ):
+            _record_validation(
+                adapter,
+                task="job_extraction",
+                json_parse="valid",
+                domain_validation="invalid",
+                field_errors=(("requirements.group_id", "inconsistent_group"),),
+            )
+            raise AIValidationError("inconsistent_group")
+    _record_validation(
+        adapter,
+        task="job_extraction",
+        json_parse="valid",
+        domain_validation="valid",
+        evidence_validation="valid",
+    )
     return tuple(result)
 
 
@@ -212,6 +418,8 @@ async def map_evidence(
         "requirements": [{"id": req.requirement_id, "label": req.label} for req in requirements],
     }
     response = _parse(
+        adapter,
+        "evidence_mapping",
         await adapter.generate(
             "evidence_mapping", _prompt("Pemetaan bukti", blocks, context), MAP_SCHEMA
         ),
@@ -227,14 +435,49 @@ async def map_evidence(
             or item.requirement_id not in req_ids
             or item.evidence_id != fact.evidence_id
         ):
+            _record_validation(
+                adapter,
+                task="evidence_mapping",
+                json_parse="valid",
+                domain_validation="valid",
+                evidence_validation="invalid",
+                semantic_validation="invalid_reference",
+            )
             raise AIValidationError("invalid_reference")
-        _source_check(item.evidence_id, item.quote, blocks)
+        try:
+            _source_check(item.evidence_id, item.quote, blocks)
+        except AIValidationError:
+            _record_validation(
+                adapter,
+                task="evidence_mapping",
+                json_parse="valid",
+                domain_validation="valid",
+                evidence_validation="invalid",
+                semantic_validation="not_run",
+            )
+            raise
         existing_numbers = set(re.findall(r"\d+", fact.value + " " + fact.quote))
         if not set(re.findall(r"\d+", item.suggestion)).issubset(existing_numbers):
+            _record_validation(
+                adapter,
+                task="evidence_mapping",
+                json_parse="valid",
+                domain_validation="valid",
+                evidence_validation="valid",
+                semantic_validation="unsupported_claim",
+            )
             raise AIValidationError("unsupported_claim")
         result.append(
             MappingCandidate(
                 item.requirement_id, item.fact_id, item.evidence_id, item.quote, item.suggestion
             )
         )
+    _record_validation(
+        adapter,
+        task="evidence_mapping",
+        json_parse="valid",
+        domain_validation="valid",
+        evidence_validation="valid",
+        semantic_validation="candidate_only",
+    )
     return tuple(result)

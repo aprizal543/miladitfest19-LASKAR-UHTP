@@ -102,8 +102,9 @@ function useBetterAuth(): AuthState {
           () =>
             authClient.signIn.social({
               provider: "google",
-              callbackURL: "/analisis",
-              errorCallbackURL: "/analisis",
+              // Absolut: callback Google mendarat di origin auth-service, URL relatif akan ikut ke sana.
+              callbackURL: `${window.location.origin}/analisis`,
+              errorCallbackURL: `${window.location.origin}/analisis`,
             }),
           OAUTH_ERROR
         )

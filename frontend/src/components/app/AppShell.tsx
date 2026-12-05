@@ -7,6 +7,7 @@ import {
   type ConfirmAction,
 } from "@/components/app/ConfirmDialog"
 import { FixtureBanner } from "@/components/app/FixtureBanner"
+import { MobileBottomNav } from "@/components/app/MobileBottomNav"
 import { SiteHeader } from "@/components/app/SiteHeader"
 import { WorkflowStepper } from "@/components/app/WorkflowStepper"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
@@ -90,7 +91,7 @@ export function AppShell({
         />
         <FixtureBanner />
 
-        <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-6 px-4 py-8 sm:px-6 lg:px-12">
+        <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-6 px-4 pt-8 pb-28 sm:px-6 md:pb-8 lg:px-12">
           <section className="border-b border-border pb-8">
             <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
               <span
@@ -110,17 +111,26 @@ export function AppShell({
 
           {topAlert}
 
-          <WorkflowStepper
-            current={progress.current}
-            unlocked={progress.unlocked}
-            activePanel={activePanel}
-            onSelect={setPicked}
-          />
+          <div className="hidden md:block">
+            <WorkflowStepper
+              current={progress.current}
+              unlocked={progress.unlocked}
+              activePanel={activePanel}
+              onSelect={setPicked}
+            />
+          </div>
 
           <section aria-label={getPanelTitle(activePanel)}>
             {renderPanel(activePanel, setPicked)}
           </section>
         </div>
+
+        <MobileBottomNav
+          current={progress.current}
+          unlocked={progress.unlocked}
+          activePanel={activePanel}
+          onSelect={setPicked}
+        />
       </SidebarInset>
 
       <ConfirmDialog

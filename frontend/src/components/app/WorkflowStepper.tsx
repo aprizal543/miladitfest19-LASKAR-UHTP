@@ -18,9 +18,6 @@ export function WorkflowStepper({
   activePanel,
   onSelect,
 }: WorkflowStepperProps) {
-  const activeStage =
-    STAGES[(activePanel === "privacy" ? current : activePanel) - 1]
-
   return (
     <Card className="rounded-2xl shadow-sm ring-foreground/5">
       <CardContent>
@@ -82,10 +79,9 @@ export function WorkflowStepper({
                       )}
                     </span>
 
-                    <span className="sr-only sm:hidden">{stage.shortLabel}</span>
                     <span
                       className={cn(
-                        "mt-2 hidden text-xs font-semibold transition-colors sm:block",
+                        "mt-2 text-xs font-semibold transition-colors",
                         isLocked
                           ? "text-muted-foreground"
                           : "text-foreground group-hover:text-primary"
@@ -99,10 +95,6 @@ export function WorkflowStepper({
               )
             })}
           </ol>
-
-          <p className="mt-3 text-center text-xs font-semibold text-foreground sm:hidden">
-            Langkah {activeStage.code}: {activeStage.title}
-          </p>
         </nav>
       </CardContent>
     </Card>

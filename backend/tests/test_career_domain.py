@@ -1,5 +1,7 @@
 from datetime import UTC, datetime, timedelta
 
+import pytest
+
 from app.domain.career import (
     build_learning_needs,
     build_priorities,
@@ -270,3 +272,55 @@ def test_course_matching_one_or_alternative_qualifies_the_need():
         rank_courses([zero_relevance], [need], {"r1": {"importance": "required"}}, {}, now=now)
         == []
     )
+
+
+@pytest.mark.parametrize(
+    ("field", "unknown_value", "mismatched_value", "preference"),
+    [
+        (
+            "language",
+            None,
+            "en",
+            {"language": "id-ID", "language_mandatory": True},
+        ),
+        (
+            "duration_minutes",
+            None,
+            121,
+            {"max_duration_minutes": 120, "duration_mandatory": True},
+        ),
+        (
+            "difficulty",
+            None,
+            "advanced",
+            {"difficulty": "beginner", "difficulty_mandatory": True},
+        ),
+    ],
+)
+def test_mandatory_course_preferences_reject_unknown_and_mismatched_metadata(
+    field, unknown_value, mismatched_value, preference
+):
+    now = datetime(2026, 12, 5, tzinfo=UTC)
+    course = {
+        "course_id": "00000000-0000-0000-0000-000000000003",
+        "eligible": True,
+        "skill_tags": ["Python"],
+        "metadata_verified_at": now,
+        "next_check_at": now + timedelta(days=1),
+        "language": "id-ID",
+        "duration_minutes": 60,
+        "difficulty": "beginner",
+    }
+    need = {
+        "requirement_id": "r1",
+        "skill_names": ["Python"],
+        "confirmation_state": "willing_to_learn",
+    }
+    for value in (unknown_value, mismatched_value):
+        candidate = {**course, field: value}
+        assert (
+            rank_courses(
+                [candidate], [need], {"r1": {"importance": "required"}}, preference, now=now
+            )
+            == []
+        )

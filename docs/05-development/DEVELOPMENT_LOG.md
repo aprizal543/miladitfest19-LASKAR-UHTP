@@ -169,3 +169,11 @@
 - **Checkpoint:** `faf28161fd468c2d19558b7a889ed612c5e2b316` — [lihat commit di GitHub](https://github.com/aprizal543/miladitfest19-LASKAR-UHTP/commit/faf28161fd468c2d19558b7a889ed612c5e2b316). Push ke `main` berhasil dan SHA remote sama.
 - **Keterbatasan:** `DATABASE_TARGET` belum ditetapkan pada environment lokal proses aplikasi, sehingga pembacaan taxonomy oleh runtime memerlukan konfigurasi target development yang eksplisit. Katalog kursus tetap kosong dan recommendation API mengembalikan `catalog_unavailable`.
 - **Tahap berikutnya:** validasi penuh H3/H4, lalu H5 integrasi API dengan frontend Khairul dan penyedia autentikasi.
+
+## H4.5 — Verifikasi filter preferensi wajib
+
+- **Waktu:** 5 Desember 2026, 17.05 WIB; **pengembang:** Aprizal dengan AI agent Codex; **modul:** `backend/tests/test_career_domain.py`.
+- **Perubahan:** menambahkan regresi untuk memastikan preferensi wajib bahasa, durasi, dan tingkat menolak metadata yang tidak diketahui maupun yang tidak cocok. Nilai anggaran maksimum tetap diuji sebagai hard filter; ranking tetap deterministic dan tidak mengirim nilai skor ke DTO.
+- **Pengujian aktual:** seluruh suite backend lulus 98 test, 0 gagal, 0 dilewati; Ruff check/format dan `uv lock --check` lulus. Dua peringatan deprecation berasal dari dependency.
+- **Keterbatasan:** database kursus eligible masih kosong; pengujian memakai fixture sintetis. Tidak ada inferensi Gemini atau OAuth live.
+- **Tahap berikutnya:** H5 integrasi frontend pada kontrak API yang sama.

@@ -194,12 +194,15 @@ function useLiveAnalysisSession(enabled: boolean): AnalysisSession {
       }
       return response
     } catch (err) {
-      if (err instanceof ApiError && err.status === 412) {
+      // Setelah mutasi gagal (412, 404, 504, putus jaringan) status sesi di server belum pasti:
+      // ambil ulang state dan ETag, jangan kirim ulang otomatis (kontrak API bagian Retry).
+      const isGoneAfterDelete =
+        isDelete && err instanceof ApiError && err.status === 404
+      if (!isGoneAfterDelete) {
         await queryClient.invalidateQueries({ queryKey: ["session", id] })
-        throw new Error(REVISION_CONFLICT_MESSAGE, { cause: err })
       }
-      if (err instanceof ApiError && err.status === 404 && !isDelete) {
-        await queryClient.invalidateQueries({ queryKey: ["session", id] })
+      if (err instanceof ApiError && err.status === 412) {
+        throw new Error(REVISION_CONFLICT_MESSAGE, { cause: err })
       }
       throw err
     }

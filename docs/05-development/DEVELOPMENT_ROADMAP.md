@@ -5,7 +5,7 @@ This is the proposed implementation baseline. Mark a stage complete only when im
 | Stage | Scope | Lead / coordination | Completion evidence |
 |---|---|---|---|
 | H0 | Monorepo and shared documentation | Aprizal; shared review | Documentation validation and remote repository verification |
-| H1 | Aturan kolaborasi, inventaris environment, agent skills backend/AI, dan daftar keputusan kontrak | Aprizal; Khairul tetap memiliki pekerjaan frontend | Kebijakan direct-to-main terdokumentasi; environment serta skills tercatat; tidak mengklaim joint API freeze |
+| H1 | Aturan kolaborasi, inventaris environment, agent skills backend/AI, dan daftar keputusan kontrak | Aprizal; Khairul tetap memiliki pekerjaan frontend | Kebijakan direct-to-main terdokumentasi; environment serta skills tercatat; keputusan model dan batas verifikasi dinyatakan; tidak mengklaim joint API freeze |
 | H2 | Early AI, authentication, and database risk verification | Aprizal; Khairul for auth/UI integration assumptions | Synthetic provider check, auth/JWKS/session check, and database/migration check documented |
 | H3 | Core backend and parallel frontend implementation | Aprizal backend; Khairul frontend | Focused implementation evidence in each owned module |
 | H4 | Business logic and recommendation engine | Aprizal; Khairul reviews UI/API impacts | Deterministic rule tests and catalog eligibility evidence |

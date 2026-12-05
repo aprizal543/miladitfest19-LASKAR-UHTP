@@ -2,7 +2,7 @@
 
 ## Product and repository
 
-FixKarier is an evidence-based AI Career Assistant for Indonesian fresh graduates, final-year students, and entry-level job seekers, aligned with SDG 8. It supports career preparation without employment guarantees, unsupported employability/ATS scores, or claims that missing CV evidence proves missing ability. This official repository is a clean-start monorepo. H0 initialized the shared documentation. Khairul's remote commit `31fb097` added the initial Vite/shadcn frontend scaffold; preserve that work and do not change frontend source during H1 backend/environment tasks. Do not import historical implementation artifacts or Git history.
+FixKarier is an evidence-based AI Career Assistant for Indonesian fresh graduates, final-year students, and entry-level job seekers, aligned with SDG 8. It supports career preparation without employment guarantees, unsupported employability/ATS scores, or claims that missing CV evidence proves missing ability. This official repository is a clean-start monorepo. H0 initialized the shared documentation. Khairul's commits `31fb097`, `c19e3a4`, and `7a2e134` added the initial Vite/shadcn scaffold and landing page; preserve that work and do not change frontend source during H1 backend/environment tasks. Do not import historical implementation artifacts or Git history.
 
 Career business logic belongs in a Python/FastAPI modular monolith. The required Better Auth service is a separate runtime inside this repository. There are exactly two application developers: Aprizal owns `backend/` and `auth-service/`; Khairul Anuar owns `frontend/`. Shared documentation ownership is recorded in [team responsibilities](docs/05-development/TEAM_RESPONSIBILITIES.md).
 
@@ -13,6 +13,7 @@ Career business logic belongs in a Python/FastAPI modular monolith. The required
 3. [System architecture](docs/02-architecture/SYSTEM_ARCHITECTURE.md), [authentication](docs/02-architecture/AUTHENTICATION_ARCHITECTURE.md), [database](docs/02-architecture/DATABASE_DESIGN.md), [AI Engine](docs/02-architecture/AI_ENGINE_SPECIFICATION.md), and [recommendation engine](docs/02-architecture/RECOMMENDATION_ENGINE_SPECIFICATION.md).
 4. [API prose](docs/03-api/API_CONTRACT.md) and its single canonical [OpenAPI contract](docs/03-api/openapi-contract.yaml).
 5. Read the relevant module `AGENTS.md`, [development guidelines](docs/05-development/DEVELOPMENT_GUIDELINES.md), and [QA plan](docs/06-quality/QA_TEST_PLAN.md). Frontend work must also read the [design system](docs/04-design/DESIGN_SYSTEM.md), [UI/UX specification](docs/04-design/UIUX_SPECIFICATION.md), and [frontend handoff](docs/04-design/FRONTEND_HANDOFF.md).
+6. Backend/environment work must also review [environment setup](docs/05-development/DEVELOPMENT_ENVIRONMENT.md) and the [agent skills inventory](docs/05-development/AGENT_SKILLS.md).
 
 ## Approved technology and constraints
 
@@ -55,8 +56,8 @@ Gunakan skill yang relevan dan tersedia sebelum pekerjaan teknis terkait. Dokume
 - Security: `security-best-practices`.
 - Verifikasi akhir: `verification-before-completion`.
 
-Gunakan `best-practices` dari repository resmi Better Auth bila itu nama skill yang tersedia. Jangan memasang skill frontend atas nama Khairul. Skill Neon hanya diperlukan jika Neon dipilih melalui keputusan yang sesuai; jangan membuat resource database untuk menguji skill.
+Gunakan nama resmi `better-auth-best-practices`. Skill backend/AI yang tersedia dan sumbernya tercatat pada [inventaris skills](docs/05-development/AGENT_SKILLS.md). Khairul menggunakan agent dan skill pilihannya sendiri; jangan memasang skill frontend atas namanya. Skill Neon hanya diperlukan jika Neon dipilih melalui keputusan yang sesuai; jangan membuat resource database untuk menguji skill.
 
 ## Validation and definition of done
 
-Use focused unit, contract, security, and browser tests appropriate to the change, plus repository lint/type/format checks where configured. Do not claim tests ran unless they did. Preserve requirement IDs, acceptance criteria, business rules, and links. A change is done when acceptance criteria have evidence, affected docs/contracts agree, failure/empty states are covered, security/privacy constraints are satisfied, and the relevant owner reviewed it. Report blocked verification accurately. Do not install skills or scaffold frameworks as part of H0.
+Use focused unit, contract, security, and browser tests appropriate to the change, plus repository lint/type/format checks where configured. Do not claim tests ran unless they did. Preserve requirement IDs, acceptance criteria, business rules, and links. A change is done when acceptance criteria have evidence, affected docs/contracts agree, failure/empty states are covered, security/privacy constraints are satisfied, and the relevant owner reviewed it. Report blocked verification accurately. H0 did not install skills or scaffold application frameworks; H1 records the approved backend/AI skill setup. Do not scaffold unrelated frameworks or install duplicate skills.

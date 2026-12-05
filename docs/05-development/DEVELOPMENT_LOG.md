@@ -22,8 +22,18 @@
 - **Pemeriksaan aktual:** tautan Markdown pada dokumen H1.1 lulus; konsistensi aturan direct-to-main lulus; `git diff --check` lulus. Tidak ada pengujian aplikasi karena perubahan hanya dokumentasi.
 - **Sinkronisasi:** fetch menemukan commit `31fb097` dari Khairul yang menambah scaffold awal Vite/shadcn dan instruksi frontend. Riwayat digabung non-destruktif; konflik `frontend/AGENTS.md` diselesaikan dengan mempertahankan seluruh panduan Khairul lalu menyelaraskan aturan Git. Source frontend tidak diubah.
 - **Kesiapan merge (2026-12-05 11:01 WIB):** seluruh perubahan remote tetap dipertahankan. Direktori `frontend/node_modules` belum tersedia; build/lint tidak dijalankan dan dependency tidak dipasang. Pemeriksaan ini hanya mengubah dokumentasi.
-- **Kendala:** sinkronisasi selesai; push checkpoint H1.1 menunggu fetch final dan commit merge.
-- **Tahap berikutnya:** push aturan H1.1 ke `main`, lalu lanjutkan inventaris environment dan discovery skills.
+- **Push checkpoint:** commit `3d6676bbd6e745d7d5345090195bc5c696458bd5` memuat aturan H1.1 dan sinkronisasi aman; sudah dipublikasikan pada `main`.
+- **Sinkronisasi lanjutan:** sebelum H1.2, `origin/main` sudah memuat commit Khairul `c19e3a4` dan `7a2e134` untuk landing page serta development log. Commit tersebut dipertahankan tanpa perubahan source frontend oleh pekerjaan H1 ini.
+- **Tahap berikutnya:** inventaris environment, pemasangan minimal agent skills backend/AI, dan pencatatan gerbang keputusan teknis.
+
+## H1.2 — Inventaris environment dan agent skills
+
+- **ID:** H1.2; **waktu:** 2026-12-05 11:10–11:16 WIB; **pengembang:** Aprizal dengan bantuan AI agent Codex; **modul:** environment, agent skills, dokumentasi keputusan.
+- **Perubahan:** mencatat OS Windows 10.0.26300 x64, Git 2.45.2.windows.1, Python 3.12.7, uv 0.11.19, Node.js v22.22.2, npm 10.9.7, Codex CLI 0.163.0, serta storage kosong di drive kerja 20.400.754.688 byte. `psql` dan Skills CLI tidak tersedia. Sepuluh skill resmi backend/AI dipasang global pada revisi upstream tercatat; `test-driven-development`, `systematic-debugging`, dan `verification-before-completion` sudah tersedia global sehingga tidak diduplikasi. Inventaris, sumber, pin, lisensi, dan batas penggunaan skill dicatat terpisah. Tidak ada skill frontend dipasang untuk Khairul.
+- **Rekonsiliasi teknis:** kandidat `gemini-3.5-flash-lite` dan SDK historis `google-genai==1.75.0` tetap rekomendasi verifikasi awal, bukan keputusan final. Panduan Gemini terpasang merekomendasikan SDK/model lebih baru; versi awal harus dipilih eksplisit setelah verifikasi dokumentasi, schema, terms, privasi, kuota/biaya dan consent. Tiga tugas LLM dipertahankan. API `0.3.0-rc.2` tidak berubah; persetujuan Product Owner tercatat, review Khairul dan joint freeze tetap pending.
+- **Pemeriksaan aktual:** versi environment, branch `main`, repository root dan origin diperiksa. `origin/main` difetch dan workspace di-fast-forward ke commit Khairul `7a2e134` tanpa mengubah pekerjaan frontend. Direktori serta `SKILL.md` seluruh 10 pemasangan baru diperiksa; instruksi skill dibaca dan referensi keamanan FastAPI/Express yang relevan ditinjau. Sebanyak 31 berkas Markdown diperiksa untuk tautan relatif dan code fence; tidak ditemukan tautan rusak atau code fence tidak berpasangan. OpenAPI YAML berhasil diparse sebagai `0.3.0-rc.2` dengan enam path. Pencarian workflow aktif tidak menemukan instruksi branch/PR yang bertentangan atau rujukan multi-repository aktif. `git diff --check` lulus. Tidak ada script skill, Gemini API, OAuth, database, atau CV asli yang dijalankan/diakses.
+- **Keterbatasan:** `psql` dan Skills CLI belum tersedia; revisi tiga skill global yang telah ada tidak diketahui. Lisensi `better-auth/skills` tidak dinyatakan dalam metadata/repository yang diperiksa sehingga file skill hanya berada lokal dan tidak dipublikasikan. Frontend Khairul tidak diubah atau diuji oleh pekerjaan ini.
+- **Tahap berikutnya:** push checkpoint dokumentasi H1 ke `main`. H2 memulai verifikasi awal AI sintetis, autentikasi, dan database setelah keputusan akses, consent, serta environment terkait dipenuhi.
 
 ## FE1 - Scaffold frontend dan landing page
 

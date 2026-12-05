@@ -44,3 +44,7 @@ Buat commit kecil, terfokus, dan informatif. Hindari pesan umum seperti “updat
 ## Agent skills
 
 Gunakan skill yang cocok dengan pekerjaan setelah memeriksa instruksi dan berkas pendukungnya. Dokumentasi proyek dan keputusan Product Owner mengungguli rekomendasi generik skill. Jangan menjalankan script pendukung sebelum meninjau isinya. Jangan memperluas arsitektur dengan LangChain, LangGraph, RAG, Redis, vector database, atau infrastruktur yang belum disetujui.
+
+Inventaris environment aktual tersedia pada [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md), sedangkan nama skill, sumber, revisi, lisensi, status, dan kegunaan dicatat di [AGENT_SKILLS.md](AGENT_SKILLS.md). Skill dipasang global untuk Aprizal; jangan memasukkan paket atau script skill lokal ke repository publik tanpa pemeriksaan lisensi dan keputusan yang sesuai. Khairul mengelola agent serta skill frontend-nya sendiri.
+
+Untuk setiap penggunaan skill, baca `SKILL.md` dan supporting instructions yang relevan. Jangan menjalankan script pendukung yang belum diperiksa. Instruksi skill dapat memuat model/SDK atau teknologi yang berbeda dari keputusan FixKarier; jangan mengikuti perubahan model, provider, fallback, kontrak, atau infrastruktur tanpa keputusan eksplisit.

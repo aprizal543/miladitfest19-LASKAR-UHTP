@@ -15,6 +15,20 @@ Keputusan Product Owner ini berlaku bagi kedua developer dan menggantikan aturan
 
 Pedoman lengkap dan langkah sinkronisasi yang aman terdapat di [DEVELOPMENT_GUIDELINES.md](DEVELOPMENT_GUIDELINES.md). Keputusan H1 ini mengubah tata kerja saja; tidak mengubah scope produk, business rules, atau API `0.3.0-rc.2`.
 
+## H1 — Environment, skills, dan gerbang verifikasi teknis
+
+| Topik | Keputusan atau status | Status |
+|---|---|---|
+| Environment | Toolchain lokal dicatat tanpa instalasi atau upgrade; `psql` dan Skills CLI tidak tersedia | Diverifikasi pada H1; client database belum diperlukan |
+| Agent skills | Sepuluh skill backend/AI resmi dipasang global dan dipatok pada revisi sumber; tiga skill workflow sudah tersedia global dan tidak diduplikasi | Tercatat pada [AGENT_SKILLS.md](AGENT_SKILLS.md); tidak ada paket skill yang dipublikasikan |
+| Kandidat AI awal | `gemini-3.5-flash-lite` direkomendasikan hanya untuk verifikasi sintetis awal berdasarkan satu fixture historis | Keputusan model final masih `PENDING_DECISION` |
+| SDK Gemini | `google-genai==1.75.0` adalah versi historis pada rehearsal; skill Gemini yang dipasang menyarankan SDK lebih baru | Kompatibilitas dan versi implementasi harus diverifikasi serta diputuskan eksplisit sebelum pemakaian; tidak diubah otomatis |
+| Provider cadangan | Tidak mengaktifkan provider cadangan dan tidak mengubah disclosure/consent tanpa keputusan bersama yang sesuai | Tetap `PENDING_DECISION` dan tunduk pada kontrak/privacy yang disetujui |
+| Tugas LLM | Ekstraksi CV, ekstraksi persyaratan kerja, serta pemetaan bukti dan saran perbaikan CV tetap tiga tugas inti | Disetujui; pemrosesan deterministik tetap milik Python |
+| Kontrak API | Versi `0.3.0-rc.2`; persetujuan Product Owner tercatat, review Khairul dan joint freeze masih tertunda | Tidak berubah; bukan kontrak beku |
+
+Hasil satu fixture tidak menjadi klaim akurasi umum atau bukti produksi. Tidak ada pemanggilan Gemini, OAuth, akses database, atau penggunaan CV asli pada H1. Gerbang model, SDK, ketentuan pemrosesan provider, biaya/kuota, disclosure, dan consent harus diselesaikan sebelum penggunaan terkait.
+
 ## H0 monorepo decisions (current)
 
 The following project-owner decisions govern the official hackathon monorepo and supersede any conflicting historical repository, ownership, or implementation instructions retained below.
@@ -48,7 +62,7 @@ The source revision and historical evidence are recorded in the official [H0 dev
 | D-001 | FixKarier is an AI Career Assistant for Indonesian fresh graduates, final-year students and entry-level job seekers. SDG 8 framing supports informed career preparation and does not guarantee employment. | `PRODUCT_OWNER_APPROVED` |
 | D-002 | Preserve the five analysis stages and three core innovations. | `PRODUCT_OWNER_APPROVED` |
 | D-003 | MVP includes landing/dashboard, authenticated CV workflow, evidence analysis, confirmed learning needs, course recommendations, temporary sessions and deletion. Exclusions include chatbot, OCR, job search/applications, CV builder, permanent analysis history, payments, gamification and hiring/employability/unsupported ATS scores. | `PRODUCT_OWNER_APPROVED` |
-| D-004 | Frontend: React/TypeScript/Vite/Tailwind/shadcn/TanStack Query. Career backend: Python/FastAPI modular monolith. Auth: Node.js/TypeScript/Express/Better Auth in existing backend repo. PostgreSQL with Better Auth-owned `auth` and SQLAlchemy/Alembic-owned `career` schemas. | `PRODUCT_OWNER_APPROVED` |
+| D-004 | Frontend: React/TypeScript/Vite/Tailwind/shadcn/TanStack Query. Career backend: Python/FastAPI modular monolith. Auth: Node.js/TypeScript/Express/Better Auth in `auth-service/` in the official monorepo. PostgreSQL with Better Auth-owned `auth` and SQLAlchemy/Alembic-owned `career` schemas. | `PRODUCT_OWNER_APPROVED` |
 | D-005 | Exactly three core LLM tasks; deterministic Python validates schemas, references/quotes, normalized skills, evidence statuses, priorities and course eligibility/ranking. | `PRODUCT_OWNER_APPROVED` |
 | D-006 | Evidence statuses `supported`, `insufficient`, `not_found`, `uncertain`; importance `required`, `preferred`, `unspecified`; action `maintain`, `improve_cv`, `learn`, `clarify`. Missing CV evidence is not proof of missing ability. | `PRODUCT_OWNER_APPROVED` |
 | D-007 | Saylor University is the primary course source candidate and Microsoft Learn an additional candidate. Only verified, permitted, available official records may be recommended. Catalog readiness remains unverified. | `PRODUCT_OWNER_APPROVED` |

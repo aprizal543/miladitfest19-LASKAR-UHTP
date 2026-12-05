@@ -8,6 +8,7 @@ Official hackathon monorepo for FixKarier, an AI Career Assistant for Indonesian
 2. Read [product requirements](docs/01-product/PRD.md) and [system requirements](docs/01-product/SRS.md).
 3. Review [team responsibilities](docs/05-development/TEAM_RESPONSIBILITIES.md) and the [API contract](docs/03-api/API_CONTRACT.md).
 4. Continue with the module-specific README and `AGENTS.md` for your work.
+5. For backend setup, review [environment inventory](docs/05-development/DEVELOPMENT_ENVIRONMENT.md) and [agent skills](docs/05-development/AGENT_SKILLS.md).
 
 ## Monorepo
 
@@ -31,6 +32,7 @@ Google OAuth is required before CV upload and sits outside the five analysis sta
 - [API contract](docs/03-api/API_CONTRACT.md) and [OpenAPI](docs/03-api/openapi-contract.yaml)
 - [Design system](docs/04-design/DESIGN_SYSTEM.md), [UI/UX specification](docs/04-design/UIUX_SPECIFICATION.md), and [frontend handoff](docs/04-design/FRONTEND_HANDOFF.md)
 - [Team responsibilities](docs/05-development/TEAM_RESPONSIBILITIES.md), [roadmap](docs/05-development/DEVELOPMENT_ROADMAP.md), and [QA plan](docs/06-quality/QA_TEST_PLAN.md)
+- [Development guidelines](docs/05-development/DEVELOPMENT_GUIDELINES.md), [environment inventory](docs/05-development/DEVELOPMENT_ENVIRONMENT.md), [agent skills](docs/05-development/AGENT_SKILLS.md), and [development log](docs/05-development/DEVELOPMENT_LOG.md)
 
 The API contract is version `0.3.0-rc.2`: Product Owner approved; Khairul review and joint freeze remain pending. It is not frozen or implemented. The initial AI provider/model decision also remains pending; see the [AI Engine specification](docs/02-architecture/AI_ENGINE_SPECIFICATION.md) and [rehearsal lessons](docs/05-development/REHEARSAL_LESSONS_LEARNED.md).
 

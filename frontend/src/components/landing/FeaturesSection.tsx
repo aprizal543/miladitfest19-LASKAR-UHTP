@@ -14,7 +14,7 @@ export function FeaturesSection() {
   return (
     <section
       id="fitur"
-      className="scroll-mt-20 border-b border-border bg-background py-14 sm:py-20"
+      className="scroll-mt-20 bg-cream py-14 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
@@ -32,14 +32,14 @@ export function FeaturesSection() {
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {/* FITUR 01 */}
-          <Card className="flex flex-col justify-between gap-0 rounded-xl border border-border bg-card p-0 ring-0">
+          <Card className="flex flex-col justify-between gap-0 rounded-2xl border-0 bg-card p-0 shadow-sm ring-0">
             <div className="flex flex-col gap-2 p-6">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold tracking-wider text-muted-foreground uppercase">
-                  FITUR 01
+                <span className="text-xs font-semibold text-muted-foreground">
+                  Fitur 01
                 </span>
-                <span className="inline-flex size-8 items-center justify-center rounded-md border border-border bg-workspace text-foreground">
-                  <FileSearch className="size-4" aria-hidden="true" />
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
+                  <FileSearch className="size-5" aria-hidden="true" />
                 </span>
               </div>
               <h3 className="mt-2 text-base font-bold text-foreground">
@@ -51,14 +51,14 @@ export function FeaturesSection() {
               </p>
             </div>
 
-            <div className="border-t border-border bg-workspace p-5">
+            <div className="border-t border-border/50 bg-muted p-5">
               <div className="mb-2.5 flex items-center justify-between gap-2">
                 <span className="text-[11px] font-medium text-muted-foreground">
                   Ilustrasi bukti CV
                 </span>
                 <Badge variant="secondary">Contoh</Badge>
               </div>
-              <div className="flex flex-col gap-3 rounded-lg border border-border bg-card p-3.5">
+              <div className="flex flex-col gap-3 rounded-xl border border-border/70 bg-card p-3.5">
                 <p className="text-xs leading-relaxed text-foreground italic">
                   &ldquo;Mengolah data penjualan harian dengan Microsoft Excel
                   Pivot&rdquo;
@@ -77,14 +77,14 @@ export function FeaturesSection() {
           </Card>
 
           {/* FITUR 02 */}
-          <Card className="flex flex-col justify-between gap-0 rounded-xl border border-border bg-card p-0 ring-0">
+          <Card className="flex flex-col justify-between gap-0 rounded-2xl border-0 bg-card p-0 shadow-sm ring-0">
             <div className="flex flex-col gap-2 p-6">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold tracking-wider text-muted-foreground uppercase">
-                  FITUR 02
+                <span className="text-xs font-semibold text-muted-foreground">
+                  Fitur 02
                 </span>
-                <span className="inline-flex size-8 items-center justify-center rounded-md border border-border bg-workspace text-foreground">
-                  <GitCompareArrows className="size-4" aria-hidden="true" />
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
+                  <GitCompareArrows className="size-5" aria-hidden="true" />
                 </span>
               </div>
               <h3 className="mt-2 text-base font-bold text-foreground">
@@ -96,14 +96,14 @@ export function FeaturesSection() {
               </p>
             </div>
 
-            <div className="border-t border-border bg-workspace p-5">
+            <div className="border-t border-border/50 bg-muted p-5">
               <div className="mb-2.5 flex items-center justify-between gap-2">
                 <span className="text-[11px] font-medium text-muted-foreground">
                   Ilustrasi pemetaan
                 </span>
                 <Badge variant="secondary">Contoh</Badge>
               </div>
-              <div className="flex flex-col gap-2.5 rounded-lg border border-border bg-card p-3.5">
+              <div className="flex flex-col gap-2.5 rounded-xl border border-border/70 bg-card p-3.5">
                 <div className="flex items-start justify-between gap-2 text-[11px]">
                   <span className="text-muted-foreground">Target Lowongan:</span>
                   <span className="text-right font-semibold text-foreground">
@@ -116,7 +116,7 @@ export function FeaturesSection() {
                     Proyek Dasar Akademik
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-2">
                   <span className="inline-flex items-center gap-1.5 rounded-sm bg-warning/10 px-2 py-0.5 text-[11px] font-semibold text-warning">
                     <AlertCircle className="size-3 shrink-0" aria-hidden="true" />
                     <span>Kesenjangan: Portofolio</span>
@@ -130,14 +130,14 @@ export function FeaturesSection() {
           </Card>
 
           {/* FITUR 03 */}
-          <Card className="flex flex-col justify-between gap-0 rounded-xl border border-border bg-card p-0 ring-0">
+          <Card className="flex flex-col justify-between gap-0 rounded-2xl border-0 bg-card p-0 shadow-sm ring-0">
             <div className="flex flex-col gap-2 p-6">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold tracking-wider text-muted-foreground uppercase">
-                  FITUR 03
+                <span className="text-xs font-semibold text-muted-foreground">
+                  Fitur 03
                 </span>
-                <span className="inline-flex size-8 items-center justify-center rounded-md border border-border bg-workspace text-foreground">
-                  <BookOpen className="size-4" aria-hidden="true" />
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
+                  <BookOpen className="size-5" aria-hidden="true" />
                 </span>
               </div>
               <h3 className="mt-2 text-base font-bold text-foreground">
@@ -149,14 +149,14 @@ export function FeaturesSection() {
               </p>
             </div>
 
-            <div className="border-t border-border bg-workspace p-5">
+            <div className="border-t border-border/50 bg-muted p-5">
               <div className="mb-2.5 flex items-center justify-between gap-2">
                 <span className="text-[11px] font-medium text-muted-foreground">
                   Ilustrasi kursus
                 </span>
                 <Badge variant="secondary">Contoh</Badge>
               </div>
-              <div className="flex flex-col gap-2.5 rounded-lg border border-border bg-card p-3.5">
+              <div className="flex flex-col gap-2.5 rounded-xl border border-border/70 bg-card p-3.5">
                 <div>
                   <p className="text-xs font-bold text-foreground">
                     Dasar SQL untuk Analisis Data
@@ -165,8 +165,8 @@ export function FeaturesSection() {
                     Level Pemula, belajar mandiri
                   </p>
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-sm bg-secondary px-2 py-0.5 text-[11px] font-semibold text-foreground">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-sm bg-secondary px-2 py-0.5 text-[11px] font-semibold text-primary">
                     <Compass className="size-3 shrink-0" aria-hidden="true" />
                     <span>Rekomendasi Terarah</span>
                   </span>

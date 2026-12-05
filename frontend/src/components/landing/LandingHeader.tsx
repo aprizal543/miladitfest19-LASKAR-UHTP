@@ -13,11 +13,11 @@ export function LandingHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-border/70 bg-background">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 md:grid md:grid-cols-[1fr_auto_1fr] lg:px-8">
         <a
           href="#beranda"
-          className="inline-flex min-h-11 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="inline-flex min-h-11 items-center justify-self-start rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <img
             src="/landing/logo-fixkarier.png"
@@ -26,34 +26,46 @@ export function LandingHeader() {
           />
         </a>
 
-        <nav aria-label="Navigasi utama" className="hidden items-center gap-6 md:flex">
+        <nav
+          aria-label="Navigasi utama"
+          className="hidden items-center justify-self-center gap-6 md:flex"
+        >
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="rounded-md px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              className="rounded-md px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        <Button
-          type="button"
-          variant="outline"
-          size="icon"
-          className="size-11 md:hidden"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          aria-label={menuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          {menuOpen ? (
-            <X className="size-5" aria-hidden="true" />
-          ) : (
-            <Menu className="size-5" aria-hidden="true" />
-          )}
-        </Button>
+        <div className="flex items-center justify-self-end">
+          <Button
+            asChild
+            className="hidden h-10 rounded-full px-6 text-sm font-semibold shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:inline-flex"
+          >
+            <a href="/analisis">Masuk</a>
+          </Button>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            className="size-11 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:hidden"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={menuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            {menuOpen ? (
+              <X className="size-5" aria-hidden="true" />
+            ) : (
+              <Menu className="size-5" aria-hidden="true" />
+            )}
+          </Button>
+        </div>
       </div>
 
       {menuOpen && (
@@ -74,6 +86,16 @@ export function LandingHeader() {
                 </a>
               </li>
             ))}
+            <li className="pt-2">
+              <Button
+                asChild
+                className="min-h-11 w-full rounded-full text-sm font-semibold shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              >
+                <a href="/analisis" onClick={() => setMenuOpen(false)}>
+                  Masuk
+                </a>
+              </Button>
+            </li>
           </ul>
         </nav>
       )}

@@ -6,69 +6,95 @@ export function FinalCtaSection() {
   return (
     <section
       id="tentang"
-      className="scroll-mt-20 bg-workspace pb-14 sm:pb-20"
+      className="relative scroll-mt-20 overflow-hidden bg-primary py-16 text-primary-foreground sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-foreground bg-foreground p-6 text-background sm:p-10 lg:p-14">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-xl">
-              <div className="flex items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className="size-2 shrink-0 rounded-full bg-primary"
-                />
-                <p className="text-xs font-medium tracking-widest text-background/75 uppercase">
-                  Langkah Pertama Persiapan Karier
-                </p>
-              </div>
+      <svg
+        aria-hidden="true"
+        focusable="false"
+        viewBox="0 0 1440 420"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute inset-0 h-full w-full text-primary-foreground/10"
+      >
+        <path
+          d="M-60 90 C 220 20, 480 160, 760 95 C 1040 30, 1260 140, 1500 75"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="36"
+          className="stroke-current"
+        />
+        <path
+          d="M-60 215 C 260 135, 520 295, 820 215 C 1100 140, 1280 260, 1500 195"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="44"
+          className="stroke-current text-teal/20"
+        />
+        <path
+          d="M-60 345 C 240 275, 560 400, 860 325 C 1140 255, 1300 370, 1500 315"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="32"
+          className="stroke-current"
+        />
+      </svg>
 
-              <h2 className="mt-4 text-2xl font-bold tracking-tight text-background sm:text-4xl lg:leading-[1.15]">
-                Kariermu dimulai dari langkah berikutnya.
-              </h2>
+      <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <div className="inline-flex items-center justify-center gap-2">
+          <span
+            aria-hidden="true"
+            className="size-2 shrink-0 rounded-full bg-highlight"
+          />
+          <p className="text-xs font-medium tracking-widest text-primary-foreground/90 uppercase">
+            Langkah Pertama Persiapan Karier
+          </p>
+        </div>
 
-              <p className="mt-3 text-sm leading-relaxed text-background/75 sm:text-base">
-                Kenali keterampilanmu dan mulai kembangkan kemampuan yang
-                relevan dengan tujuan kariermu.
-              </p>
+        <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-bold tracking-tight text-primary-foreground sm:text-4xl lg:text-5xl lg:leading-[1.15]">
+          Kariermu dimulai dari langkah berikutnya.
+        </h2>
 
-              <div className="mt-6 flex items-start gap-3 border-t border-background/15 pt-5">
-                <span className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-md border border-background/15 bg-background/10 text-primary">
-                  <Briefcase className="size-4" aria-hidden="true" />
-                </span>
-                <p className="text-xs leading-relaxed text-background/75 sm:text-sm">
-                  <strong className="font-semibold text-background">
-                    Mendukung SDG 8:
-                  </strong>{" "}
-                  Pekerjaan Layak dan Pertumbuhan Ekonomi melalui persiapan
-                  karier terarah bagi talenta muda Indonesia.
-                </p>
-              </div>
+        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-primary-foreground/90 sm:text-base">
+          Kenali keterampilanmu dan mulai kembangkan kemampuan yang relevan
+          dengan tujuan kariermu.
+        </p>
 
-              <p className="mt-3 text-xs leading-relaxed text-background/65">
-                Hasil analisis adalah alat bantu keputusan, bukan jaminan kerja.
-              </p>
-            </div>
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-5">
+          <Button
+            asChild
+            size="lg"
+            className="h-12 w-full rounded-xl border-0 bg-highlight px-7 text-sm font-bold text-highlight-foreground shadow-sm hover:bg-highlight/90 focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary sm:h-14 sm:w-auto sm:text-base"
+          >
+            <a href="/analisis">
+              <span>Mulai Analisis CV</span>
+              <ArrowRight className="size-5" aria-hidden="true" />
+            </a>
+          </Button>
 
-            <div className="flex flex-col items-stretch gap-3 sm:items-start lg:shrink-0 lg:items-end">
-              <Button
-                asChild
-                size="lg"
-                className="h-12 px-7 text-sm font-bold shadow-xs focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-foreground sm:h-14 sm:text-base"
-              >
-                <a href="/analisis">
-                  <span>Mulai Analisis CV</span>
-                  <ArrowRight className="size-5" aria-hidden="true" />
-                </a>
-              </Button>
+          <a
+            href="#cara-kerja"
+            className="inline-flex min-h-11 items-center justify-center rounded-md px-3 text-sm font-medium text-primary-foreground/90 transition-colors hover:text-primary-foreground hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
+          >
+            Pelajari cara kerja sistem
+          </a>
+        </div>
 
-              <a
-                href="#cara-kerja"
-                className="inline-flex min-h-11 items-center justify-center rounded-md px-2 text-sm text-background/75 transition-colors hover:text-background hover:underline hover:underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-foreground"
-              >
-                Pelajari cara kerja sistem
-              </a>
-            </div>
+        <div className="mx-auto mt-10 flex max-w-2xl flex-col items-center gap-3 border-t border-primary-foreground/15 pt-6">
+          <div className="flex items-start gap-3 text-left sm:items-center sm:text-center">
+            <span className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-primary-foreground/10 text-highlight sm:mt-0">
+              <Briefcase className="size-4" aria-hidden="true" />
+            </span>
+            <p className="text-xs leading-relaxed text-primary-foreground/90 sm:text-sm">
+              <strong className="font-semibold text-primary-foreground">
+                Mendukung SDG 8:
+              </strong>{" "}
+              Pekerjaan Layak dan Pertumbuhan Ekonomi melalui persiapan karier
+              terarah bagi talenta muda Indonesia.
+            </p>
           </div>
+
+          <p className="text-xs leading-relaxed text-primary-foreground/85">
+            Hasil analisis adalah alat bantu keputusan, bukan jaminan kerja.
+          </p>
         </div>
       </div>
     </section>

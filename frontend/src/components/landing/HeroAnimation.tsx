@@ -40,7 +40,7 @@ export function HeroAnimation() {
 
       <Card
         aria-hidden="true"
-        className="relative gap-4 rounded-2xl border border-border bg-card p-4 ring-0 sm:p-5"
+        className="relative gap-4 rounded-3xl border-0 bg-transparent p-4 ring-0 sm:p-5"
       >
         <div className="flex justify-end">
           <Badge variant="secondary" className="text-[11px]">

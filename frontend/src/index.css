@@ -8,6 +8,10 @@
     --font-heading: var(--font-sans);
     --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
     --color-workspace: var(--workspace);
+    --color-highlight: var(--highlight);
+    --color-highlight-foreground: var(--highlight-foreground);
+    --color-teal: var(--teal);
+    --color-cream: var(--cream);
     --color-success: var(--success);
     --color-warning: var(--warning);
     --color-error: var(--error);
@@ -54,42 +58,47 @@
 
 :root {
     --background: #FFFFFF;
-    --foreground: #121212;
+    --foreground: #141E1C;
     --card: #FFFFFF;
-    --card-foreground: #121212;
+    --card-foreground: #141E1C;
     --popover: #FFFFFF;
-    --popover-foreground: #121212;
-    --primary: #C6FF00;
-    --primary-foreground: #121212;
-    --secondary: #F3F4F2;
-    --secondary-foreground: #121212;
-    --muted: #F3F4F2;
-    --muted-foreground: #5F645D;
-    --accent: #F3F4F2;
-    --accent-foreground: #121212;
+    --popover-foreground: #141E1C;
+    --primary: #0A5B43;
+    --primary-foreground: #FFFFFF;
+    --secondary: #E7F5EE;
+    --secondary-foreground: #0A5B43;
+    --muted: #F4F7F6;
+    --muted-foreground: #5F6F6B;
+    --accent: #F4F7F6;
+    --accent-foreground: #141E1C;
     --destructive: #B42318;
-    --border: #E4E7E1;
-    --input: #E4E7E1;
-    --ring: #121212;
-    --workspace: #F7F8F5;
+    --border: #DCE5E1;
+    --input: #DCE5E1;
+    --ring: #0A5B43;
+    --workspace: #F4F7F6;
     --success: #2F7D5A;
     --warning: #8A5A00;
     --error: #B42318;
     --uncertain: #5B5B5B;
-    --chart-1: #C6FF00;
-    --chart-2: #2F7D5A;
-    --chart-3: #8A5A00;
-    --chart-4: #5B5B5B;
-    --chart-5: #121212;
-    --radius: 0.5rem;
+    --chart-1: #0A5B43;
+    --chart-2: #00C294;
+    --chart-3: #D4ED31;
+    --chart-4: #6B7C78;
+    --chart-5: #141E1C;
+    --radius: 0.75rem;
     --sidebar: #FFFFFF;
-    --sidebar-foreground: #121212;
-    --sidebar-primary: #C6FF00;
-    --sidebar-primary-foreground: #121212;
-    --sidebar-accent: #F3F4F2;
-    --sidebar-accent-foreground: #121212;
-    --sidebar-border: #E4E7E1;
-    --sidebar-ring: #121212;
+    --sidebar-foreground: #141E1C;
+    --sidebar-primary: #0A5B43;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #E7F5EE;
+    --sidebar-accent-foreground: #0A5B43;
+    --sidebar-border: #DCE5E1;
+    --sidebar-ring: #0A5B43;
+    /* Design system v1.0 (Khairul, 5 Des): muted-foreground digelapkan dari #6B7C78 supaya kontras AA */
+    --highlight: #D4ED31;
+    --highlight-foreground: #141E1C;
+    --teal: #00C294;
+    --cream: #F6EFE2;
     --hero-cycle: 11.5s;
 }
 
@@ -117,7 +126,7 @@
     background-color: transparent;
   }
   5.2%, 91.3% {
-    background-color: var(--primary);
+    background-color: var(--highlight);
   }
   97.4%, 100% {
     background-color: transparent;
@@ -129,7 +138,7 @@
     background-color: transparent;
   }
   10%, 91.3% {
-    background-color: var(--primary);
+    background-color: var(--highlight);
   }
   97.4%, 100% {
     background-color: transparent;
@@ -355,7 +364,7 @@
   .hero-hl-1,
   .hero-hl-2 {
     animation: none;
-    background-color: var(--primary);
+    background-color: var(--highlight);
   }
 
   .hero-chip-1,

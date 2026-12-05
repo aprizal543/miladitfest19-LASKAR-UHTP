@@ -35,7 +35,7 @@ export function WorkflowSection() {
   return (
     <section
       id="cara-kerja"
-      className="scroll-mt-20 bg-workspace py-14 sm:py-20"
+      className="scroll-mt-20 bg-cream py-14 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
@@ -51,23 +51,30 @@ export function WorkflowSection() {
           </p>
         </div>
 
-        <div className="relative mt-10 border-t border-border pt-8 lg:mt-14 lg:border-t-0 lg:pt-0">
+        <div className="relative mt-10 md:mt-14">
           <div
             aria-hidden="true"
-            className="hidden lg:absolute lg:top-6 lg:right-10 lg:left-10 lg:block lg:h-0.5 lg:bg-foreground"
+            className="pointer-events-none hidden md:absolute md:inset-x-0 md:top-5 md:block md:h-px md:bg-primary/30"
           />
 
-          <ol className="grid gap-6 lg:grid-cols-5 lg:gap-5">
-            {WORKFLOW_STEPS.map((step) => (
+          <ol className="grid gap-6 md:grid-cols-5 md:gap-5">
+            {WORKFLOW_STEPS.map((step, index) => (
               <li
                 key={step.number}
-                className="relative flex items-start gap-4 lg:flex-col lg:items-center lg:gap-0 lg:text-center"
+                className="relative flex items-start gap-4 md:flex-col md:items-center md:gap-0 md:text-center"
               >
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-foreground bg-card text-sm font-bold text-foreground shadow-xs lg:size-12 lg:text-base">
+                {index < WORKFLOW_STEPS.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-10 -bottom-6 left-5 w-px -translate-x-1/2 bg-primary/30 md:hidden"
+                  />
+                )}
+
+                <div className="relative z-10 flex size-10 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground shadow-sm">
                   {step.number}
                 </div>
 
-                <div className="min-w-0 lg:mt-4">
+                <div className="min-w-0 md:mt-4">
                   <h3 className="text-sm font-bold text-foreground sm:text-base">
                     {step.title}
                   </h3>

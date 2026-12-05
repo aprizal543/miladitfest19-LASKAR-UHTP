@@ -51,3 +51,11 @@
 - **Pengujian aktual:** enam test Pytest lulus; Ruff check dan format lulus; `uv lock --check` lulus. Uvicorn berhasil berjalan dan request HTTP lokal `GET /health` mengembalikan 200, `{"status":"ok"}`, serta `Cache-Control: no-store`. Test awal menemukan handler 404 tidak menangkap exception Starlette dan satu pelanggaran format; keduanya diperbaiki. Dua peringatan deprecation berasal dari dependency terpasang.
 - **Keterbatasan:** operasi bisnis, parsing, AI, database runtime, dan autentikasi belum diimplementasikan pada checkpoint ini. Kontrak API `0.3.0-rc.2` belum dibekukan bersama Khairul.
 - **Tahap berikutnya:** H2.2 pemrosesan PDF/DOCX dan regression test privasi dengan fixture sintetis baru.
+
+## H2.2 — Pemrosesan dokumen CV dan JD
+
+- **Waktu:** 2026-12-05 11:41 WIB; **pengembang:** Aprizal dengan AI agent Codex; **modul:** `backend/app/parsers/`.
+- **Perubahan:** parser teks PDF dan DOCX dari memori, validasi signature, batas upload 10 MiB, PDF 10 halaman, ekspansi DOCX 50 MiB, teks CV 50.000 karakter, JD 15.000 karakter, evidence ID deterministik, normalisasi, serta penyamaran email, nomor telepon dan URL profil. Tidak ada penyimpanan CV permanen atau endpoint publik baru.
+- **Pengujian aktual:** 22 test backend lulus, termasuk PDF/DOCX sintetis, urutan paragraf/tabel, batas halaman/dekompresi/teks, dokumen rusak/terenkripsi/tanpa teks, cleanup tanpa file sementara, serta regresi rentang tahun dan redaksi kontak. Ruff check dan format lulus; `uv lock --check` lulus. Fixture awal salah menempatkan harapan tanda pisah tahun pada PDF dan DOCX; diperbaiki sebelum test final.
+- **Keterbatasan:** redaksi kontak tidak menjamin anonimisasi menyeluruh; kualitas ekstraksi PDF kompleks dan dokumen pindai belum didukung OCR. Tidak ada data CV asli atau provider eksternal yang digunakan.
+- **Tahap berikutnya:** H2.3 adapter dan tiga tugas AI dengan pengujian offline; live inference menunggu otorisasi terpisah.

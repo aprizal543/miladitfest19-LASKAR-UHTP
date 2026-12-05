@@ -11,3 +11,5 @@ Aprizal mengelola modul FastAPI ini. Fondasi H2.1 menyediakan `GET /health` publ
 Pemeriksaan: `uv run pytest`, `uv run ruff check .`, `uv run ruff format --check .`, dan `uv lock --check`.
 
 Baca [instruksi modul](AGENTS.md), [arsitektur sistem](../docs/02-architecture/SYSTEM_ARCHITECTURE.md), dan [kontrak OpenAPI](../docs/03-api/openapi-contract.yaml). Data CV asli belum boleh dikirim ke provider eksternal sebelum gerbang privasi terpenuhi.
+
+Parser PDF/DOCX H2.2 tersedia sebagai fungsi internal `app.parsers.documents.parse_cv`; tidak ada endpoint upload yang dibuka. Parser memakai memori proses, batas ukuran resmi, evidence ID deterministik, dan penyamaran kontak sebelum hasil diberikan ke integrasi AI.

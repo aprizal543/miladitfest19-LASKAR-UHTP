@@ -166,11 +166,10 @@ export function RecommendationPanel({
           hasLearningNeeds ? (
             <Button
               type="button"
-              size="sm"
-              className="rounded-xl font-semibold"
+              className="min-h-11 rounded-xl px-4 font-semibold"
               onClick={handleOpenDialog}
             >
-              <SlidersHorizontal aria-hidden="true" />
+              <SlidersHorizontal className="size-4" aria-hidden="true" />
               <span>Atur rencana belajar</span>
             </Button>
           ) : undefined

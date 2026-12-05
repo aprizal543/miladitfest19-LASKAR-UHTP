@@ -70,3 +70,13 @@
 - **Pemeriksaan aktual:** `npm run build` dan `npm run lint` lulus; tidak ada warna hex di luar `src/index.css`, tidak ada `localStorage`/`sessionStorage`; `/`, `/analisis`, dan `/analisis?state=analysis_ready` di URL deploy mengembalikan 200. Tampilan desktop dan 375 px belum diperiksa manusia.
 - **Kendala:** instruksi `git fetch` di `frontend/AGENTS.md` menghentikan agent pelaksana karena tidak diizinkan di lingkungan agent; sinkronisasi git dikerjakan perencana.
 - **Tahap berikutnya:** pemeriksaan tampilan; lapisan data (tipe kontrak, client API, TanStack Query) setelah kontrak disetujui; panel Unggah CV dan persetujuan.
+
+## FE3 - Lapisan data frontend dan landing design system v1.0
+
+- **ID:** FE3; **waktu:** 2026-12-05 11.55-12.15 WIB; **pengembang:** Khairul dengan bantuan AI agent (Claude sebagai perencana dan reviewer, agy/Gemini sebagai pelaksana); **modul:** `frontend/`.
+- **Perubahan:** `src/api/schema.d.ts` di-generate dari `openapi-contract.yaml` `0.3.0-rc.2` (disetujui Khairul; pencatatan joint freeze oleh Aprizal menyusul), client API dengan JWT hanya di memori, hook sesi untuk enam operasi dengan `ETag`/`If-Match` dan polling analisis, fixture sintetis `SessionView` lengkap, label status bukti, `StatusBadge`, dan `SectionCard` (`c749424`). Landing dan token warna mengikuti design system v1.0 tim: hijau hutan, sage, kuning aksen, latar krem, font tetap Plus Jakarta Sans (`da30670`).
+- **Penyesuaian terhadap mockup:** section rekomendasi kursus dengan kolom cari, kartu progres 35%, foto orang, tombol Daftar, kolom footer template, newsletter, dan ikon sosial tidak dibangun (di luar scope MVP atau data karangan). Tombol di pita CTA memakai kuning karena teks putih di atas teal tidak memenuhi kontras; abu teks digelapkan menjadi `#5F6F6B` untuk kontras AA.
+- **Deploy:** https://fixkarier-laskar-uhtp.vercel.app (mode fixture).
+- **Pemeriksaan aktual:** `npm run build` dan `npm run lint` lulus; tidak ada hex di komponen, `localStorage`, atau `sessionStorage` selain `session_id`; URL deploy mengembalikan 200 dan CSS memuat token baru. Tampilan desktop dan 375 px belum diperiksa manusia.
+- **Kendala:** warna di `docs/04-design/DESIGN_SYSTEM.md` masih palet lama dan perlu diperbarui bersama.
+- **Tahap berikutnya:** panel Unggah CV dan persetujuan, Konfirmasi Informasi, Tentukan Target Karier.

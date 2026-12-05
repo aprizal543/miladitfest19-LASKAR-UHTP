@@ -1,6 +1,6 @@
 # Backend module instructions
 
-Follow the shared [root AGENTS.md](../AGENTS.md) and the linked product, architecture, AI, database, API, and QA documents. Aprizal owns this module.
+Follow the shared [root AGENTS.md](../AGENTS.md) and [product requirements](../docs/01-product/PRD.md), [system requirements](../docs/01-product/SRS.md), [system architecture](../docs/02-architecture/SYSTEM_ARCHITECTURE.md), [authentication architecture](../docs/02-architecture/AUTHENTICATION_ARCHITECTURE.md), [database design](../docs/02-architecture/DATABASE_DESIGN.md), [AI Engine](../docs/02-architecture/AI_ENGINE_SPECIFICATION.md), [recommendation engine](../docs/02-architecture/RECOMMENDATION_ENGINE_SPECIFICATION.md), canonical [API contract](../docs/03-api/API_CONTRACT.md), and [QA plan](../docs/06-quality/QA_TEST_PLAN.md). Aprizal owns this module.
 
 Keep career logic in the FastAPI modular monolith. Preserve the six documented business operations, deterministic evidence and recommendation rules, temporary in-memory analysis state, single-worker constraint, and `career` schema ownership. Keep Better Auth-owned data in `auth`; do not create permanent CV/result/history tables. Use only the canonical OpenAPI contract. Coordinate contract changes with Khairul before changing routes, DTOs, headers, or semantics. Do not edit `frontend/` without coordination.
 

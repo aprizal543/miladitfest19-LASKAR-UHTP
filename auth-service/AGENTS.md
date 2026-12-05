@@ -1,6 +1,6 @@
 # Authentication service instructions
 
-Follow the shared [root AGENTS.md](../AGENTS.md) and [authentication architecture](../docs/02-architecture/AUTHENTICATION_ARCHITECTURE.md). Aprizal owns this module.
+Follow the shared [root AGENTS.md](../AGENTS.md), [authentication architecture](../docs/02-architecture/AUTHENTICATION_ARCHITECTURE.md), [system architecture](../docs/02-architecture/SYSTEM_ARCHITECTURE.md), [database design](../docs/02-architecture/DATABASE_DESIGN.md), and canonical [API contract](../docs/03-api/API_CONTRACT.md). Aprizal owns this module.
 
 Use Better Auth with Google-only OAuth. OAuth must complete before CV upload. Preserve the five-minute FixKarier API JWT, browser-memory-only token storage, seven-day auth session, Secure/HttpOnly cookie under HTTPS, trusted JWKS, JWT signature/claim validation, and active auth-session verification for every protected API request. Bind user and auth-session ownership, revoke on logout, isolate users/devices, and fail closed when verification or cleanup cannot be confirmed.
 

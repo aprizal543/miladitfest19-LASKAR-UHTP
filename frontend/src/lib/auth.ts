@@ -1,7 +1,9 @@
 import { useState } from "react"
-import { useQueryClient } from "@tanstack/react-query"
+import { useQueryClient, type QueryClient } from "@tanstack/react-query"
+import { jwtClient } from "better-auth/client/plugins"
 import { createAuthClient } from "better-auth/react"
 
+import { clearToken, SESSION_KEY } from "@/api/client"
 import { SYNTHETIC_USER } from "@/fixtures/synthetic-session"
 
 export const USE_FIXTURES = import.meta.env.VITE_USE_FIXTURES === "true"
@@ -25,7 +27,15 @@ export type AuthState = {
   retry: () => void
 }
 
-const authClient = createAuthClient()
+export const authClient = createAuthClient({
+  plugins: [jwtClient()],
+})
+
+function clearLocalAuthState(queryClient: QueryClient) {
+  clearToken()
+  queryClient.clear()
+  sessionStorage.removeItem(SESSION_KEY)
+}
 
 // Better Auth mengembalikan { error } atau melempar; keduanya jadi Error berteks Indonesia.
 async function runAuthAction(
@@ -55,11 +65,11 @@ function useFixtureAuth(): AuthState {
     },
     async signOut() {
       setUser(null)
-      queryClient.clear()
+      clearLocalAuthState(queryClient)
     },
     async deleteAccount() {
       setUser(null)
-      queryClient.clear()
+      clearLocalAuthState(queryClient)
     },
     retry() {},
   }
@@ -106,14 +116,14 @@ function useBetterAuth(): AuthState {
         () => authClient.signOut(),
         "Gagal keluar. Sesi belum dihapus, coba lagi."
       )
-      queryClient.clear()
+      clearLocalAuthState(queryClient)
     },
     async deleteAccount() {
       await runAuthAction(
         () => authClient.deleteUser(),
         "Gagal menghapus akun. Akun dan sesi belum dihapus, coba lagi."
       )
-      queryClient.clear()
+      clearLocalAuthState(queryClient)
     },
     retry() {
       void session.refetch()

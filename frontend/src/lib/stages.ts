@@ -7,6 +7,8 @@ import {
   Target,
 } from "lucide-react"
 
+import type { SessionState } from "@/api/client"
+
 export type StageNumber = 1 | 2 | 3 | 4 | 5
 
 export type StageDefinition = {
@@ -71,8 +73,7 @@ export type StageProgress = {
   unlocked: StageNumber
 }
 
-// ponytail: ganti tipe parameter menjadi SessionState dari src/api/schema.d.ts setelah kontrak API dibekukan.
-export function getStageProgress(state?: string): StageProgress {
+export function getStageProgress(state?: SessionState): StageProgress {
   switch (state) {
     case "awaiting_cv_confirmation":
       return { current: 2, unlocked: 2 }

@@ -1,9 +1,12 @@
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import { AlertCircle } from "lucide-react"
 
-import { AppShell, type AppSessionInfo } from "@/components/app/AppShell"
+import { ApiError } from "@/api/client"
+import { useAnalysisSession } from "@/api/session"
+import { AppShell } from "@/components/app/AppShell"
 import type { PanelId } from "@/components/app/AppSidebar"
 import { FixtureBanner } from "@/components/app/FixtureBanner"
+import { SectionCard } from "@/components/app/SectionCard"
 import { Wordmark } from "@/components/app/Wordmark"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -14,8 +17,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { syntheticSession } from "@/fixtures/synthetic-session"
-import { AUTH_SERVICE_ERROR, USE_FIXTURES, useAuth } from "@/lib/auth"
+import { AUTH_SERVICE_ERROR, useAuth } from "@/lib/auth"
 import { STAGES, type StageDefinition } from "@/lib/stages"
 
 const PRIVACY_FACTS = [
@@ -28,61 +30,39 @@ const PRIVACY_FACTS = [
   "Hapus akun menghapus akun dan sesi analisis kamu.",
 ] as const
 
-function createInitialSession(): AppSessionInfo | null {
-  if (!USE_FIXTURES) {
-    return null
-  }
-  const state = new URLSearchParams(window.location.search).get("state")?.trim()
-  return state ? syntheticSession(state) : null
-}
-
 function StagePlaceholderPanel({ stage }: { stage: StageDefinition }) {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>
-          <h2>{stage.title}</h2>
-        </CardTitle>
-        <CardDescription>{stage.description}</CardDescription>
-      </CardHeader>
-      <CardContent>
-        <p className="text-sm text-muted-foreground">
-          Bagian ini sedang disiapkan.
-        </p>
-      </CardContent>
-    </Card>
+    <SectionCard
+      eyebrow={`Tahap ${stage.code}`}
+      title={stage.title}
+      description={stage.description}
+    >
+      <p className="text-sm text-muted-foreground">
+        Bagian ini sedang disiapkan.
+      </p>
+    </SectionCard>
   )
 }
 
 function PrivacyPanel() {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>
-          <h2>Privasi &amp; Data</h2>
-        </CardTitle>
-        <CardDescription>
-          Ringkasan batas akun, persetujuan pemrosesan CV, dan masa berlaku sesi
-          analisis di FixKarier.
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground">
-          {PRIVACY_FACTS.map((fact) => (
-            <li key={fact}>{fact}</li>
-          ))}
-        </ul>
-      </CardContent>
-    </Card>
+    <SectionCard
+      title="Privasi & Data"
+      description="Ringkasan batas akun, persetujuan pemrosesan CV, dan masa berlaku sesi analisis di FixKarier."
+    >
+      <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground">
+        {PRIVACY_FACTS.map((fact) => (
+          <li key={fact}>{fact}</li>
+        ))}
+      </ul>
+    </SectionCard>
   )
 }
 
 export function Analysis() {
   const auth = useAuth()
+  const analysis = useAnalysisSession(!!auth.user)
   const [isSigningIn, setIsSigningIn] = useState(false)
-  const [session, setSession] = useState<AppSessionInfo | null>(
-    createInitialSession
-  )
 
   if (auth.isPending) {
     return (
@@ -173,19 +153,53 @@ export function Analysis() {
     )
   }
 
-  async function handleEndSession() {
-    // ponytail: di mode fixture cukup kosongkan state lokal; ganti dengan DELETE /api/v1/sessions/{session_id} pada task data layer.
-    setSession(null)
-  }
-
   async function handleSignOut() {
     await auth.signOut()
-    setSession(null)
+    analysis.setSessionId(null)
   }
 
   async function handleDeleteAccount() {
     await auth.deleteAccount()
-    setSession(null)
+    analysis.setSessionId(null)
+  }
+
+  function renderTopAlert(): ReactNode {
+    if (!analysis.error) return null
+
+    const status =
+      analysis.error instanceof ApiError ? analysis.error.status : null
+    let actionLabel = "Coba lagi"
+    let onAction = () => {
+      void analysis.refetch()
+    }
+
+    if (status === 404) {
+      actionLabel = "Mulai dari awal"
+      onAction = () => analysis.setSessionId(null)
+    } else if (status === 401) {
+      actionLabel = "Masuk lagi"
+      onAction = () => {
+        void auth.signIn()
+      }
+    }
+
+    return (
+      <Alert variant="destructive">
+        <AlertCircle aria-hidden="true" />
+        <AlertDescription className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <span>{analysis.error.message}</span>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="w-fit shrink-0"
+            onClick={onAction}
+          >
+            {actionLabel}
+          </Button>
+        </AlertDescription>
+      </Alert>
+    )
   }
 
   function renderPanel(panel: PanelId) {
@@ -198,8 +212,9 @@ export function Analysis() {
   return (
     <AppShell
       user={auth.user}
-      session={session}
-      onEndSession={handleEndSession}
+      session={analysis.session}
+      topAlert={renderTopAlert()}
+      onEndSession={analysis.deleteSession}
       onSignOut={handleSignOut}
       onDeleteAccount={handleDeleteAccount}
       renderPanel={renderPanel}

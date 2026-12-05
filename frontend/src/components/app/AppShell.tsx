@@ -1,5 +1,6 @@
 import { useState, type CSSProperties, type ReactNode } from "react"
 
+import type { SessionView } from "@/api/client"
 import { AppSidebar, type PanelId } from "@/components/app/AppSidebar"
 import {
   ConfirmDialog,
@@ -12,14 +13,10 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import type { AuthUser } from "@/lib/auth"
 import { getStageProgress, STAGES } from "@/lib/stages"
 
-export type AppSessionInfo = {
-  state: string
-  expiresAt: string
-}
-
 type AppShellProps = {
   user: AuthUser
-  session: AppSessionInfo | null
+  session: SessionView | null
+  topAlert?: ReactNode
   onEndSession: () => Promise<void>
   onSignOut: () => Promise<void>
   onDeleteAccount: () => Promise<void>
@@ -36,6 +33,7 @@ function getPanelTitle(panel: PanelId): string {
 export function AppShell({
   user,
   session,
+  topAlert,
   onEndSession,
   onSignOut,
   onDeleteAccount,
@@ -74,7 +72,7 @@ export function AppShell({
         activePanel={activePanel}
         currentStage={progress.current}
         unlockedStage={progress.unlocked}
-        expiresAt={session?.expiresAt ?? null}
+        expiresAt={session?.expires_at ?? null}
         onSelectPanel={setPicked}
         onRequestEndSession={() => setDialogAction("end_session")}
         onRequestSignOut={() => setDialogAction("sign_out")}
@@ -84,7 +82,7 @@ export function AppShell({
       <SidebarInset className="bg-workspace">
         <SiteHeader
           panelTitle={getPanelTitle(activePanel)}
-          expiresAt={session?.expiresAt ?? null}
+          expiresAt={session?.expires_at ?? null}
           onEndSession={() => setDialogAction("end_session")}
         />
         <FixtureBanner />
@@ -106,6 +104,8 @@ export function AppShell({
               temukan langkah pengembangan yang relevan.
             </p>
           </section>
+
+          {topAlert}
 
           <WorkflowStepper
             current={progress.current}

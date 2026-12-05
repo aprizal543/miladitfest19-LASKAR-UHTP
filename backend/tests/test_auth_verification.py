@@ -112,6 +112,24 @@ def test_verifier_refreshes_unknown_key_once_then_rejects():
     assert calls == 2
 
 
+def test_verifier_bounds_repeated_unknown_kid_refreshes():
+    private_key, public_jwk = make_keypair()
+    calls = 0
+
+    async def load_jwks():
+        nonlocal calls
+        calls += 1
+        return {"keys": [public_jwk]}
+
+    verifier = build_verifier(public_jwk, loader=load_jwks)
+    asyncio.run(verifier.authenticate(make_token(private_key)))
+    for unknown_kid in ("unknown-a", "unknown-b", "unknown-a"):
+        with pytest.raises(AuthError) as error:
+            asyncio.run(verifier.authenticate(make_token(private_key, kid=unknown_kid)))
+        assert error.value.status_code == 401
+    assert calls == 2
+
+
 def test_verifier_fails_closed_when_jwks_is_unavailable():
     private_key, public_jwk = make_keypair()
 
@@ -123,6 +141,23 @@ def test_verifier_fails_closed_when_jwks_is_unavailable():
         asyncio.run(verifier.authenticate(make_token(private_key)))
     assert error.value.status_code == 503
     assert "synthetic transport failure" not in str(error.value)
+
+
+def test_verifier_bounds_repeated_jwks_requests_after_refresh_failure():
+    private_key, _public_jwk = make_keypair()
+    calls = 0
+
+    async def unavailable():
+        nonlocal calls
+        calls += 1
+        raise OSError("synthetic transport failure")
+
+    verifier = build_verifier({}, loader=unavailable)
+    for _ in range(3):
+        with pytest.raises(AuthError) as error:
+            asyncio.run(verifier.authenticate(make_token(private_key)))
+        assert error.value.status_code == 503
+    assert calls == 1
 
 
 def test_verifier_fails_closed_when_live_session_check_is_unavailable():

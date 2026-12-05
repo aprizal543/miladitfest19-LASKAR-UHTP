@@ -49,14 +49,19 @@ class AuthVerifier:
         active_session_checker: SessionChecker | None = None,
         revocation_checker: RevocationChecker | None = None,
         cache_seconds: float = 300.0,
+        refresh_cooldown_seconds: float = 30.0,
     ):
         self.settings = settings
         self.jwks_loader = jwks_loader or self._load_jwks
         self.active_session_checker = active_session_checker or self._check_active_session
         self.revocation_checker = revocation_checker or (lambda _user_id, _session_id: False)
         self.cache_seconds = cache_seconds
+        self.refresh_cooldown_seconds = refresh_cooldown_seconds
         self._keys: dict[str, Any] = {}
         self._loaded_at = 0.0
+        self._last_unknown_kid_refresh = float("-inf")
+        self._last_unknown_kid_refresh_failed = False
+        self._last_jwks_refresh_attempt = float("-inf")
         self._jwks_lock = asyncio.Lock()
 
     async def authenticate(self, token: str) -> AuthenticatedPrincipal:
@@ -113,7 +118,7 @@ class AuthVerifier:
         if fresh:
             if kid in self._keys:
                 return self._keys[kid]
-            await self._refresh_jwks()
+            await self._refresh_for_unknown_kid(kid)
             if kid in self._keys:
                 return self._keys[kid]
             raise AuthError("invalid_token", 401)
@@ -124,31 +129,57 @@ class AuthVerifier:
 
     async def _refresh_jwks(self) -> None:
         async with self._jwks_lock:
+            now = time.monotonic()
+            if self._keys and now - self._loaded_at < self.cache_seconds:
+                return
+            if now - self._last_jwks_refresh_attempt < self.refresh_cooldown_seconds:
+                raise AuthError("jwks_unavailable", 503)
+            self._last_jwks_refresh_attempt = now
+            await self._load_and_cache_jwks()
+
+    async def _refresh_for_unknown_kid(self, kid: str) -> None:
+        async with self._jwks_lock:
+            if kid in self._keys:
+                return
+            now = time.monotonic()
+            if now - self._last_unknown_kid_refresh < self.refresh_cooldown_seconds:
+                if self._last_unknown_kid_refresh_failed:
+                    raise AuthError("jwks_unavailable", 503)
+                raise AuthError("invalid_token", 401)
+            self._last_unknown_kid_refresh = now
             try:
-                document = await self.jwks_loader()
-                entries = document.get("keys") if isinstance(document, dict) else None
-                if not isinstance(entries, list):
-                    raise ValueError("invalid JWKS")
-                keys: dict[str, Any] = {}
-                for entry in entries:
-                    if (
-                        not isinstance(entry, dict)
-                        or entry.get("kty") != "OKP"
-                        or entry.get("crv") != "Ed25519"
-                        or entry.get("use", "sig") != "sig"
-                        or entry.get("alg", "EdDSA") != "EdDSA"
-                        or not isinstance(entry.get("kid"), str)
-                    ):
-                        continue
-                    keys[entry["kid"]] = jwt.PyJWK.from_dict(entry, algorithm="EdDSA").key
-                if not keys:
-                    raise ValueError("no trusted signing keys")
+                await self._load_and_cache_jwks()
             except AuthError:
+                self._last_unknown_kid_refresh_failed = True
                 raise
-            except Exception as exc:
-                raise AuthError("jwks_unavailable", 503) from exc
-            self._keys = keys
-            self._loaded_at = time.monotonic()
+            self._last_unknown_kid_refresh_failed = False
+
+    async def _load_and_cache_jwks(self) -> None:
+        try:
+            document = await self.jwks_loader()
+            entries = document.get("keys") if isinstance(document, dict) else None
+            if not isinstance(entries, list):
+                raise ValueError("invalid JWKS")
+            keys: dict[str, Any] = {}
+            for entry in entries:
+                if (
+                    not isinstance(entry, dict)
+                    or entry.get("kty") != "OKP"
+                    or entry.get("crv") != "Ed25519"
+                    or entry.get("use", "sig") != "sig"
+                    or entry.get("alg", "EdDSA") != "EdDSA"
+                    or not isinstance(entry.get("kid"), str)
+                ):
+                    continue
+                keys[entry["kid"]] = jwt.PyJWK.from_dict(entry, algorithm="EdDSA").key
+            if not keys:
+                raise ValueError("no trusted signing keys")
+        except AuthError:
+            raise
+        except Exception as exc:
+            raise AuthError("jwks_unavailable", 503) from exc
+        self._keys = keys
+        self._loaded_at = time.monotonic()
 
     async def _load_jwks(self) -> dict[str, Any]:
         async with httpx.AsyncClient(timeout=self.settings.request_timeout_seconds) as client:

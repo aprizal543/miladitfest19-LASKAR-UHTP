@@ -10,6 +10,7 @@ from starlette.datastructures import UploadFile
 from app.ai.gemini import GeminiAdapter, ProviderError
 from app.ai.tasks import AIValidationError, Fact, extract_cv
 from app.auth.verification import AuthenticatedPrincipal, require_authenticated_user
+from app.core.rate_limit import enforce_user_rate_limit
 from app.parsers.documents import DocumentError, EvidenceBlock, parse_cv
 from app.services.sessions import InvalidSessionTransition, SessionNotFound, StaleSessionETag
 
@@ -88,6 +89,7 @@ async def update_cv(
     response: Response,
     if_match: Annotated[str, Header(alias="If-Match", pattern=r'^"[^\"]+"$')],
 ) -> dict:
+    enforce_user_rate_limit(request, principal.user_id, "cv-update", limit=10, window_seconds=3600)
     store = request.app.state.analysis_sessions
     try:
         current = store.check_etag(session_id, principal.user_id, principal.session_id, if_match)
@@ -116,7 +118,7 @@ async def update_cv(
             if not consent:
                 raise _error(403, "consent_denied")
             if not getattr(request.app.state, "ai_processing_policy_verified", False):
-                raise _error(503, "provider_policy_unverified")
+                raise _error(503, "ai_unavailable")
             upload = form.get("file")
             if not isinstance(upload, UploadFile):
                 raise _error(422, "invalid_request")
@@ -126,30 +128,36 @@ async def update_cv(
             }
             extension = "." + (upload.filename or "").lower().rsplit(".", 1)[-1]
             if extension not in accepted_types or upload.content_type != accepted_types[extension]:
-                raise _error(415, "unsupported_media")
+                raise _error(415, "unsupported_document")
             data = await upload.read(10 * 1024 * 1024 + 1)
             parsed = parse_cv(upload.filename or "", data)
             adapter = getattr(request.app.state, "ai_adapter", None) or GeminiAdapter(
                 allow_live=False
             )
-            extracted = await extract_cv(adapter, list(parsed.evidence))
+            capacity = request.app.state.ai_capacity
+            if not await capacity.try_acquire():
+                raise HTTPException(
+                    status_code=429,
+                    detail={"code": "rate_limited"},
+                    headers={"Retry-After": "5"},
+                )
+            try:
+                extracted = await extract_cv(adapter, list(parsed.evidence))
+            finally:
+                await capacity.release()
             profile = _profile(extracted, parsed.evidence)
         except DocumentError as exc:
             code = {
                 "upload_too_large": (413, "file_too_large"),
-                "unsupported_media": (415, "unsupported_media"),
-                "invalid_signature": (415, "unsupported_media"),
-            }.get(exc.code, (422, "invalid_document"))
+                "unsupported_media": (415, "unsupported_document"),
+                "invalid_signature": (415, "unsupported_document"),
+            }.get(exc.code, (422, "document_unreadable"))
             raise _error(*code) from exc
         except ProviderError as exc:
-            code = (
-                "provider_policy_unverified"
-                if exc.code == "live_not_authorized"
-                else "ai_provider_unavailable"
-            )
+            code = "ai_unavailable"
             raise _error(503, code) from exc
         except AIValidationError as exc:
-            raise _error(502, "ai_invalid_response") from exc
+            raise _error(502, "ai_unavailable") from exc
         finally:
             await form.close()
 
@@ -189,7 +197,7 @@ async def update_cv(
         }
 
     if content_type != "application/json":
-        raise _error(415, "unsupported_media")
+        raise _error(415, "unsupported_document")
     try:
         payload = CvConfirmationDTO.model_validate(await request.json())
     except (ValidationError, ValueError) as exc:

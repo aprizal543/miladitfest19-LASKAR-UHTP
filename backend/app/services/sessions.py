@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import secrets
 import threading
+import time
 from collections.abc import Callable
 from copy import deepcopy
 from dataclasses import dataclass, field
@@ -31,6 +32,18 @@ ABSOLUTE_LIFETIME = timedelta(hours=4)
 
 class SessionNotFound(Exception):
     pass
+
+
+class SessionRevoked(Exception):
+    """A request authenticated before revocation may not create new state."""
+
+
+class SessionLimitReached(Exception):
+    """An owner reached the configured active analysis-session limit."""
+
+
+class SessionCapacityReached(Exception):
+    """The single-process session store reached its configured capacity."""
 
 
 class StaleSessionETag(Exception):
@@ -105,9 +118,23 @@ class AnalysisSession:
 class AnalysisSessionStore:
     """Thread-atomic store; use one Uvicorn worker while sessions are in memory."""
 
-    def __init__(self, *, clock: Callable[[], datetime] | None = None):
+    def __init__(
+        self,
+        *,
+        clock: Callable[[], datetime] | None = None,
+        revocation_retention_seconds: float = 300.0,
+        max_sessions: int = 500,
+        max_sessions_per_user: int = 3,
+    ):
+        if max_sessions < 1 or max_sessions_per_user < 1:
+            raise ValueError("session limits must be positive")
         self._clock = clock or (lambda: datetime.now(UTC))
+        self._revocation_retention_seconds = revocation_retention_seconds
+        self._max_sessions = max_sessions
+        self._max_sessions_per_user = max_sessions_per_user
         self._sessions: dict[UUID, AnalysisSession] = {}
+        self._revoked_auth_sessions: dict[str, float] = {}
+        self._revoked_users: dict[str, float] = {}
         self._lock = threading.RLock()
 
     @staticmethod
@@ -119,10 +146,34 @@ class AnalysisSessionStore:
         for key in expired:
             del self._sessions[key]
 
+    def _prune_revocations_locked(self) -> None:
+        now = time.monotonic()
+        self._revoked_auth_sessions = {
+            key: expiry for key, expiry in self._revoked_auth_sessions.items() if expiry > now
+        }
+        self._revoked_users = {
+            key: expiry for key, expiry in self._revoked_users.items() if expiry > now
+        }
+
+    def _is_revoked_locked(self, owner_user_id: str, auth_session_id: str) -> bool:
+        self._prune_revocations_locked()
+        return (
+            auth_session_id in self._revoked_auth_sessions or owner_user_id in self._revoked_users
+        )
+
     def create(self, owner_user_id: str, auth_session_id: str) -> AnalysisSession:
         with self._lock:
             now = self._clock()
             self._expire_locked(now)
+            if self._is_revoked_locked(owner_user_id, auth_session_id):
+                raise SessionRevoked
+            if len(self._sessions) >= self._max_sessions:
+                raise SessionCapacityReached
+            if (
+                sum(item.owner_user_id == owner_user_id for item in self._sessions.values())
+                >= self._max_sessions_per_user
+            ):
+                raise SessionLimitReached
             item = AnalysisSession(
                 session_id=uuid4(),
                 owner_user_id=owner_user_id,
@@ -141,6 +192,8 @@ class AnalysisSessionStore:
     ) -> AnalysisSession:
         now = self._clock()
         self._expire_locked(now)
+        if self._is_revoked_locked(owner_user_id, auth_session_id):
+            raise SessionNotFound
         item = self._sessions.get(session_id)
         if (
             item is None
@@ -277,6 +330,9 @@ class AnalysisSessionStore:
 
     def revoke_auth_session(self, auth_session_id: str) -> None:
         with self._lock:
+            self._revoked_auth_sessions[auth_session_id] = (
+                time.monotonic() + self._revocation_retention_seconds
+            )
             doomed = [
                 key
                 for key, item in self._sessions.items()
@@ -287,6 +343,9 @@ class AnalysisSessionStore:
 
     def revoke_user(self, owner_user_id: str) -> None:
         with self._lock:
+            self._revoked_users[owner_user_id] = (
+                time.monotonic() + self._revocation_retention_seconds
+            )
             doomed = [
                 key for key, item in self._sessions.items() if item.owner_user_id == owner_user_id
             ]

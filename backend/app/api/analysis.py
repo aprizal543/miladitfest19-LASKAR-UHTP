@@ -7,8 +7,10 @@ from uuid import UUID, uuid4
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from app.ai.capacity import InferenceCapacity
 from app.ai.gemini import GeminiAdapter
 from app.auth.verification import AuthenticatedPrincipal, require_authenticated_user
+from app.core.rate_limit import enforce_user_rate_limit
 from app.repositories.catalog import load_skill_taxonomy
 from app.services.analysis import run_analysis
 from app.services.sessions import InvalidSessionTransition, SessionNotFound, StaleSessionETag
@@ -39,6 +41,9 @@ async def create_analysis(
     response: Response,
     if_match: Annotated[str, Header(alias="If-Match", pattern=r'^"[^\"]+"$')],
 ) -> dict:
+    enforce_user_rate_limit(
+        request, principal.user_id, "analysis-submit", limit=10, window_seconds=3600
+    )
     store = request.app.state.analysis_sessions
     try:
         current = store.check_etag(session_id, principal.user_id, principal.session_id, if_match)
@@ -56,7 +61,7 @@ async def create_analysis(
     if not current.ai_consent:
         raise _error(422, "consent_required")
     if not getattr(request.app.state, "ai_processing_policy_verified", False):
-        raise _error(503, "provider_policy_unverified")
+        raise _error(503, "ai_unavailable")
     if current.cv_profile is None or current.state not in {
         "cv_confirmed",
         "awaiting_target",
@@ -77,6 +82,13 @@ async def create_analysis(
     if not payload.job_description.strip():
         raise _error(422, "job_description_required")
 
+    capacity: InferenceCapacity = request.app.state.ai_capacity
+    if not await capacity.try_acquire():
+        raise HTTPException(
+            status_code=429,
+            detail={"code": "rate_limited"},
+            headers={"Retry-After": "5"},
+        )
     analysis_id = uuid4()
     try:
         snapshot = store.mutate(
@@ -96,13 +108,18 @@ async def create_analysis(
             },
         )
     except StaleSessionETag as exc:
+        await capacity.release()
         raise HTTPException(
             status_code=412,
             detail={"code": "revision_conflict", "revision": exc.revision},
             headers={"ETag": exc.current_etag},
         ) from exc
     except InvalidSessionTransition as exc:
+        await capacity.release()
         raise _error(422, "invalid_state_transition") from exc
+    except SessionNotFound as exc:
+        await capacity.release()
+        raise _error(404, "session_not_found") from exc
 
     canonical_skills = getattr(request.app.state, "canonical_skills", None)
     aliases = getattr(request.app.state, "verified_skill_aliases", None)
@@ -113,15 +130,33 @@ async def create_analysis(
             )
         except Exception:
             canonical_skills, aliases = [], {}
-    task = asyncio.create_task(
-        run_analysis(
-            getattr(request.app.state, "ai_adapter", None) or GeminiAdapter(allow_live=False),
-            store,
-            snapshot,
-            canonical_skills,
-            aliases or {},
+
+    async def execute_analysis() -> None:
+        try:
+            await run_analysis(
+                getattr(request.app.state, "ai_adapter", None) or GeminiAdapter(allow_live=False),
+                store,
+                snapshot,
+                canonical_skills,
+                aliases or {},
+            )
+        finally:
+            await capacity.release()
+
+    try:
+        task = asyncio.create_task(execute_analysis())
+    except Exception:
+        await capacity.release()
+        store.fail_analysis(
+            session_id,
+            principal.user_id,
+            principal.session_id,
+            analysis_id,
+            snapshot.analysis_revision,
+            snapshot.revision,
+            "analysis_unavailable",
         )
-    )
+        raise
     request.app.state.analysis_tasks.add(task)
     task.add_done_callback(request.app.state.analysis_tasks.discard)
     response.headers["ETag"] = snapshot.etag

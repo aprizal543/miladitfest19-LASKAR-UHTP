@@ -16,9 +16,68 @@ from app.main import create_app
 from app.services.sessions import (
     AnalysisSessionStore,
     InvalidSessionTransition,
+    SessionCapacityReached,
+    SessionLimitReached,
     SessionNotFound,
+    SessionRevoked,
     StaleSessionETag,
 )
+
+
+def test_revocation_fence_blocks_session_created_by_request_already_in_flight():
+    store = AnalysisSessionStore()
+    store.revoke_auth_session("auth-a")
+
+    with pytest.raises(SessionRevoked):
+        store.create("user-a", "auth-a")
+
+
+def test_user_revocation_fence_blocks_new_sessions_for_revoked_user():
+    store = AnalysisSessionStore()
+    store.revoke_user("user-a")
+
+    with pytest.raises(SessionRevoked):
+        store.create("user-a", "auth-b")
+
+
+def test_cv_upload_error_codes_match_frozen_api_contract():
+    app = create_app(Settings(_env_file=None))
+    app.dependency_overrides[require_authenticated_user] = lambda: AuthenticatedPrincipal(
+        user_id="user-a", session_id="auth-a"
+    )
+    with TestClient(app) as client:
+        created = client.post("/api/v1/sessions")
+        session_id = created.json()["session_id"]
+        headers = {"If-Match": created.headers["etag"]}
+
+        unsupported = client.put(
+            f"/api/v1/sessions/{session_id}/cv",
+            content=b"synthetic document",
+            headers={**headers, "Content-Type": "application/octet-stream"},
+        )
+        assert unsupported.status_code == 415
+        assert unsupported.json()["error"]["code"] == "unsupported_document"
+
+        unavailable = client.put(
+            f"/api/v1/sessions/{session_id}/cv",
+            data={"consent": "true"},
+            files={"file": ("synthetic.pdf", b"synthetic", "application/pdf")},
+            headers=headers,
+        )
+        assert unavailable.status_code == 503
+        assert unavailable.json()["error"]["code"] == "ai_unavailable"
+
+
+def test_session_store_limits_active_sessions_per_user_and_globally():
+    store = AnalysisSessionStore(max_sessions=4, max_sessions_per_user=2)
+    store.create("user-a", "auth-a")
+    store.create("user-a", "auth-a")
+    with pytest.raises(SessionLimitReached):
+        store.create("user-a", "auth-a")
+    store.create("user-b", "auth-b")
+    store.create("user-c", "auth-c")
+    with pytest.raises(SessionCapacityReached):
+        store.create("user-d", "auth-d")
 
 
 def test_creation_and_get_refresh_expiry_without_revision_change():
@@ -208,6 +267,25 @@ def test_session_api_requires_auth_and_returns_contract_etag():
         assert viewed.status_code == 200
         assert viewed.headers["etag"] != created.headers["etag"]
         assert viewed.json()["revision"] == 0
+
+
+def test_session_creation_returns_contract_rate_limit_and_retry_after():
+    app = create_app(Settings(_env_file=None))
+    app.dependency_overrides[require_authenticated_user] = lambda: AuthenticatedPrincipal(
+        user_id="user-a", session_id="auth-a"
+    )
+    for _ in range(10):
+        assert (
+            app.state.rate_limiter.check("user-a:session-create", limit=10, window_seconds=60)
+            is None
+        )
+
+    with TestClient(app) as client:
+        limited = client.post("/api/v1/sessions")
+
+    assert limited.status_code == 429
+    assert limited.json()["error"]["code"] == "rate_limited"
+    assert int(limited.headers["retry-after"]) >= 1
 
 
 def test_session_api_delete_requires_current_if_match():

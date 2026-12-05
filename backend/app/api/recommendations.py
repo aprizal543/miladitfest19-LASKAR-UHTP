@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from app.auth.verification import AuthenticatedPrincipal, require_authenticated_user
+from app.core.rate_limit import enforce_user_rate_limit
 from app.domain.career import rank_courses
 from app.repositories.catalog import load_verified_courses
 from app.services.sessions import InvalidSessionTransition, SessionNotFound, StaleSessionETag
@@ -116,6 +117,9 @@ async def create_recommendations(
     response: Response,
     if_match: Annotated[str, Header(alias="If-Match", pattern=r'^"[^\"]+"$')],
 ) -> dict:
+    enforce_user_rate_limit(
+        request, principal.user_id, "recommendation", limit=30, window_seconds=60
+    )
     store = request.app.state.analysis_sessions
     try:
         current = store.check_etag(session_id, principal.user_id, principal.session_id, if_match)

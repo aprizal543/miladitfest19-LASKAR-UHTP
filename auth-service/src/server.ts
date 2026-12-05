@@ -8,6 +8,7 @@ import { loadAuthConfig, type AuthConfig } from "./config.js";
 import { createAuthPool, verifyAuthSchema } from "./database.js";
 import { createPrivateRouter, type ActiveSessionLookup } from "./private-routes.js";
 import { isActiveSession } from "./session-lookup.js";
+import { InMemoryRateLimiter } from "./rate-limit.js";
 
 export function createAuthApp(
   config: AuthConfig,
@@ -20,6 +21,26 @@ export function createAuthApp(
     response.setHeader("X-Content-Type-Options", "nosniff");
     response.setHeader("Referrer-Policy", "no-referrer");
     response.setHeader("Cache-Control", "no-store");
+    next();
+  });
+  const authRateLimiter = new InMemoryRateLimiter();
+  app.use("/api/auth", (request, response, next) => {
+    // Use the socket peer only. X-Forwarded-For is untrusted unless a proxy is configured.
+    const peer = request.socket.remoteAddress ?? "unknown";
+    const route = request.originalUrl.split("?", 1)[0];
+    const generalRetry = authRateLimiter.check(`all:${peer}`, 120, 60_000);
+    const targetedRetry =
+      request.method === "POST" && route === "/api/auth/sign-in/social"
+        ? authRateLimiter.check(`google-sign-in:${peer}`, 10, 60_000)
+        : route === "/api/auth/callback/google"
+          ? authRateLimiter.check(`google-callback:${peer}`, 30, 60_000)
+          : null;
+    const retryAfter = generalRetry ?? targetedRetry;
+    if (retryAfter !== null) {
+      response.setHeader("Retry-After", String(retryAfter));
+      response.status(429).json({ code: "rate_limited" });
+      return;
+    }
     next();
   });
   app.all("/api/auth/*splat", toNodeHandler(auth));

@@ -6,7 +6,15 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response
 
 from app.auth.verification import AuthenticatedPrincipal, require_authenticated_user
-from app.services.sessions import AnalysisSession, SessionNotFound, StaleSessionETag
+from app.core.rate_limit import enforce_user_rate_limit
+from app.services.sessions import (
+    AnalysisSession,
+    SessionCapacityReached,
+    SessionLimitReached,
+    SessionNotFound,
+    SessionRevoked,
+    StaleSessionETag,
+)
 
 router = APIRouter(prefix="/api/v1/sessions", tags=["Sessions"])
 Principal = Annotated[AuthenticatedPrincipal, Depends(require_authenticated_user)]
@@ -46,7 +54,19 @@ def _raise_stale(exc: StaleSessionETag) -> None:
 
 @router.post("", status_code=201, operation_id="createSession")
 async def create_session(request: Request, principal: Principal, response: Response) -> dict:
-    item = _store(request).create(principal.user_id, principal.session_id)
+    enforce_user_rate_limit(
+        request, principal.user_id, "session-create", limit=10, window_seconds=60
+    )
+    try:
+        item = _store(request).create(principal.user_id, principal.session_id)
+    except SessionRevoked as exc:
+        raise HTTPException(status_code=401, detail={"code": "inactive_session"}) from exc
+    except (SessionCapacityReached, SessionLimitReached) as exc:
+        raise HTTPException(
+            status_code=429,
+            detail={"code": "rate_limited"},
+            headers={"Retry-After": "60"},
+        ) from exc
     response.headers["ETag"] = item.etag
     return {
         "session_id": str(item.session_id),

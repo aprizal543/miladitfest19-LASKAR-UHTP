@@ -1,7 +1,7 @@
 # Recommendation Engine Specification
 
 **Version:** 0.3 (R1 RC1)<br>
-**Status:** Proposed heuristic; catalog verification `PENDING_VERIFICATION`<br>
+**Status:** Proposed heuristic; four Saylor records verified on Neon development; production catalog remains unavailable<br>
 **Owner:** Aprizal (AI / Data Engineering)<br>
 **Purpose:** Define course eligibility, hard filters, deterministic ranking and empty states.<br>
 **Requirements:** FR-COURSE-001/002, FR-PREF-001, BR-005…BR-008/014.<br>
@@ -9,7 +9,7 @@
 
 ## Eligibility gate
 
-Return course records only when all are true: metadata is verified; metadata use is permitted; provider and official source are known; URL is official and available; skill coverage is reviewed and relevant; record is active and not stale; required metadata is present for any hard user filter. Catalog readiness is currently unverified. Historical research found zero permitted records. Saylor University is the primary source candidate and Microsoft Learn an additional candidate; neither is a production catalog until item-level terms/metadata and availability are verified.
+Return course records only when all are true: metadata is verified; metadata use is permitted; provider and official source are known; URL is official and available; skill coverage is reviewed and relevant; record is active and not stale; required metadata is present for any hard user filter. Neon development now contains four permitted Saylor records for Python, JavaScript, SQL, and Microsoft Excel. This development catalog is not production data; no production branch was accessed or seeded. Historical research found zero permitted records before H5.
 
 Only a current `analysis_revision` may supply learning-need IDs. The recommendation request must reference valid IDs from that revision and include explicit decisions. Reject unknown, stale, duplicated, or unrelated IDs. `willing_to_learn` is the only state eligible for course filtering; `already_mastered` maps to improving CV evidence, `needs_clarification` prompts the user, and `not_selected` returns no course. Missing CV evidence alone never triggers a course. Never use an LLM to invent, source, enrich or rank catalog records.
 
@@ -52,3 +52,7 @@ Every catalog record includes title, provider, official URL, skill tags, difficu
 ## Limits
 
 Weights and subscore mappings are proposed configurable heuristics, not user-tested. No permitted production catalog currently exists, so ranking quality is unmeasured and course cards must not be fabricated. Provider permissions, catalog owner, refresh cadence and minimum accepted metadata completeness remain open dependencies.
+
+## H5 development catalog verification
+
+On 2026-12-05, four Saylor course records were added idempotently to Neon development: [CS105 Introduction to Python](https://learn.saylor.org/course/cs105), [PRDV401 Introduction to JavaScript I](https://learn.saylor.org/course/prdv401), [CS403 Introduction to Modern Database Systems](https://learn.saylor.org/course/cs403), and [PRDV004 Spreadsheets](https://learn.saylor.org/course/prdv004). Titles, access, durations, and skill coverage were reviewed against the linked official pages and syllabi. Saylor's course pages state that authored content, excluding final exams and third-party materials, is licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); the seed stores only minimal attributed metadata and links, and copies no course content. The permission basis and source URL are retained per record. A 30-day next-review timestamp is an operational seed default, not an approved catalog refresh policy. Neon testing remains empty; production was not accessed.

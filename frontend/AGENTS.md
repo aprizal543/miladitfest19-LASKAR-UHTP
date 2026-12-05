@@ -31,7 +31,7 @@ React + TypeScript + Vite, Tailwind CSS v4, shadcn/ui (Radix, preset Nova) di `s
 - Nama di kode bahasa Inggris. Teks UI bahasa Indonesia sesuai docs; komentar boleh bahasa Indonesia.
 - Tanpa em dash atau en dash di teks mana pun. Pakai titik dua, koma, kurung, atau tanda hubung biasa (-).
 - Warna lewat token CSS di `src/index.css` (class seperti `bg-primary`), tanpa hex di komponen. Jangan hapus `@custom-variant dark`.
-- Tanpa data karangan: tidak ada angka, profil, hasil analisis, testimoni, atau kursus palsu di UI. Fixture hanya di `src/fixtures/synthetic-*` dan hanya tampil di mode fixture (`VITE_USE_FIXTURES=true`) dengan banner "Data contoh sintetis".
+- Tanpa data karangan: tidak ada angka, profil, hasil analisis, testimoni, atau kursus palsu di UI. Fixture hanya di `src/fixtures/synthetic-*` dan hanya tampil di mode fixture (`VITE_USE_FIXTURES=true`). Tanpa banner penanda (keputusan Khairul, 5 Des).
 - Jangan menyentuh `.env*`, `package.json`, `package-lock.json`, `node_modules/`, atau folder di luar `frontend/`. Jangan menjalankan `npm install`, `npx shadcn`, atau perintah lain yang mengubah dependency: lanjutkan bagian lain lalu laporkan nama paket atau komponen yang dibutuhkan.
 - Semua pekerjaan dilakukan langsung pada `main`; feature branch, branch `develop`, dan pull request bukan alur rutin. Fetch `origin/main` sebelum mulai dan sebelum push. Jika remote lebih baru, sinkronkan secara non-destruktif dan pertahankan semua pekerjaan. Jangan force push, reset destruktif, menghapus pekerjaan Aprizal, atau mengambil alih modul backend/authentication. Commit dan push perubahan frontend yang menjadi tanggung jawab Khairul dengan standar repository.
 - Tulis file dengan tool edit bawaan, bukan heredoc, `sed`, atau redirect `>`.

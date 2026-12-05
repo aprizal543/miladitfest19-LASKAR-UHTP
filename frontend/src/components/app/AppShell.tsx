@@ -6,7 +6,6 @@ import {
   ConfirmDialog,
   type ConfirmAction,
 } from "@/components/app/ConfirmDialog"
-import { FixtureBanner } from "@/components/app/FixtureBanner"
 import { MobileBottomNav } from "@/components/app/MobileBottomNav"
 import { SiteHeader } from "@/components/app/SiteHeader"
 import { WorkflowStepper } from "@/components/app/WorkflowStepper"
@@ -89,7 +88,6 @@ export function AppShell({
           expiresAt={session?.expires_at ?? null}
           onEndSession={() => setDialogAction("end_session")}
         />
-        <FixtureBanner />
 
         <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-6 px-4 pt-8 pb-28 sm:px-6 md:pb-8 lg:px-12">
           <section className="border-b border-border pb-8">

@@ -1,7 +1,6 @@
 import { useState } from "react"
 import { AlertCircle } from "lucide-react"
 
-import { FixtureBanner } from "@/components/app/FixtureBanner"
 import { Wordmark } from "@/components/app/Wordmark"
 import { DecorShape } from "@/components/landing/DecorShape"
 import { Alert, AlertDescription } from "@/components/ui/alert"
@@ -29,7 +28,6 @@ export function LoginScreen({ error, onRetry, onSignIn }: LoginScreenProps) {
 
   return (
     <div className="flex min-h-svh flex-col bg-cream">
-      <FixtureBanner />
       <main className="flex flex-1 items-center justify-center px-4 py-8 sm:py-12">
         <div className="relative grid w-full max-w-5xl overflow-hidden rounded-3xl bg-card shadow-xl md:min-h-[600px] md:grid-cols-[55fr_45fr]">
           <section className="relative flex min-h-[180px] flex-col justify-between overflow-hidden bg-linear-to-b from-sage/50 via-cream to-cream p-6 sm:px-8 md:p-10 md:pr-20 lg:pr-24">

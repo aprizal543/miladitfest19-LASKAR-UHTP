@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
 from app.api.health import router as health_router
+from app.api.sessions import router as sessions_router
 from app.auth.internal import router as internal_auth_router
 from app.auth.revocation import RevocationRegistry
 from app.auth.verification import AuthSettings, AuthVerifier
@@ -15,7 +16,9 @@ from app.core.config import Settings
 from app.db.session import dispose_database
 
 
-def _error(request: Request, code: str, message: str, status: int) -> JSONResponse:
+def _error(
+    request: Request, code: str, message: str, status: int, details: dict | None = None
+) -> JSONResponse:
     return JSONResponse(
         status_code=status,
         content={
@@ -24,7 +27,7 @@ def _error(request: Request, code: str, message: str, status: int) -> JSONRespon
                 "message": message,
                 "request_id": request.state.request_id,
                 "retryable": False,
-                "details": {},
+                "details": details or {},
             }
         },
         headers={"X-Request-ID": request.state.request_id, "Cache-Control": "no-store"},
@@ -42,6 +45,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
     app.state.settings = settings
     app.state.revocation_registry = RevocationRegistry()
+    from app.services.sessions import AnalysisSessionStore
+
+    app.state.analysis_sessions = AnalysisSessionStore()
     app.state.internal_service_secret = (
         settings.internal_service_secret.get_secret_value()
         if settings.internal_service_secret
@@ -81,9 +87,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.exception_handler(HTTPException)
     async def http_error(request: Request, exc: HTTPException):
-        if exc.status_code == 404:
-            return _error(request, "not_found", "Halaman tidak ditemukan.", 404)
-        return _error(request, "request_error", "Permintaan tidak dapat diproses.", exc.status_code)
+        detail = exc.detail if isinstance(exc.detail, dict) else {}
+        code = detail.get("code") or ("not_found" if exc.status_code == 404 else "request_error")
+        message = {
+            "not_found": "Halaman tidak ditemukan.",
+            "session_not_found": "Sesi analisis tidak ditemukan.",
+            "revision_conflict": "Data sesi telah berubah. Muat ulang sebelum mencoba kembali.",
+        }.get(code, "Permintaan tidak dapat diproses.")
+        details = (
+            {"current_revision": detail["revision"]} if detail.get("revision") is not None else {}
+        )
+        result = _error(request, code, message, exc.status_code, details)
+        for name, value in (exc.headers or {}).items():
+            result.headers[name] = value
+        return result
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(request: Request, _exc: RequestValidationError):
@@ -95,8 +112,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_credentials=False,
         allow_methods=["GET", "POST", "PUT", "DELETE"],
         allow_headers=["Authorization", "Content-Type", "If-Match"],
+        expose_headers=["ETag", "Retry-After", "X-Request-ID"],
     )
     app.include_router(health_router)
+    app.include_router(sessions_router)
     app.include_router(internal_auth_router)
     return app
 

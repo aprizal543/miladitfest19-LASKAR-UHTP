@@ -1,0 +1,196 @@
+"""Single-process temporary analysis session store."""
+
+from __future__ import annotations
+
+import secrets
+import threading
+from collections.abc import Callable
+from copy import deepcopy
+from dataclasses import dataclass, field
+from datetime import UTC, datetime, timedelta
+from typing import Literal
+from uuid import UUID, uuid4
+
+SessionState = Literal[
+    "created",
+    "awaiting_cv",
+    "cv_processing",
+    "awaiting_cv_confirmation",
+    "cv_confirmed",
+    "awaiting_target",
+    "analysis_processing",
+    "analysis_ready",
+    "recommendations_ready",
+    "expired",
+    "deleted",
+]
+
+INACTIVITY = timedelta(minutes=60)
+ABSOLUTE_LIFETIME = timedelta(hours=4)
+
+
+class SessionNotFound(Exception):
+    pass
+
+
+class StaleSessionETag(Exception):
+    def __init__(self, current_etag: str, revision: int):
+        self.current_etag = current_etag
+        self.revision = revision
+        super().__init__("revision_conflict")
+
+
+@dataclass
+class AnalysisSession:
+    session_id: UUID
+    owner_user_id: str
+    auth_session_id: str
+    revision: int
+    state: SessionState
+    created_at: datetime
+    last_activity_at: datetime
+    etag: str
+    analysis_revision: int = 0
+    current_analysis_id: UUID | None = None
+    cv_profile: dict | None = None
+    cv_text: str | None = None
+    cv_evidence: list[dict] = field(default_factory=list)
+    job_description: str | None = None
+    target_title: str | None = None
+    analysis: dict | None = None
+    recommendations: dict | None = None
+    learning_preferences: dict = field(default_factory=dict)
+
+    @property
+    def expires_at(self) -> datetime:
+        return min(self.last_activity_at + INACTIVITY, self.created_at + ABSOLUTE_LIFETIME)
+
+
+class AnalysisSessionStore:
+    """Thread-atomic store; use one Uvicorn worker while sessions are in memory."""
+
+    def __init__(self, *, clock: Callable[[], datetime] | None = None):
+        self._clock = clock or (lambda: datetime.now(UTC))
+        self._sessions: dict[UUID, AnalysisSession] = {}
+        self._lock = threading.RLock()
+
+    @staticmethod
+    def _etag() -> str:
+        return f'"fk-{secrets.token_urlsafe(24)}"'
+
+    def _expire_locked(self, now: datetime) -> None:
+        expired = [key for key, item in self._sessions.items() if item.expires_at <= now]
+        for key in expired:
+            del self._sessions[key]
+
+    def create(self, owner_user_id: str, auth_session_id: str) -> AnalysisSession:
+        with self._lock:
+            now = self._clock()
+            self._expire_locked(now)
+            item = AnalysisSession(
+                session_id=uuid4(),
+                owner_user_id=owner_user_id,
+                auth_session_id=auth_session_id,
+                revision=0,
+                state="created",
+                created_at=now,
+                last_activity_at=now,
+                etag=self._etag(),
+            )
+            self._sessions[item.session_id] = item
+            return deepcopy(item)
+
+    def _owned_locked(
+        self, session_id: UUID, owner_user_id: str, auth_session_id: str
+    ) -> AnalysisSession:
+        now = self._clock()
+        self._expire_locked(now)
+        item = self._sessions.get(session_id)
+        if (
+            item is None
+            or item.owner_user_id != owner_user_id
+            or item.auth_session_id != auth_session_id
+        ):
+            raise SessionNotFound
+        return item
+
+    def get(self, session_id: UUID, owner_user_id: str, auth_session_id: str) -> AnalysisSession:
+        with self._lock:
+            item = self._owned_locked(session_id, owner_user_id, auth_session_id)
+            item.last_activity_at = self._clock()
+            item.etag = self._etag()
+            return deepcopy(item)
+
+    def peek(self, session_id: UUID) -> AnalysisSession:
+        """Internal/testing snapshot; it does not refresh user activity."""
+        with self._lock:
+            item = self._sessions.get(session_id)
+            if item is None:
+                raise SessionNotFound
+            return deepcopy(item)
+
+    def mutate(
+        self,
+        session_id: UUID,
+        owner_user_id: str,
+        auth_session_id: str,
+        if_match: str,
+        *,
+        state: SessionState | None = None,
+        changes: dict | None = None,
+        increment_analysis_revision: bool = False,
+    ) -> AnalysisSession:
+        with self._lock:
+            item = self._owned_locked(session_id, owner_user_id, auth_session_id)
+            if not secrets.compare_digest(item.etag, if_match):
+                raise StaleSessionETag(item.etag, item.revision)
+            if state is not None:
+                item.state = state
+            for key, value in (changes or {}).items():
+                if key.startswith("_") or not hasattr(item, key):
+                    raise ValueError("invalid session field")
+                setattr(item, key, deepcopy(value))
+            if increment_analysis_revision:
+                item.analysis_revision += 1
+            item.revision += 1
+            item.last_activity_at = self._clock()
+            item.etag = self._etag()
+            return deepcopy(item)
+
+    def delete(
+        self, session_id: UUID, owner_user_id: str, auth_session_id: str, if_match: str
+    ) -> None:
+        with self._lock:
+            item = self._owned_locked(session_id, owner_user_id, auth_session_id)
+            if not secrets.compare_digest(item.etag, if_match):
+                raise StaleSessionETag(item.etag, item.revision)
+            del self._sessions[session_id]
+
+    def revoke_auth_session(self, auth_session_id: str) -> None:
+        with self._lock:
+            doomed = [
+                key
+                for key, item in self._sessions.items()
+                if item.auth_session_id == auth_session_id
+            ]
+            for key in doomed:
+                del self._sessions[key]
+
+    def revoke_user(self, owner_user_id: str) -> None:
+        with self._lock:
+            doomed = [
+                key for key, item in self._sessions.items() if item.owner_user_id == owner_user_id
+            ]
+            for key in doomed:
+                del self._sessions[key]
+
+    def cleanup_expired(self) -> int:
+        with self._lock:
+            before = len(self._sessions)
+            self._expire_locked(self._clock())
+            return before - len(self._sessions)
+
+    def count(self) -> int:
+        with self._lock:
+            self._expire_locked(self._clock())
+            return len(self._sessions)

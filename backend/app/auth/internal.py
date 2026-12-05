@@ -37,6 +37,7 @@ async def revoke_session(
 ) -> dict[str, bool]:
     registry = _authorize(request, service_secret)
     registry.revoke_session(payload.session_id)
+    request.app.state.analysis_sessions.revoke_auth_session(payload.session_id)
     return {"revoked": True}
 
 
@@ -48,4 +49,5 @@ async def revoke_user(
 ) -> dict[str, bool]:
     registry = _authorize(request, service_secret)
     registry.revoke_user(payload.user_id)
+    request.app.state.analysis_sessions.revoke_user(payload.user_id)
     return {"revoked": True}

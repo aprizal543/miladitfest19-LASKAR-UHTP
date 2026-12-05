@@ -2,7 +2,7 @@
 
 ## Product and repository
 
-FixKarier is an evidence-based AI Career Assistant for Indonesian fresh graduates, final-year students, and entry-level job seekers, aligned with SDG 8. It supports career preparation without employment guarantees, unsupported employability/ATS scores, or claims that missing CV evidence proves missing ability. This official repository is a clean-start monorepo. The current H0 scope is documentation and repository structure; do not import historical implementation artifacts or Git history.
+FixKarier is an evidence-based AI Career Assistant for Indonesian fresh graduates, final-year students, and entry-level job seekers, aligned with SDG 8. It supports career preparation without employment guarantees, unsupported employability/ATS scores, or claims that missing CV evidence proves missing ability. This official repository is a clean-start monorepo. H0 initialized the shared documentation. Khairul's remote commit `31fb097` added the initial Vite/shadcn frontend scaffold; preserve that work and do not change frontend source during H1 backend/environment tasks. Do not import historical implementation artifacts or Git history.
 
 Career business logic belongs in a Python/FastAPI modular monolith. The required Better Auth service is a separate runtime inside this repository. There are exactly two application developers: Aprizal owns `backend/` and `auth-service/`; Khairul Anuar owns `frontend/`. Shared documentation ownership is recorded in [team responsibilities](docs/05-development/TEAM_RESPONSIBILITIES.md).
 

@@ -20,5 +20,7 @@
 - **ID:** H1.1; **waktu:** 2026-12-05 10:57 WIB; **pengembang:** Aprizal dengan bantuan AI agent Codex; **modul:** dokumentasi dan tata kerja.
 - **Perubahan:** menetapkan pengembangan langsung pada `main`, sinkronisasi aman sebelum mulai/push, larangan force push dan penimpaan kerja, dokumentasi perubahan bermakna, format commit bahasa Indonesia, serta struktur catatan checkpoint stabil. Aturan diperbarui pada root, modul, panduan, tanggung jawab tim, keputusan, dan roadmap.
 - **Pemeriksaan aktual:** tautan Markdown pada dokumen H1.1 lulus; konsistensi aturan direct-to-main lulus; `git diff --check` lulus. Tidak ada pengujian aplikasi karena perubahan hanya dokumentasi.
-- **Kendala:** sesudah fetch, `origin/main` memiliki commit baru `31fb097` dari pekerjaan frontend Khairul, termasuk perubahan `frontend/AGENTS.md`. Perubahan itu dipertahankan; sinkronisasi non-destruktif harus diselesaikan sebelum push H1.1.
-- **Tahap berikutnya:** integrasikan dokumentasi H1.1 dengan commit remote tanpa menimpa instruksi Khairul, lalu lanjutkan inventaris environment dan discovery skills.
+- **Sinkronisasi:** fetch menemukan commit `31fb097` dari Khairul yang menambah scaffold awal Vite/shadcn dan instruksi frontend. Riwayat digabung non-destruktif; konflik `frontend/AGENTS.md` diselesaikan dengan mempertahankan seluruh panduan Khairul lalu menyelaraskan aturan Git. Source frontend tidak diubah.
+- **Kesiapan merge (2026-12-05 11:01 WIB):** seluruh perubahan remote tetap dipertahankan. Direktori `frontend/node_modules` belum tersedia; build/lint tidak dijalankan dan dependency tidak dipasang. Pemeriksaan ini hanya mengubah dokumentasi.
+- **Kendala:** sinkronisasi selesai; push checkpoint H1.1 menunggu fetch final dan commit merge.
+- **Tahap berikutnya:** push aturan H1.1 ke `main`, lalu lanjutkan inventaris environment dan discovery skills.

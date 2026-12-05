@@ -40,7 +40,7 @@ Frontend `5173`, career API `8000`, authentication service `3001`. Do not change
 
 ## Current status
 
-H0 documentation and repository initialization only. No application source code, framework scaffolding, dependency manifests, database migrations, or generated implementation files are included. Historical AI and test results are diagnostic evidence only and do not represent this repository's implementation.
+H0 initialized the shared documentation and repository structure. After H0, Khairul pushed commit `31fb097` with the initial Vite/shadcn frontend scaffold. This H1 work preserves that remote change and does not modify frontend source. Backend, authentication, and AI feature implementation have not been started by this H1 task. Historical AI and test results remain diagnostic evidence only.
 
 ## Aturan kolaborasi
 

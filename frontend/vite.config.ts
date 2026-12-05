@@ -11,4 +11,10 @@ export default defineConfig({
       "@": resolve(import.meta.dirname, "./src"),
     },
   },
+  server: {
+    proxy: {
+      "/api/auth": "http://localhost:3001",
+      "/api/v1": "http://localhost:8000",
+    },
+  },
 })

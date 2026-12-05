@@ -34,7 +34,7 @@ type AppSidebarProps = {
 }
 
 const STAGE_BUTTON_CLASS =
-  "h-10 gap-3 px-3 text-sidebar-foreground/70 [&_svg]:size-[18px] data-active:bg-sidebar-primary data-active:font-semibold data-active:text-sidebar-primary-foreground hover:data-active:bg-sidebar-primary/90"
+  "h-10 gap-3 px-3 text-sidebar-foreground/70 [&_svg]:size-[18px] data-active:bg-secondary data-active:font-semibold data-active:text-primary hover:data-active:bg-secondary/80 data-active:[&_svg]:text-primary"
 
 export function AppSidebar({
   user,

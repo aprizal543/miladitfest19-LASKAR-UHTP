@@ -24,7 +24,7 @@ export function SectionCard({
   children,
 }: SectionCardProps) {
   return (
-    <Card>
+    <Card className="rounded-2xl shadow-sm ring-foreground/5">
       <CardHeader className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 space-y-1">
           {eyebrow && (

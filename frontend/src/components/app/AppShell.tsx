@@ -79,7 +79,7 @@ export function AppShell({
         onRequestDeleteAccount={() => setDialogAction("delete_account")}
       />
 
-      <SidebarInset className="bg-workspace">
+      <SidebarInset className="bg-cream">
         <SiteHeader
           panelTitle={getPanelTitle(activePanel)}
           expiresAt={session?.expires_at ?? null}

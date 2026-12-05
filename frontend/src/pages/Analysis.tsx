@@ -1,4 +1,4 @@
-import { type ReactNode } from "react"
+import { useState, type ReactNode } from "react"
 import { AlertCircle } from "lucide-react"
 
 import { ApiError } from "@/api/client"
@@ -59,6 +59,7 @@ function PrivacyPanel() {
 export function Analysis() {
   const auth = useAuth()
   const analysis = useAnalysisSession(!!auth.user)
+  const [accountDeleted, setAccountDeleted] = useState(false)
 
   if (auth.isPending) {
     return (
@@ -75,8 +76,12 @@ export function Analysis() {
     return (
       <LoginScreen
         error={auth.error}
+        accountDeleted={accountDeleted}
         onRetry={auth.retry}
-        onSignIn={auth.signIn}
+        onSignIn={() => {
+          setAccountDeleted(false)
+          return auth.signIn()
+        }}
       />
     )
   }
@@ -89,6 +94,7 @@ export function Analysis() {
   async function handleDeleteAccount() {
     await auth.deleteAccount()
     analysis.setSessionId(null)
+    setAccountDeleted(true)
   }
 
   function renderTopAlert(): ReactNode {

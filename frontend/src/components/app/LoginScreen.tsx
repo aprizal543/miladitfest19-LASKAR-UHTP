@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { AlertCircle, LoaderCircle } from "lucide-react"
+import { AlertCircle, CheckCircle2, LoaderCircle } from "lucide-react"
 
 import { Wordmark } from "@/components/app/Wordmark"
 import { DecorShape } from "@/components/landing/DecorShape"
@@ -9,11 +9,17 @@ import { AUTH_SERVICE_ERROR } from "@/lib/auth"
 
 type LoginScreenProps = {
   error: string | null
+  accountDeleted: boolean
   onRetry: () => void
   onSignIn: () => Promise<void>
 }
 
-export function LoginScreen({ error, onRetry, onSignIn }: LoginScreenProps) {
+export function LoginScreen({
+  error,
+  accountDeleted,
+  onRetry,
+  onSignIn,
+}: LoginScreenProps) {
   const [isSigningIn, setIsSigningIn] = useState(false)
   const isServiceError = error === AUTH_SERVICE_ERROR
 
@@ -71,6 +77,16 @@ export function LoginScreen({ error, onRetry, onSignIn }: LoginScreenProps) {
                 Masuk untuk mulai analisis CV.
               </p>
             </div>
+
+            {accountDeleted && (
+              <Alert role="status" className="border-0 bg-secondary">
+                <CheckCircle2 className="text-primary" aria-hidden="true" />
+                <AlertDescription className="text-foreground">
+                  Akun kamu sudah dihapus beserta semua sesi analisisnya.
+                  Masuk lagi dengan Google akan membuat akun baru.
+                </AlertDescription>
+              </Alert>
+            )}
 
             {error && (
               <Alert variant="destructive">

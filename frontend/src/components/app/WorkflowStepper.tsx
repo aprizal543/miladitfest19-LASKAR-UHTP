@@ -20,7 +20,7 @@ export function WorkflowStepper({
 }: WorkflowStepperProps) {
   return (
     <Card className="rounded-2xl shadow-sm ring-foreground/5">
-      <CardContent>
+      <CardContent className="py-2">
         <nav aria-label="Langkah analisis">
           <ol className="grid grid-cols-5">
             {STAGES.map((stage, index) => {
@@ -50,7 +50,7 @@ export function WorkflowStepper({
                     disabled={isLocked}
                     aria-current={isCurrent ? "step" : undefined}
                     onClick={() => onSelect(stage.step)}
-                    className="group relative z-10 flex min-w-11 flex-col items-center rounded-xl px-1 pb-1 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none"
+                    className="group relative z-10 flex min-w-11 flex-col items-center rounded-xl px-1 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none"
                   >
                     <span
                       className={cn(

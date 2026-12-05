@@ -34,7 +34,7 @@ Google OAuth is required before CV upload and sits outside the five analysis sta
 - [Team responsibilities](docs/05-development/TEAM_RESPONSIBILITIES.md), [roadmap](docs/05-development/DEVELOPMENT_ROADMAP.md), and [QA plan](docs/06-quality/QA_TEST_PLAN.md)
 - [Development guidelines](docs/05-development/DEVELOPMENT_GUIDELINES.md), [environment inventory](docs/05-development/DEVELOPMENT_ENVIRONMENT.md), [agent skills](docs/05-development/AGENT_SKILLS.md), and [development log](docs/05-development/DEVELOPMENT_LOG.md)
 
-The API contract is version `0.3.0-rc.2`: Product Owner approved; Khairul review and joint freeze remain pending. It is not frozen, and its six business operations are not yet implemented. The AI provider remains Gemini; the exact model choice and live-use gates remain pending.
+The canonical API contract is version `0.3.0-rc.2`, approved by the Product Owner and Khairul and jointly frozen on 2026-12-05. All six business operations are implemented. Google OAuth/JWT interoperability and live Gemini verification remain runtime gates. The selected initial verification candidate is `gemini-3.5-flash-lite` with `google-genai==1.75.0`; live requests require a locally configured key and remain synthetic-only under the authorized test limit.
 
 ## Approved local ports
 

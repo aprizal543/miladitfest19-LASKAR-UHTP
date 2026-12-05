@@ -25,7 +25,7 @@ Pedoman lengkap dan langkah sinkronisasi yang aman terdapat di [DEVELOPMENT_GUID
 | SDK Gemini | `google-genai==1.75.0` adalah versi historis pada rehearsal; skill Gemini yang dipasang menyarankan SDK lebih baru | Kompatibilitas dan versi implementasi harus diverifikasi serta diputuskan eksplisit sebelum pemakaian; tidak diubah otomatis |
 | Provider cadangan | Tidak mengaktifkan provider cadangan dan tidak mengubah disclosure/consent tanpa keputusan bersama yang sesuai | Tetap `PENDING_DECISION` dan tunduk pada kontrak/privacy yang disetujui |
 | Tugas LLM | Ekstraksi CV, ekstraksi persyaratan kerja, serta pemetaan bukti dan saran perbaikan CV tetap tiga tugas inti | Disetujui; pemrosesan deterministik tetap milik Python |
-| Kontrak API | Versi `0.3.0-rc.2`; persetujuan Product Owner tercatat, review Khairul dan joint freeze masih tertunda | Tidak berubah; bukan kontrak beku |
+| Kontrak API | Versi `0.3.0-rc.2`; persetujuan Product Owner dan Khairul tercatat; freeze bersama dicatat 2026-12-05 | `JOINTLY_FROZEN`; rincian pada D-011 |
 
 Hasil satu fixture tidak menjadi klaim akurasi umum atau bukti produksi. Tidak ada pemanggilan Gemini, OAuth, akses database, atau penggunaan CV asli pada H1. Gerbang model, SDK, ketentuan pemrosesan provider, biaya/kuota, disclosure, dan consent harus diselesaikan sebelum penggunaan terkait.
 
@@ -53,7 +53,7 @@ The source revision and historical evidence are recorded in the official [H0 dev
 
 ## Status vocabulary
 
-`PRODUCT_OWNER_APPROVED` records explicit owner approval, not team review or implementation. `PROPOSED` is an engineering implementation detail needing review. `VERIFIED` is checked evidence. `PENDING_VERIFICATION` needs external or runtime evidence. `SUPERSEDED` must not guide new work. `PENDING_DECISION` requires a new owner choice. `REOPENED_FOR_REVIEW` means a prior approval was not revoked, but a new requirement requires compatibility review. Product-owner decisions below are approved; Khairul approval and joint API freeze are not received.
+`PRODUCT_OWNER_APPROVED` records explicit owner approval, not implementation. `PROPOSED` is an engineering implementation detail needing review. `VERIFIED` is checked evidence. `PENDING_VERIFICATION` needs external or runtime evidence. `SUPERSEDED` must not guide new work. `PENDING_DECISION` requires a new owner choice. `REOPENED_FOR_REVIEW` means a prior approval was not revoked, but a new requirement requires compatibility review. Product Owner and Khairul approvals plus the joint API freeze for `0.3.0-rc.2` are recorded in D-011; implementation and runtime verification have separate statuses.
 
 ## Product and architecture decisions
 

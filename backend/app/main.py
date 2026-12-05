@@ -19,6 +19,7 @@ from app.auth.revocation import RevocationRegistry
 from app.auth.verification import AuthSettings, AuthVerifier
 from app.core.config import Settings
 from app.core.rate_limit import InMemoryRateLimiter
+from app.core.request_body_limit import RequestBodyLimitMiddleware
 from app.db.session import dispose_database
 from app.services.sessions import AnalysisSessionStore
 
@@ -69,7 +70,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         redoc_url=None,
         openapi_url=None,
         lifespan=lifespan,
-        max_body_size=11 * 1024 * 1024,
+        max_body_size=None,
     )
     app.state.settings = settings
     app.state.revocation_registry = RevocationRegistry()
@@ -141,6 +142,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def validation_error(request: Request, _exc: RequestValidationError):
         return _error(request, "invalid_request", "Data permintaan tidak valid.", 422)
 
+    app.add_middleware(
+        RequestBodyLimitMiddleware,
+        json_max_bytes=1024 * 1024,
+        multipart_max_bytes=10 * 1024 * 1024 + 64 * 1024,
+    )
     app.add_middleware(
         CORSMiddleware,
         allow_origins=[settings.frontend_origin],

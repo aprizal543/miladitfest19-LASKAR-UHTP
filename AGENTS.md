@@ -30,7 +30,7 @@ Preserve Google OAuth before upload and the five stages: Unggah CV, Konfirmasi I
 
 ## Contract, privacy, and security
 
-The single canonical API contract is `docs/03-api/openapi-contract.yaml` version `0.3.0-rc.2`. Product Owner approval is recorded; Khairul review and joint freeze are pending. Do not claim freeze, generate clients, or alter routes/semantics without joint review. Contract changes require matching prose/YAML changes and documented approval.
+The single canonical API contract is `docs/03-api/openapi-contract.yaml` version `0.3.0-rc.2`; Product Owner and Khairul approvals are recorded, and the joint freeze was recorded on 2026-12-05. The six business operations are implemented, while live OAuth/JWT and provider verification remain runtime gates. Do not alter routes or semantics without renewed joint review; any approved contract change requires matching prose/YAML changes and documented approval.
 
 Keep CV, JD, extracted facts, results, and temporary analysis state out of permanent storage. Only the approved career catalog/taxonomy is permanent in `career`. Keep analysis state in process with one FastAPI worker, 60-minute inactivity expiry, four-hour absolute lifetime, revision/ETag preconditions, and deletion/stale-work fencing. Separate provider-processing consent from OAuth consent. Do not send real CV data until provider terms and applicable consent are satisfied. Never log secrets, tokens, raw CV/JD, PII, prompts, or model responses. Fail closed on authentication/session verification failure; bind ownership to user and auth session.
 

@@ -1,0 +1,119 @@
+"""Single-call Gemini adapter with injectable transport and sanitized diagnostics."""
+
+import asyncio
+import os
+from collections.abc import Awaitable, Callable
+from dataclasses import dataclass
+from time import perf_counter
+
+from google import genai
+from google.genai import types
+
+
+class ProviderError(RuntimeError):
+    def __init__(self, code: str):
+        self.code = code
+        super().__init__(code)
+
+
+@dataclass(frozen=True)
+class ProviderReply:
+    text: str
+    input_tokens: int | None = None
+    output_tokens: int | None = None
+
+
+@dataclass(frozen=True)
+class Diagnostic:
+    task: str
+    outcome: str
+    latency_ms: int
+    input_tokens: int | None
+    output_tokens: int | None
+
+
+async def _sdk_request(prompt: str, schema: dict, model: str) -> ProviderReply:
+    key = os.getenv("GEMINI_API_KEY")
+    if not key:
+        raise ProviderError("missing_configuration")
+    client = genai.Client(
+        api_key=key,
+        http_options=types.HttpOptions(
+            timeout=30_000, retry_options=types.HttpRetryOptions(attempts=1)
+        ),
+    )
+    try:
+        response = await client.aio.models.generate_content(
+            model=model,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                response_mime_type="application/json",
+                response_schema=schema,
+                temperature=0,
+            ),
+        )
+        usage = response.usage_metadata
+        return ProviderReply(
+            text=response.text or "",
+            input_tokens=getattr(usage, "prompt_token_count", None),
+            output_tokens=getattr(usage, "candidates_token_count", None),
+        )
+    finally:
+        await client.aio.aclose()
+
+
+def _classify(exc: Exception) -> str:
+    if isinstance(exc, ProviderError):
+        return exc.code
+    status = getattr(exc, "code", getattr(exc, "status_code", None))
+    return {
+        400: "invalid_request",
+        401: "unauthorized",
+        403: "forbidden",
+        429: "rate_limited",
+        503: "unavailable",
+    }.get(status, "provider_failure")
+
+
+class GeminiAdapter:
+    def __init__(
+        self,
+        *,
+        model: str = "gemini-3.5-flash-lite",
+        transport: Callable[[str, dict, str], Awaitable[ProviderReply]] | None = None,
+        timeout_seconds: float = 30.0,
+        allow_live: bool = False,
+    ):
+        self.model = model
+        self.transport = transport or _sdk_request
+        self.timeout_seconds = timeout_seconds
+        self.allow_live = allow_live
+        self.last_diagnostic: Diagnostic | None = None
+
+    async def generate(self, task: str, prompt: str, schema: dict) -> str:
+        if self.transport is _sdk_request and not self.allow_live:
+            raise ProviderError("live_not_authorized")
+        started = perf_counter()
+        try:
+            reply = await asyncio.wait_for(
+                self.transport(prompt, schema, self.model), timeout=self.timeout_seconds
+            )
+        except TimeoutError as exc:
+            self.last_diagnostic = Diagnostic(
+                task, "timeout", int((perf_counter() - started) * 1000), None, None
+            )
+            raise ProviderError("timeout") from exc
+        except Exception as exc:
+            code = _classify(exc)
+            self.last_diagnostic = Diagnostic(
+                task, code, int((perf_counter() - started) * 1000), None, None
+            )
+            raise ProviderError(code) from exc
+        self.last_diagnostic = Diagnostic(
+            task,
+            "ok",
+            int((perf_counter() - started) * 1000),
+            reply.input_tokens,
+            reply.output_tokens,
+        )
+        return reply.text

@@ -80,3 +80,11 @@
 - **Pemeriksaan aktual:** `npm run build` dan `npm run lint` lulus; tidak ada hex di komponen, `localStorage`, atau `sessionStorage` selain `session_id`; URL deploy mengembalikan 200 dan CSS memuat token baru. Tampilan desktop dan 375 px belum diperiksa manusia.
 - **Kendala:** warna di `docs/04-design/DESIGN_SYSTEM.md` masih palet lama dan perlu diperbarui bersama.
 - **Tahap berikutnya:** panel Unggah CV dan persetujuan, Konfirmasi Informasi, Tentukan Target Karier.
+
+## H2.3 — Adapter dan tiga tugas AI (offline)
+
+- **Waktu:** 2026-12-05 11:58 WIB; **pengembang:** Aprizal dengan AI agent Codex; **modul:** `backend/app/ai/`.
+- **Perubahan:** satu adapter async Gemini dengan transport yang dapat dimock, timeout 30 detik, satu percobaan, konfigurasi model kandidat `gemini-3.5-flash-lite`, dan diagnostik terbatas tanpa isi dokumen. SDK resmi `google-genai==1.75.0` dikunci. Tugas CV, JD, dan pemetaan bukti memakai schema provider dangkal terpisah dari validasi Pydantic ketat. Python memeriksa ID bukti, kutipan, duplikasi fakta, grup OR, referensi fakta, dan angka baru dalam saran; pemetaan tetap `uncertain` karena kecocokan semantik belum terbukti. Evaluator TP/FP/FN dan precision/recall/F1 tersedia untuk ground truth yang ditetapkan sebelumnya.
+- **Pengujian aktual:** 39 test backend lulus, termasuk 17 test AI offline; Ruff check/format dan `uv lock --check` lulus. Tiga schema berhasil dibuat oleh SDK secara offline. Model tercatat sebagai stable dalam dokumentasi resmi yang diperiksa. Jumlah inferensi Gemini live: 0. Tidak ada metrik kualitas model terukur dari mock; skor evaluator unit test bukan skor model.
+- **Keterbatasan:** penerimaan schema oleh provider live, kualitas model untuk ketiga tugas, token/latency aktual, terms dan consent data pengguna masih pending. Saran model belum boleh ditampilkan sebagai klaim terverifikasi. Persetujuan model/Free Tier/anggaran tiga request diminta terpisah dan belum diterima saat checkpoint ini.
+- **Tahap berikutnya:** H2.4 fondasi skema PostgreSQL dan migrasi offline; lakukan verifikasi provider hanya setelah otorisasi eksplisit yang sah.

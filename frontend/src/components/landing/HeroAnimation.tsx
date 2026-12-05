@@ -150,14 +150,14 @@ export function HeroAnimation() {
           </div>
         </div>
 
-        {/* Kartu Gelap Rekomendasi Belajar (bawah, membentang penuh) */}
-        <div className="hero-plan-card rounded-xl bg-foreground p-4 text-background">
-          <p className="text-[10px] font-semibold tracking-widest text-background/70 uppercase">
+        {/* Kartu Rekomendasi Belajar (bawah, membentang penuh) */}
+        <div className="hero-plan-card rounded-xl border border-border bg-workspace p-4 text-foreground">
+          <p className="text-[10px] font-semibold tracking-widest text-muted-foreground uppercase">
             REKOMENDASI BELAJAR
           </p>
 
           <div className="relative mt-4">
-            <div className="absolute top-3 right-3 left-3 h-0.5 bg-background/20">
+            <div className="absolute top-3 right-3 left-3 h-0.5 bg-border">
               <div className="hero-timeline-fill h-full w-full bg-primary" />
             </div>
 
@@ -167,7 +167,7 @@ export function HeroAnimation() {
                   key={step.title}
                   className={`flex min-w-0 flex-col ${step.alignClass}`}
                 >
-                  <div className="relative flex size-6 items-center justify-center rounded-full border border-background/30 bg-foreground">
+                  <div className="relative flex size-6 items-center justify-center rounded-full border border-border bg-card">
                     <span
                       className={`${step.dotClass} absolute inset-0 flex items-center justify-center rounded-full bg-primary text-primary-foreground`}
                     >
@@ -175,10 +175,10 @@ export function HeroAnimation() {
                     </span>
                   </div>
 
-                  <p className="mt-2.5 text-[11px] leading-tight font-semibold text-background sm:text-xs">
+                  <p className="mt-2.5 text-[11px] leading-tight font-semibold text-foreground sm:text-xs">
                     {step.title}
                   </p>
-                  <p className="mt-0.5 text-[10px] leading-snug text-background/65">
+                  <p className="mt-0.5 text-[10px] leading-snug text-muted-foreground">
                     {step.subtitle}
                   </p>
                 </div>

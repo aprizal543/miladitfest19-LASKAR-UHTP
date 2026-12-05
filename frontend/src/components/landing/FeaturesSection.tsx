@@ -9,14 +9,19 @@ import {
 
 import { Badge } from "@/components/ui/badge"
 import { Card } from "@/components/ui/card"
+import { DecorShape } from "@/components/landing/DecorShape"
 
 export function FeaturesSection() {
   return (
     <section
       id="fitur"
-      className="scroll-mt-20 bg-cream py-14 sm:py-20"
+      className="relative scroll-mt-20 overflow-hidden bg-cream py-14 sm:py-20"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <DecorShape className="top-16 -right-6 size-32 rotate-12 bg-highlight/40 sm:size-40" />
+      <DecorShape className="bottom-10 -left-12 h-48 w-40 -rotate-12 bg-teal/20 [animation-delay:-4s]" />
+      <DecorShape className="top-[55%] left-[47%] size-20 rotate-45 bg-sage/60 [animation-delay:-2s]" />
+
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="reveal max-w-2xl">
           <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase sm:text-sm">
             Mengapa FixKarier Berbeda

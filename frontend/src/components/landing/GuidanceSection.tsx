@@ -1,3 +1,4 @@
+import { DecorShape } from "@/components/landing/DecorShape"
 import { GuidancePreview } from "@/components/landing/GuidancePreview"
 
 export function GuidanceSection() {
@@ -5,14 +6,9 @@ export function GuidanceSection() {
     <section className="overflow-hidden bg-cream py-14 sm:py-20">
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Shape dekoratif di belakang blob sage, gaya sama dengan hero */}
-        <div
-          aria-hidden="true"
-          className="float-slow pointer-events-none absolute -top-8 right-2 size-36 rounded-full bg-highlight/40 sm:size-48 lg:-top-10 lg:right-6 lg:size-56"
-        />
-        <div
-          aria-hidden="true"
-          className="float-slow pointer-events-none absolute -bottom-10 -left-4 h-40 w-44 rounded-[62%_38%_54%_46%/44%_58%_42%_56%] bg-teal/20 [animation-delay:-4s] sm:h-52 sm:w-56 lg:-left-10"
-        />
+        <DecorShape className="-top-10 right-2 size-36 rotate-12 bg-highlight/40 sm:size-48 lg:right-6 lg:size-60" />
+        <DecorShape className="-bottom-10 -left-6 h-36 w-48 -rotate-6 bg-teal/20 [animation-delay:-4s] sm:h-44 sm:w-56 lg:-left-12" />
+        <DecorShape className="top-1/3 -left-8 size-14 rotate-45 bg-highlight/50 [animation-delay:-2s]" />
         <div className="relative rounded-[32px_64px_36px_52px] bg-sage px-6 py-10 sm:rounded-[40px_88px_48px_72px] sm:px-10 sm:py-12 lg:rounded-none lg:bg-transparent lg:px-14 lg:pt-10 lg:pb-12">
           {/* Blob sage organik membungkus judul dan isi pada layar lebar */}
           <svg

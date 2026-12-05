@@ -23,8 +23,8 @@ export function Landing() {
         <HeroSection />
         <CourseShowcaseSection />
         <GuidanceSection />
-        <FeaturesSection />
         <WorkflowSection />
+        <FeaturesSection />
         <FinalCtaSection />
       </main>
 

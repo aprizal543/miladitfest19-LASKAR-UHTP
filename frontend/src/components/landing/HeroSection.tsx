@@ -1,5 +1,6 @@
 import { ArrowRight, FileText } from "lucide-react"
 
+import { DecorShape } from "@/components/landing/DecorShape"
 import { HeroAnimation } from "@/components/landing/HeroAnimation"
 import { Button } from "@/components/ui/button"
 
@@ -60,14 +61,9 @@ export function HeroSection() {
         </div>
 
         <div className="relative min-w-0 lg:col-span-6">
-          <div
-            aria-hidden="true"
-            className="float-slow pointer-events-none absolute -top-6 -left-6 size-32 rounded-full bg-highlight/40 sm:-top-8 sm:-left-8 sm:size-44"
-          />
-          <div
-            aria-hidden="true"
-            className="float-slow pointer-events-none absolute -right-6 -bottom-6 h-40 w-44 rounded-[62%_38%_54%_46%/44%_58%_42%_56%] bg-teal/20 [animation-delay:-4s] sm:-right-8 sm:-bottom-8 sm:h-52 sm:w-56"
-          />
+          <DecorShape className="-top-8 -left-8 size-32 rotate-12 bg-highlight/40 sm:size-44" />
+          <DecorShape className="-right-6 -bottom-8 h-44 w-36 -rotate-6 bg-teal/20 [animation-delay:-4s] sm:h-52 sm:w-44" />
+          <DecorShape className="top-10 -right-5 size-14 rotate-45 bg-sage/70 [animation-delay:-2s]" />
 
           <div className="relative z-10 rounded-3xl bg-card shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
             <HeroAnimation />

@@ -76,7 +76,7 @@ export function GuidancePreview() {
           </div>
 
           <div className="flex items-start gap-2.5">
-            <Badge variant="secondary" className="mt-0.5 text-[11px]">
+            <Badge variant="secondary" className="mt-0.5 border-primary/25 text-[11px]">
               Contoh
             </Badge>
             <div className="text-right">
@@ -102,7 +102,7 @@ export function GuidancePreview() {
           {PROGRESS_SEGMENTS.map((segmentClass) => (
             <div
               key={segmentClass}
-              className="h-2 overflow-hidden rounded-full bg-muted"
+              className="h-2 overflow-hidden rounded-full bg-muted ring-1 ring-border ring-inset"
             >
               <div
                 className={cn(
@@ -112,7 +112,7 @@ export function GuidancePreview() {
               />
             </div>
           ))}
-          <div className="h-2 rounded-full bg-muted" />
+          <div className="h-2 rounded-full bg-muted ring-1 ring-border ring-inset" />
         </div>
 
         <div className="mt-5 grid gap-4 sm:grid-cols-12 sm:items-stretch">

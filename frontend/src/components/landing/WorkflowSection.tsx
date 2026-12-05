@@ -37,7 +37,7 @@ export function WorkflowSection() {
   return (
     <section
       id="cara-kerja"
-      className="scroll-mt-20 bg-cream py-14 sm:py-20"
+      className="scroll-mt-20 bg-background py-14 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="reveal max-w-2xl">

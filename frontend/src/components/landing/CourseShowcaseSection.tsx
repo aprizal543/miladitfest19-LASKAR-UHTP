@@ -3,11 +3,10 @@ import {
   Database,
   PieChart,
   Presentation,
-  Search,
 } from "lucide-react"
 
+import { DecorShape } from "@/components/landing/DecorShape"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 const EXAMPLE_COURSES = [
@@ -49,9 +48,13 @@ export function CourseShowcaseSection() {
   return (
     <section
       id="rekomendasi"
-      className="scroll-mt-20 bg-background py-14 sm:py-20"
+      className="relative scroll-mt-20 overflow-hidden bg-background py-14 sm:py-20"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <DecorShape className="top-12 -left-10 size-40 rotate-12 bg-teal/15 sm:size-52" />
+      <DecorShape className="top-1/3 -right-8 h-44 w-32 -rotate-12 bg-highlight/35 [animation-delay:-3s]" />
+      <DecorShape className="bottom-6 left-[38%] size-20 rotate-45 bg-sage/50 [animation-delay:-6s]" />
+
+      <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="reveal mx-auto max-w-2xl text-center">
           <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             Rekomendasi Kursus Sesuai Kebutuhan Belajarmu
@@ -60,23 +63,6 @@ export function CourseShowcaseSection() {
             Kursus dipilih dari kebutuhan belajar yang kamu konfirmasi setelah
             analisis CV, bukan dari daftar populer.
           </p>
-        </div>
-
-        <div className="reveal reveal-late mx-auto mt-8 flex max-w-2xl flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="flex min-h-11 flex-1 items-center gap-3 rounded-full border border-border bg-card px-4 py-2.5 text-sm text-muted-foreground">
-            <Search
-              className="size-4 shrink-0 text-muted-foreground"
-              aria-hidden="true"
-            />
-            <span>Kursus muncul setelah CV dan target kariermu dianalisis.</span>
-          </div>
-
-          <Button
-            asChild
-            className="min-h-11 w-full rounded-full px-6 text-sm font-semibold shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-auto"
-          >
-            <a href="/analisis">Mulai Analisis CV</a>
-          </Button>
         </div>
 
         <ul className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -129,10 +115,6 @@ export function CourseShowcaseSection() {
           })}
         </ul>
 
-        <p className="reveal mt-6 text-center text-xs leading-relaxed text-muted-foreground sm:text-sm">
-          Contoh tampilan. Daftar kursus asli berasal dari katalog yang sudah
-          diverifikasi dan bisa kosong bila tidak ada yang cocok.
-        </p>
       </div>
     </section>
   )

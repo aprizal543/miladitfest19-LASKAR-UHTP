@@ -1,139 +1,106 @@
-import { Clock } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
-import { Separator } from "@/components/ui/separator"
+const LINK_CLASS =
+  "rounded-sm text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+
+const FOOTER_COLUMNS = [
+  {
+    title: "Navigasi",
+    links: [
+      { label: "Beranda", href: "#beranda" },
+      { label: "Fitur", href: "#fitur" },
+      { label: "Cara Kerja", href: "#cara-kerja" },
+      { label: "Tentang Kami", href: "#tentang" },
+    ],
+  },
+  {
+    title: "Mulai",
+    links: [
+      { label: "Mulai Analisis CV", href: "/analisis" },
+      { label: "Rekomendasi Kursus", href: "#rekomendasi" },
+    ],
+  },
+] as const
+
+const COMMITMENTS = [
+  "SDG 8: Pekerjaan Layak",
+  "Sesi analisis sementara",
+  "Alat bantu keputusan, bukan jaminan kerja",
+]
 
 export function LandingFooter() {
   return (
-    <footer className="border-t border-border bg-secondary text-foreground">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="flex flex-col gap-4 md:col-span-5">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-card shadow-xs">
-                <img
-                  src="/landing/logo-mark.png"
-                  alt=""
-                  aria-hidden="true"
-                  className="size-7 object-contain"
-                />
+    <footer className="border-t border-border bg-cream bg-[radial-gradient(ellipse_at_22%_35%,var(--secondary),transparent_60%)] text-foreground">
+      <div className="mx-auto max-w-6xl px-4 pt-14 pb-12 sm:px-6 lg:px-8 lg:pt-20">
+        <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
+          <h2 className="max-w-md text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">
+            Kenali potensimu. Bangun kariermu.
+          </h2>
+
+          <div className="w-full lg:max-w-md lg:justify-self-end">
+            <p className="text-sm font-medium text-foreground">
+              Belum tahu harus mulai dari mana?
+            </p>
+            <div className="mt-4 flex items-center justify-between gap-4 border-b border-foreground/15 pb-4">
+              <span className="text-sm text-muted-foreground">
+                Lihat lima langkah analisis CV
               </span>
-              <div className="flex items-center gap-2">
-                <span className="text-base font-semibold tracking-tight text-foreground">
-                  FixKarier Indonesia
-                </span>
-                <span className="rounded-sm border border-border bg-card px-1.5 py-0.5 text-[10px] font-medium text-primary">
-                  ID
-                </span>
-              </div>
+              <a
+                href="#cara-kerja"
+                className="group inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+              >
+                Cara Kerja
+                <ArrowRight
+                  className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
+              </a>
             </div>
-
-            <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Platform persiapan karier berbasis bukti untuk talenta muda Indonesia.
-              Bandingkan CV dengan kualifikasi lowongan, temukan celah skill,
-              dan susun langkah belajar yang terukur.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-8 md:col-span-4">
-            <div>
-              <h3 className="text-xs font-semibold tracking-wider text-foreground uppercase">
-                Navigasi
-              </h3>
-              <ul className="mt-3 flex flex-col gap-2 text-sm text-muted-foreground">
-                <li>
-                  <a
-                    href="#beranda"
-                    className="rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-secondary"
-                  >
-                    Beranda
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#fitur"
-                    className="rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-secondary"
-                  >
-                    Fitur Utama
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#cara-kerja"
-                    className="rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-secondary"
-                  >
-                    Cara Kerja
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#tentang"
-                    className="rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-secondary"
-                  >
-                    Komitmen SDG 8
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="text-xs font-semibold tracking-wider text-foreground uppercase">
-                Mulai
-              </h3>
-              <ul className="mt-3 flex flex-col gap-2 text-sm text-muted-foreground">
-                <li>
-                  <a
-                    href="/analisis"
-                    className="rounded-sm transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-secondary"
-                  >
-                    Mulai Analisis CV
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-4 md:col-span-3">
-            <p className="text-xs font-medium text-muted-foreground">
-              Mendukung standar &amp; komitmen
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-[11px] font-semibold text-primary shadow-xs">
-                  SDG8
-                </span>
-                <span className="text-[11px] leading-tight text-muted-foreground">
-                  Pekerjaan
-                  <br />
-                  Layak
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-primary shadow-xs">
-                  <Clock className="size-4" aria-hidden="true" />
-                </span>
-                <span className="text-[11px] leading-tight text-muted-foreground">
-                  Sesi Analisis
-                  <br />
-                  Sementara
-                </span>
-              </div>
-            </div>
-
-            <p className="text-sm font-semibold text-foreground">
-              <span className="text-primary">#SiapKerjaTerukur</span> bersama
-              FixKarier
-            </p>
           </div>
         </div>
 
-        <Separator className="my-8 bg-border" />
+        <div className="mt-14 grid gap-10 md:grid-cols-12 lg:mt-20">
+          <div className="md:col-span-5">
+            <img
+              src="/landing/logo-fixkarier.png"
+              alt="FixKarier"
+              className="h-9 w-auto object-contain"
+            />
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
+              Platform persiapan karier berbasis bukti untuk talenta muda
+              Indonesia.
+            </p>
+          </div>
 
-        <div className="flex flex-col gap-2 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>Hasil analisis adalah alat bantu keputusan, bukan jaminan kerja.</p>
-          <p>&copy; 2026 FixKarier. Seluruh hak cipta dilindungi.</p>
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
+            {FOOTER_COLUMNS.map((column) => (
+              <div key={column.title}>
+                <h3 className="text-base font-semibold">{column.title}</h3>
+                <ul className="mt-4 flex flex-col gap-3 text-sm">
+                  {column.links.map((link) => (
+                    <li key={link.label}>
+                      <a href={link.href} className={LINK_CLASS}>
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <div>
+              <h3 className="text-base font-semibold">Komitmen</h3>
+              <ul className="mt-4 flex flex-col gap-3 text-sm text-muted-foreground">
+                {COMMITMENTS.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
+      </div>
+
+      <div className="border-t border-border bg-foreground/5 px-4 py-4 text-center text-xs text-muted-foreground">
+        &copy; 2026 FixKarier · Tim LASKAR UHTP
       </div>
     </footer>
   )

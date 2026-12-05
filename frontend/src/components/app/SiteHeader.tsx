@@ -1,6 +1,22 @@
+import { ShieldCheck, TimerOff } from "lucide-react"
+
+import {
+  AccountMenuItems,
+  UserAvatar,
+  UserIdentity,
+} from "@/components/app/NavUser"
+import { Wordmark } from "@/components/app/Wordmark"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { Separator } from "@/components/ui/separator"
 import { SidebarTrigger } from "@/components/ui/sidebar"
-import { Wordmark } from "@/components/app/Wordmark"
+import type { AuthUser } from "@/lib/auth"
 import { cn } from "@/lib/utils"
 
 const TIME_FORMATTER = new Intl.DateTimeFormat("id-ID", {
@@ -13,7 +29,7 @@ type SessionStatusPillProps = {
   className?: string
 }
 
-export function SessionStatusPill({
+function SessionStatusPill({
   expiresAt,
   className,
 }: SessionStatusPillProps) {
@@ -49,48 +65,73 @@ export function SessionStatusPill({
   )
 }
 
-type EndSessionButtonProps = {
-  disabled: boolean
-  onClick: () => void
-  className?: string
+type SiteHeaderProps = {
+  user: AuthUser
+  panelTitle: string
+  expiresAt: string | null
+  onOpenPrivacy: () => void
+  onEndSession: () => void
+  onSignOut: () => void
+  onDeleteAccount: () => void
 }
 
-export function EndSessionButton({
-  disabled,
-  onClick,
-  className,
-}: EndSessionButtonProps) {
+// HP tidak memakai sidebar (tahap lewat bottom bar), jadi menu sidebar pindah ke tombol avatar ini.
+function MobileAccountMenu({
+  user,
+  expiresAt,
+  onOpenPrivacy,
+  onEndSession,
+  onSignOut,
+  onDeleteAccount,
+}: Omit<SiteHeaderProps, "panelTitle">) {
   return (
-    <button
-      type="button"
-      disabled={disabled}
-      onClick={onClick}
-      className={cn(
-        "inline-flex min-h-8 items-center justify-center rounded-md px-2.5 py-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase transition-colors hover:bg-error/10 hover:text-error focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50",
-        className
-      )}
-    >
-      Akhiri sesi
-    </button>
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        aria-label={`Menu akun ${user.name}`}
+        className="rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+      >
+        <UserAvatar user={user} />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="min-w-64 rounded-lg" align="end" sideOffset={8}>
+        <DropdownMenuLabel className="flex flex-col gap-2 px-2 py-1.5 font-normal">
+          <div className="flex items-center gap-2">
+            <UserIdentity user={user} />
+          </div>
+          <SessionStatusPill expiresAt={expiresAt} className="w-fit" />
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onSelect={onOpenPrivacy}>
+          <ShieldCheck aria-hidden="true" />
+          <span>Privasi &amp; Data</span>
+        </DropdownMenuItem>
+        <DropdownMenuItem disabled={!expiresAt} onSelect={onEndSession}>
+          <TimerOff aria-hidden="true" />
+          <span>Akhiri sesi</span>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <AccountMenuItems onSignOut={onSignOut} onDeleteAccount={onDeleteAccount} />
+      </DropdownMenuContent>
+    </DropdownMenu>
   )
 }
 
-type SiteHeaderProps = {
-  panelTitle: string
-  expiresAt: string | null
-  onEndSession: () => void
-}
-
 export function SiteHeader({
+  user,
   panelTitle,
   expiresAt,
+  onOpenPrivacy,
   onEndSession,
+  onSignOut,
+  onDeleteAccount,
 }: SiteHeaderProps) {
   return (
     <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-border bg-background px-4 sm:px-6">
       <div className="flex min-w-0 items-center gap-3">
-        <SidebarTrigger className="-ml-1" />
-        <Separator orientation="vertical" className="my-auto h-4" />
+        <SidebarTrigger className="-ml-1 hidden md:inline-flex" />
+        <Separator
+          orientation="vertical"
+          className="my-auto hidden h-4 md:block"
+        />
         <nav
           aria-label="Lokasi halaman"
           className="hidden min-w-0 items-center gap-2 text-sm md:flex"
@@ -110,7 +151,25 @@ export function SiteHeader({
 
       <div className="hidden items-center gap-3 md:flex">
         <SessionStatusPill expiresAt={expiresAt} />
-        <EndSessionButton disabled={!expiresAt} onClick={onEndSession} />
+        <button
+          type="button"
+          disabled={!expiresAt}
+          onClick={onEndSession}
+          className="inline-flex min-h-8 items-center justify-center rounded-md px-2.5 py-1.5 text-xs font-semibold tracking-wide text-muted-foreground uppercase transition-colors hover:bg-error/10 hover:text-error focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
+        >
+          Akhiri sesi
+        </button>
+      </div>
+
+      <div className="md:hidden">
+        <MobileAccountMenu
+          user={user}
+          expiresAt={expiresAt}
+          onOpenPrivacy={onOpenPrivacy}
+          onEndSession={onEndSession}
+          onSignOut={onSignOut}
+          onDeleteAccount={onDeleteAccount}
+        />
       </div>
     </header>
   )

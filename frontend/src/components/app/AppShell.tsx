@@ -75,18 +75,20 @@ export function AppShell({
         activePanel={activePanel}
         currentStage={progress.current}
         unlockedStage={progress.unlocked}
-        expiresAt={session?.expires_at ?? null}
         onSelectPanel={setPicked}
-        onRequestEndSession={() => setDialogAction("end_session")}
         onRequestSignOut={() => setDialogAction("sign_out")}
         onRequestDeleteAccount={() => setDialogAction("delete_account")}
       />
 
       <SidebarInset className="bg-cream">
         <SiteHeader
+          user={user}
           panelTitle={getPanelTitle(activePanel)}
           expiresAt={session?.expires_at ?? null}
+          onOpenPrivacy={() => setPicked("privacy")}
           onEndSession={() => setDialogAction("end_session")}
+          onSignOut={() => setDialogAction("sign_out")}
+          onDeleteAccount={() => setDialogAction("delete_account")}
         />
 
         <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col gap-6 px-4 pt-8 pb-28 sm:px-6 md:pb-8 lg:px-12">

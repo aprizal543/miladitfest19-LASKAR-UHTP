@@ -1,7 +1,6 @@
 import { Lock, ShieldCheck } from "lucide-react"
 
 import { NavUser } from "@/components/app/NavUser"
-import { EndSessionButton, SessionStatusPill } from "@/components/app/SiteHeader"
 import { Wordmark } from "@/components/app/Wordmark"
 import {
   Sidebar,
@@ -26,9 +25,7 @@ type AppSidebarProps = {
   activePanel: PanelId
   currentStage: StageNumber
   unlockedStage: StageNumber
-  expiresAt: string | null
   onSelectPanel: (panel: PanelId) => void
-  onRequestEndSession: () => void
   onRequestSignOut: () => void
   onRequestDeleteAccount: () => void
 }
@@ -41,28 +38,12 @@ export function AppSidebar({
   activePanel,
   currentStage,
   unlockedStage,
-  expiresAt,
   onSelectPanel,
-  onRequestEndSession,
   onRequestSignOut,
   onRequestDeleteAccount,
 }: AppSidebarProps) {
-  const { state, isMobile, setOpenMobile } = useSidebar()
-  const isCollapsed = state === "collapsed" && !isMobile
-
-  function handleSelect(panel: PanelId) {
-    onSelectPanel(panel)
-    if (isMobile) {
-      setOpenMobile(false)
-    }
-  }
-
-  function handleAction(action: () => void) {
-    if (isMobile) {
-      setOpenMobile(false)
-    }
-    action()
-  }
+  // Sidebar hanya untuk desktop; di HP tahap lewat bottom bar dan menu akun di header.
+  const isCollapsed = useSidebar().state === "collapsed"
 
   return (
     <Sidebar collapsible="icon">
@@ -89,7 +70,7 @@ export function AppSidebar({
                       tooltip={stage.title}
                       aria-current={isActive ? "page" : undefined}
                       className={STAGE_BUTTON_CLASS}
-                      onClick={() => handleSelect(stage.step)}
+                      onClick={() => onSelectPanel(stage.step)}
                     >
                       <Icon aria-hidden="true" />
                       <span>
@@ -116,7 +97,7 @@ export function AppSidebar({
               tooltip="Privasi & Data"
               aria-current={activePanel === "privacy" ? "page" : undefined}
               className={STAGE_BUTTON_CLASS}
-              onClick={() => handleSelect("privacy")}
+              onClick={() => onSelectPanel("privacy")}
             >
               <ShieldCheck aria-hidden="true" />
               <span>Privasi &amp; Data</span>
@@ -124,25 +105,11 @@ export function AppSidebar({
           </SidebarMenuItem>
         </SidebarMenu>
 
-        {isMobile && (
-          <>
-            <SidebarSeparator className="mx-0" />
-            <div className="flex flex-col gap-2 px-1 py-1">
-              <SessionStatusPill expiresAt={expiresAt} className="w-fit" />
-              <EndSessionButton
-                disabled={!expiresAt}
-                onClick={() => handleAction(onRequestEndSession)}
-                className="w-fit"
-              />
-            </div>
-          </>
-        )}
-
         <SidebarSeparator className="mx-0" />
         <NavUser
           user={user}
-          onSignOut={() => handleAction(onRequestSignOut)}
-          onDeleteAccount={() => handleAction(onRequestDeleteAccount)}
+          onSignOut={onRequestSignOut}
+          onDeleteAccount={onRequestDeleteAccount}
         />
       </SidebarFooter>
       <SidebarRail />

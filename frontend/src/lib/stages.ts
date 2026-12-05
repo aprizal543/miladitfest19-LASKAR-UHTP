@@ -27,16 +27,16 @@ export const STAGES: readonly StageDefinition[] = [
     title: "Unggah CV",
     shortLabel: "Unggah CV",
     description:
-      "Unggah CV berformat PDF atau DOCX berbasis teks untuk dibaca dan diekstrak faktanya.",
+      "Unggah CV berformat PDF atau DOCX berbasis teks. Sistem membaca isinya, lalu kamu periksa di langkah berikutnya.",
     icon: FileUp,
   },
   {
     step: 2,
     code: "02",
-    title: "Konfirmasi Informasi",
-    shortLabel: "Konfirmasi Info",
+    title: "Periksa Isi CV",
+    shortLabel: "Periksa CV",
     description:
-      "Periksa, perbaiki, dan konfirmasi fakta CV yang diekstrak sebelum masuk ke analisis.",
+      "Cek isi CV yang terbaca. Perbaiki yang salah, tambahkan yang terlewat, lalu simpan.",
     icon: FileCheck2,
   },
   {
@@ -45,7 +45,7 @@ export const STAGES: readonly StageDefinition[] = [
     title: "Tentukan Target Karier",
     shortLabel: "Target Karier",
     description:
-      "Masukkan peran tujuan dan deskripsi pekerjaan sebagai acuan kebutuhan keterampilan.",
+      "Tulis posisi yang kamu incar dan tempel teks lowongannya sebagai acuan analisis.",
     icon: Target,
   },
   {
@@ -54,16 +54,16 @@ export const STAGES: readonly StageDefinition[] = [
     title: "Analisis Keterampilan",
     shortLabel: "Analisis",
     description:
-      "Tinjau pemetaan bukti CV terhadap kebutuhan pekerjaan, status bukti, dan prioritas pengembangan.",
+      "Lihat persyaratan lowongan mana yang sudah terlihat di CV kamu dan mana yang belum.",
     icon: FileSearch,
   },
   {
     step: 5,
     code: "05",
-    title: "Dapatkan Rekomendasi",
+    title: "Rekomendasi Belajar",
     shortLabel: "Rekomendasi",
     description:
-      "Konfirmasi kebutuhan belajar, atur preferensi, dan lihat rekomendasi kursus serta saran perbaikan CV.",
+      "Pilih keterampilan yang ingin kamu pelajari, atur anggaran dan waktu, lalu lihat kursus yang cocok.",
     icon: Compass,
   },
 ] as const

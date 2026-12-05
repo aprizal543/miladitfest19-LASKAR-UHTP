@@ -108,7 +108,7 @@ export function OverviewCards({
                       variant="outline"
                       className={EVIDENCE_STATUS.supported.badgeClassName}
                     >
-                      Terkonfirmasi
+                      Sudah diperiksa
                     </Badge>
                   )}
                 </div>
@@ -145,7 +145,7 @@ export function OverviewCards({
                   </div>
                 )}
                 <p className="text-xs text-muted-foreground">
-                  {profile.facts.length} fakta dari CV kamu
+                  {profile.facts.length} poin dari CV kamu
                 </p>
               </div>
             )}

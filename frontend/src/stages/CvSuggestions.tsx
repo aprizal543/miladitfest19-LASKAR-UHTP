@@ -17,13 +17,13 @@ export function CvSuggestions({ suggestions, profile }: CvSuggestionsProps) {
   return (
     <SectionCard
       title="Perkuat CV Kamu"
-      description="Saran perbaikan berdasarkan informasi CV yang sudah kamu konfirmasi."
+      description="Saran perbaikan berdasarkan isi CV yang sudah kamu periksa."
       action={
         <Badge
           variant="outline"
           className={EVIDENCE_STATUS.supported.badgeClassName}
         >
-          Berbasis fakta CV
+          Berdasarkan isi CV
         </Badge>
       }
     >
@@ -45,7 +45,7 @@ export function CvSuggestions({ suggestions, profile }: CvSuggestionsProps) {
               >
                 <div className="space-y-2.5 rounded-xl border border-border bg-cream/40 p-4">
                   <h3 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                    Fakta CV saat ini
+                    Isi CV saat ini
                   </h3>
                   {matchedFacts.length > 0 ? (
                     <div className="space-y-2">
@@ -60,7 +60,7 @@ export function CvSuggestions({ suggestions, profile }: CvSuggestionsProps) {
                     </div>
                   ) : (
                     <p className="text-sm text-muted-foreground italic">
-                      Tidak merujuk fakta tertentu.
+                      Tidak merujuk poin tertentu.
                     </p>
                   )}
                 </div>

@@ -42,14 +42,14 @@ export function EvidenceSummary({
   }
 
   const barTotal = Math.max(requirementsCount, evidenceMappings.length, 1)
-  const distributionLabel = `Distribusi status bukti: ${STATUS_ORDER.map(
+  const distributionLabel = `Sebaran hasil: ${STATUS_ORDER.map(
     (status) => `${EVIDENCE_STATUS[status].label} ${counts[status]}`
   ).join(", ")} dari ${requirementsCount} persyaratan`
 
   return (
     <SectionCard
       title="Ringkasan Analisis Keterampilan"
-      description={`Pemetaan bukti CV terhadap persyaratan lowongan (${requirementsCount} persyaratan)`}
+      description={`${requirementsCount} persyaratan lowongan dicocokkan dengan isi CV kamu`}
     >
       <div className="space-y-5">
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -88,7 +88,7 @@ export function EvidenceSummary({
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2 text-xs">
             <span className="font-medium text-foreground">
-              Distribusi status bukti
+              Sebaran hasil
             </span>
             <span className="text-muted-foreground tabular-nums">
               {requirementsCount} persyaratan

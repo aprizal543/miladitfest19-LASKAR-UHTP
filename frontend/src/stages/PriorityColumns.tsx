@@ -28,7 +28,7 @@ export function PriorityColumns({
   return (
     <SectionCard
       title="Prioritas Pengembangan"
-      description="Langkah pengembangan dari hasil analisis, sesuai urutan yang dikirim sistem."
+      description="Langkah yang disarankan dari hasil analisis."
     >
       {priorities.length === 0 ? (
         <p className="text-sm text-muted-foreground">
@@ -94,8 +94,8 @@ export function PriorityColumns({
                       }
                     >
                       {priority.action === "improve_cv"
-                        ? "Perjelas bukti"
-                        : "Konfirmasi kemampuan"}
+                        ? "Perbaiki di CV"
+                        : "Atur rencana belajar"}
                       <ArrowRight className="size-3.5" aria-hidden="true" />
                     </Button>
                   </div>

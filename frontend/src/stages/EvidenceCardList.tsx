@@ -39,7 +39,7 @@ export function ActionCell({ action, onSelectStage }: ActionCellProps) {
         className="rounded-xl"
         onClick={() => onSelectStage(2)}
       >
-        Perjelas bukti
+        Perbaiki di CV
         <ArrowRight className="size-3.5" aria-hidden="true" />
       </Button>
     )
@@ -53,7 +53,7 @@ export function ActionCell({ action, onSelectStage }: ActionCellProps) {
       className="rounded-xl"
       onClick={() => onSelectStage(5)}
     >
-      Konfirmasi kemampuan
+      Atur rencana belajar
       <ArrowRight className="size-3.5" aria-hidden="true" />
     </Button>
   )
@@ -106,7 +106,7 @@ export function EvidenceCardList({
             <dl className="space-y-3 text-sm">
               <div>
                 <dt className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                  Kepentingan
+                  Tingkat di lowongan
                 </dt>
                 <dd className="mt-1">
                   <Badge variant="secondary">

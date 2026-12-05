@@ -36,12 +36,12 @@ const EMPTY_STATE_COPY: Record<
   { title: string; guidance: string }
 > = {
   needs_confirmation: {
-    title: "Kebutuhan belajar belum dikonfirmasi",
-    guidance: "Pilih keputusan untuk kebutuhan belajar lewat Ubah preferensi belajar.",
+    title: "Pilihan belajar belum lengkap",
+    guidance: "Lengkapi pilihan lewat tombol Atur rencana belajar.",
   },
   no_learning_selected: {
-    title: "Tidak ada kebutuhan untuk dipelajari",
-    guidance: "Belum ada kebutuhan yang kamu pilih untuk dipelajari, jadi kursus tidak dicarikan.",
+    title: "Belum ada keterampilan yang dipilih",
+    guidance: "Pilih Mau mempelajari pada minimal satu keterampilan agar kursus dicarikan.",
   },
   catalog_unavailable: {
     title: "Katalog kursus belum tersedia",
@@ -228,12 +228,12 @@ export function CourseResults({
             </EmptyMedia>
             <EmptyTitle>Belum ada rekomendasi</EmptyTitle>
             <EmptyDescription>
-              Konfirmasi kebutuhan belajar dan atur preferensi untuk melihat kursus dari katalog FixKarier.
+              Pilih keterampilan yang ingin dipelajari dan atur preferensi untuk melihat kursus dari katalog FixKarier.
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
             <Button type="button" size="lg" className="h-11 rounded-xl px-5 font-semibold" onClick={onOpenPreferences}>
-              Konfirmasi kebutuhan belajar
+              Atur rencana belajar
             </Button>
           </EmptyContent>
         </Empty>

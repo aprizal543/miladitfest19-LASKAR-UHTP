@@ -160,7 +160,7 @@ export function RecommendationPanel({
     <>
       <SectionCard
         eyebrow="Langkah 05"
-        title="Rekomendasi Pembelajaran Untukmu"
+        title="Rekomendasi Belajar"
         description="Kursus dari katalog FixKarier yang cocok dengan kebutuhan yang kamu pilih."
         action={
           hasLearningNeeds ? (
@@ -172,7 +172,7 @@ export function RecommendationPanel({
               onClick={handleOpenDialog}
             >
               <SlidersHorizontal aria-hidden="true" />
-              <span>Ubah preferensi belajar</span>
+              <span>Atur rencana belajar</span>
             </Button>
           ) : undefined
         }

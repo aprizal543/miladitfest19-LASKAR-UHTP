@@ -96,9 +96,9 @@ export function RecommendationDialog({
     >
       <DialogContent className="flex max-h-[90vh] flex-col overflow-hidden sm:max-w-3xl">
         <DialogHeader className="shrink-0">
-          <DialogTitle>Kebutuhan dan preferensi belajar</DialogTitle>
+          <DialogTitle>Atur Rencana Belajar</DialogTitle>
           <DialogDescription>
-            Pilih keputusan untuk tiap kebutuhan, lalu atur preferensi kursus.
+            Tentukan pilihanmu untuk tiap keterampilan, lalu atur preferensi kursus.
           </DialogDescription>
         </DialogHeader>
 
@@ -110,12 +110,10 @@ export function RecommendationDialog({
             <section className="space-y-3">
               <div className="space-y-1">
                 <h3 className="text-sm font-semibold text-foreground">
-                  Konfirmasi Kebutuhan Belajar
+                  Keterampilan yang Ingin Dipelajari
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  Ini kandidat pengembangan dari analisis, bukan bukti bahwa
-                  kamu belum menguasainya. Pilih keputusanmu untuk tiap
-                  kebutuhan.
+                  Keterampilan ini belum cukup terlihat di CV kamu. Bukan berarti kamu belum menguasainya.
                 </p>
               </div>
 
@@ -136,8 +134,7 @@ export function RecommendationDialog({
                   Preferensi Belajar
                 </h3>
                 <p className="text-sm text-muted-foreground">
-                  Preferensi yang ditandai wajib akan menyaring kursus; yang
-                  lain hanya memengaruhi urutan.
+                  Centang Wajib untuk menyembunyikan kursus yang tidak sesuai. Tanpa centang, pilihan hanya mengubah urutan.
                 </p>
               </div>
 
@@ -158,8 +155,7 @@ export function RecommendationDialog({
 
           <DialogFooter className="shrink-0 sm:items-center sm:justify-between">
             <p className="text-xs text-muted-foreground">
-              {selectedCount} dari {learningNeeds.length} kebutuhan sudah
-              dipilih.
+              {selectedCount} dari {learningNeeds.length} keterampilan sudah dipilih.
             </p>
             <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center">
               <DialogClose asChild>

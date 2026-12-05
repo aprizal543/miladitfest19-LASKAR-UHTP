@@ -37,7 +37,7 @@ export const EVIDENCE_STATUS: Record<EvidenceStatus, EvidenceStatusStyle> = {
 export const IMPORTANCE_LABEL: Record<Importance, string> = {
   required: "Wajib",
   preferred: "Diutamakan",
-  unspecified: "Tidak disebut",
+  unspecified: "Tidak ditandai",
 }
 
 export const ACTION_LABEL: Record<SuggestedAction, string> = {

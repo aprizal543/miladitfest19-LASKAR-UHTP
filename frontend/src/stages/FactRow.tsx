@@ -37,11 +37,11 @@ export function FactRow({
                 variant="outline"
                 className={EVIDENCE_STATUS.uncertain.badgeClassName}
               >
-                Perlu Konfirmasi
+                Perlu dicek
               </Badge>
             )}
             {fact.confirmation === "user_provided" && (
-              <Badge variant="secondary">Ditambahkan kamu</Badge>
+              <Badge variant="secondary">Tambahan kamu</Badge>
             )}
           </div>
         )}
@@ -69,7 +69,7 @@ export function FactRow({
           variant="ghost"
           size="icon"
           disabled={disabled}
-          aria-label="Ubah fakta"
+          aria-label="Ubah poin"
           onClick={onEdit}
           className="size-11 rounded-xl text-muted-foreground hover:text-foreground"
         >
@@ -80,7 +80,7 @@ export function FactRow({
           variant="ghost"
           size="icon"
           disabled={disabled}
-          aria-label="Hapus fakta"
+          aria-label="Hapus poin"
           onClick={onRemove}
           className="size-11 rounded-xl text-muted-foreground hover:text-destructive"
         >

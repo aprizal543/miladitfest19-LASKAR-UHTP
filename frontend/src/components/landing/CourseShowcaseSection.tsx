@@ -60,7 +60,7 @@ export function CourseShowcaseSection() {
             Rekomendasi Kursus Sesuai Kebutuhan Belajarmu
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Kursus dipilih dari kebutuhan belajar yang kamu konfirmasi setelah
+            Kursus dipilih dari kebutuhan belajar yang kamu pilih setelah
             analisis CV, bukan dari daftar populer.
           </p>
         </div>

@@ -30,7 +30,7 @@ const PRIVACY_FACTS = [
 function StagePlaceholderPanel({ stage }: { stage: StageDefinition }) {
   return (
     <SectionCard
-      eyebrow={`Tahap ${stage.code}`}
+      eyebrow={`Langkah ${stage.code}`}
       title={stage.title}
       description={stage.description}
     >

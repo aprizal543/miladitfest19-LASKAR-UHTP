@@ -30,8 +30,8 @@ export function SkillGapTable({
 
   return (
     <SectionCard
-      title="Tabel Kesenjangan Keterampilan"
-      description="Perbandingan persyaratan lowongan dengan bukti di CV kamu"
+      title="Perbandingan CV dan Lowongan"
+      description="Tiap persyaratan lowongan dan buktinya di CV kamu"
     >
       <div className="hidden md:block">
         <div className="overflow-hidden rounded-xl border border-border">
@@ -42,7 +42,7 @@ export function SkillGapTable({
                   Keterampilan
                 </TableHead>
                 <TableHead className="px-4 py-3 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                  Kepentingan
+                  Tingkat di lowongan
                 </TableHead>
                 <TableHead className="px-4 py-3 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
                   Bukti dalam CV

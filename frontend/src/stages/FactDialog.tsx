@@ -51,7 +51,7 @@ export function FactDialog({
   const trimmedText = text.trim()
   const textError =
     submitted && trimmedText.length === 0
-      ? "Teks fakta tidak boleh kosong."
+      ? "Isi poin tidak boleh kosong."
       : null
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -65,10 +65,9 @@ export function FactDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>{fact ? "Ubah fakta" : "Tambah fakta"}</DialogTitle>
+          <DialogTitle>{fact ? "Ubah poin" : "Tambah poin"}</DialogTitle>
           <DialogDescription>
-            Tulis fakta sesuai isi CV kamu. Fakta ini dipakai sebagai dasar
-            analisis.
+            Tulis poin sesuai isi CV kamu. Poin ini dipakai sebagai dasar analisis.
           </DialogDescription>
         </DialogHeader>
 
@@ -104,7 +103,7 @@ export function FactDialog({
           </Field>
 
           <Field data-invalid={!!textError || undefined}>
-            <FieldLabel htmlFor={textId}>Teks fakta</FieldLabel>
+            <FieldLabel htmlFor={textId}>Isi poin</FieldLabel>
             <Textarea
               id={textId}
               rows={3}

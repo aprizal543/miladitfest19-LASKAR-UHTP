@@ -135,7 +135,7 @@ export function ConfirmPanel({
           <>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm text-muted-foreground">
-                {countFormatter.format(facts.length)} fakta dari CV kamu
+                {countFormatter.format(facts.length)} poin dari CV kamu
               </p>
               <Button
                 type="button"
@@ -145,7 +145,7 @@ export function ConfirmPanel({
                 className="min-h-11 rounded-xl px-4"
               >
                 <Plus className="size-4" aria-hidden="true" />
-                <span>Tambah fakta</span>
+                <span>Tambah poin</span>
               </Button>
             </div>
 
@@ -196,8 +196,7 @@ export function ConfirmPanel({
                   Belum ada informasi
                 </EmptyTitle>
                 <EmptyDescription>
-                  Tidak ada informasi yang terbaca dari CV. Tambahkan fakta
-                  secara manual atau unggah ulang CV.
+                  Tidak ada informasi yang terbaca dari CV. Tambahkan poin secara manual atau unggah ulang CV.
                 </EmptyDescription>
               </EmptyHeader>
               <EmptyContent className="flex-row flex-wrap justify-center">
@@ -208,7 +207,7 @@ export function ConfirmPanel({
                   className="h-11 rounded-xl px-5 font-semibold"
                 >
                   <Plus className="size-4" aria-hidden="true" />
-                  <span>Tambah fakta</span>
+                  <span>Tambah poin</span>
                 </Button>
                 <Button
                   type="button"
@@ -234,8 +233,7 @@ export function ConfirmPanel({
         <div className="space-y-3">
           {isConfirmed && (
             <p className="text-sm text-muted-foreground">
-              Informasi ini sudah dikonfirmasi. Menyimpan perubahan akan membuat
-              analisis berikutnya memakai data baru.
+              Isi CV ini sudah disimpan. Perubahan baru akan dipakai di analisis berikutnya.
             </p>
           )}
 
@@ -246,7 +244,7 @@ export function ConfirmPanel({
             onClick={handleConfirm}
             className="h-11 rounded-xl px-5 font-semibold"
           >
-            {mutation.isPending ? "Menyimpan..." : "Konfirmasi dan lanjutkan"}
+            {mutation.isPending ? "Menyimpan..." : "Simpan dan lanjutkan"}
           </Button>
         </div>
       </div>

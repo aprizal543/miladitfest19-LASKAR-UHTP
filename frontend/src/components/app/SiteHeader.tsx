@@ -25,7 +25,7 @@ export function SessionStatusPill({
           className
         )}
       >
-        Belum ada sesi analisis
+        Belum ada analisis
       </span>
     )
   }

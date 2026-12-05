@@ -5,11 +5,11 @@ const WORKFLOW_STEPS = [
     number: "01",
     title: "Unggah CV",
     description:
-      "Format PDF atau DOCX untuk dianalisis struktur dan faktanya.",
+      "Format PDF atau DOCX, lalu sistem membaca isinya.",
   },
   {
     number: "02",
-    title: "Konfirmasi Informasi",
+    title: "Periksa Isi CV",
     description:
       "Verifikasi keterampilan dan pengalaman yang terdeteksi oleh sistem.",
   },
@@ -27,7 +27,7 @@ const WORKFLOW_STEPS = [
   },
   {
     number: "05",
-    title: "Dapatkan Rekomendasi",
+    title: "Rekomendasi Belajar",
     description:
       "Langkah konkret perbaikan CV dan prioritas belajar sistematis.",
   },

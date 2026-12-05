@@ -43,3 +43,11 @@
 - **Pemeriksaan aktual:** `npm run build` lulus; `npm run lint` lulus tanpa error; tidak ada warna hex di luar `src/index.css`. Tampilan di browser desktop dan lebar 375 px belum diperiksa.
 - **Kendala:** logo PNG dari Figma masih berukuran besar (sekitar 340 KB dan 170 KB).
 - **Tahap berikutnya:** pemeriksaan tampilan landing; AppShell, antarmuka login Google, dan lapisan data mode fixture sintetis.
+
+## H2.1 — Fondasi layanan FastAPI
+
+- **Waktu:** 2026-12-05 11:31 WIB; **pengembang:** Aprizal dengan AI agent Codex; **modul:** `backend/`.
+- **Perubahan:** aplikasi FastAPI baru dengan konfigurasi origin terverifikasi, CORS terbatas, error envelope, request ID, larangan cache, endpoint publik `GET /health`, struktur modul, contoh environment tanpa rahasia, dan dependency yang dikunci oleh uv. Port lokal 8000 dan satu worker.
+- **Pengujian aktual:** enam test Pytest lulus; Ruff check dan format lulus; `uv lock --check` lulus. Uvicorn berhasil berjalan dan request HTTP lokal `GET /health` mengembalikan 200, `{"status":"ok"}`, serta `Cache-Control: no-store`. Test awal menemukan handler 404 tidak menangkap exception Starlette dan satu pelanggaran format; keduanya diperbaiki. Dua peringatan deprecation berasal dari dependency terpasang.
+- **Keterbatasan:** operasi bisnis, parsing, AI, database runtime, dan autentikasi belum diimplementasikan pada checkpoint ini. Kontrak API `0.3.0-rc.2` belum dibekukan bersama Khairul.
+- **Tahap berikutnya:** H2.2 pemrosesan PDF/DOCX dan regression test privasi dengan fixture sintetis baru.

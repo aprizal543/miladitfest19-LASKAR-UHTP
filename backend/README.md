@@ -1,5 +1,13 @@
-# Career backend
+# Backend FixKarier
 
-Owned by Aprizal. This module will contain the Python/FastAPI modular monolith for career analysis, document processing, deterministic business rules, AI integration, and recommendations. H0 intentionally creates no application source, framework scaffold, dependency manifest, migrations, or generated files.
+Aprizal mengelola modul FastAPI ini. Fondasi H2.1 menyediakan `GET /health` publik pada port 8000. Operasi bisnis belum dibuka sampai autentikasi dan state sementara siap.
 
-Read [module instructions](AGENTS.md), [root instructions](../AGENTS.md), the [system architecture](../docs/02-architecture/SYSTEM_ARCHITECTURE.md), [AI Engine](../docs/02-architecture/AI_ENGINE_SPECIFICATION.md), [database design](../docs/02-architecture/DATABASE_DESIGN.md), and canonical [API contract](../docs/03-api/API_CONTRACT.md).
+## Menjalankan lokal
+
+1. Jalankan `uv sync` dari direktori `backend/`.
+2. Salin `.env.example` ke `.env` dan sesuaikan origin frontend jika perlu. Jangan commit `.env`.
+3. Jalankan `uv run uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1`.
+
+Pemeriksaan: `uv run pytest`, `uv run ruff check .`, `uv run ruff format --check .`, dan `uv lock --check`.
+
+Baca [instruksi modul](AGENTS.md), [arsitektur sistem](../docs/02-architecture/SYSTEM_ARCHITECTURE.md), dan [kontrak OpenAPI](../docs/03-api/openapi-contract.yaml). Data CV asli belum boleh dikirim ke provider eksternal sebelum gerbang privasi terpenuhi.

@@ -106,3 +106,12 @@
 - Pengujian: backend `uv run pytest -q` lulus (58); Ruff check dan format, `uv lock --check`, serta render Alembic offline lulus. `npm.cmd run build` lulus; `npm.cmd test` lulus (14). GET `/health` FastAPI merespons 200. Belum ada koneksi PostgreSQL, Google OAuth, atau interoperabilitas JWT/JWKS live.
 - Kendala: credential pemilik dan branch Neon nonproduction belum diverifikasi.
 - Tahap berikutnya: sinkronkan `main` dengan perubahan terbaru Khairul, lalu verifikasi checkpoint remote.
+
+## FE4 - Login dua panel, tema dashboard, dan panel lima tahap analisis
+
+- **ID:** FE4; **waktu:** 2026-12-05 13.55-14.22 WIB; **pengembang:** Khairul dengan bantuan AI agent (Claude sebagai perencana dan reviewer, agy/Gemini sebagai pelaksana, tiga run paralel untuk panel); **modul:** `frontend/`.
+- **Perubahan:** halaman masuk menjadi kartu dua panel dengan shape dekoratif, lengkung S, dan satu tombol "Masuk dengan Google"; dashboard memakai latar krem, menu aktif hijau muda, kartu putih bershadow, dan stepper bulatan 01-05 seperti section Cara Kerja (`d33ec8f`). Panel tahap 1-5: unggah CV dengan validasi format/ukuran dan persetujuan wajib, konfirmasi fakta CV (tambah, ubah, hapus), target karier, analisis keterampilan (ringkasan status bukti, tabel kesenjangan dengan versi kartu di HP, prioritas, saran CV), dan rekomendasi kursus dengan dialog kebutuhan belajar serta preferensi; komponen shadcn baru tanpa paket npm baru (`922b922`); ukuran tombol dialog diseragamkan (`76520a7`).
+- **Deploy:** https://fixkarier-laskar-uhtp.vercel.app (mode fixture, versi `76520a7`).
+- **Pemeriksaan aktual:** `npm run build` dan `npm run lint` lulus; tidak ada hex di komponen, em dash, en dash, atau `<select>` native; `package.json` tidak berubah; URL deploy mengembalikan 200 dan bundle memuat teks panel baru. Dialog rekomendasi dicek di layar oleh Khairul (ukuran tombol diperbaiki); alur penuh desktop dan 375 px belum diperiksa manusia.
+- **Kendala:** hook sesi tidak menyimpan deskripsi lowongan dan metadata file CV, sehingga dialog "Lihat deskripsi lowongan" dan nama file CV tidak ditampilkan; nilai tingkat `intermediate`/`advanced` masih asumsi sampai katalog backend tersedia.
+- **Tahap berikutnya:** integrasi dengan backend dan auth-service (proxy `/api/*`, login Better Auth asli, `VITE_USE_FIXTURES=false`).

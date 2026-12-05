@@ -59,3 +59,14 @@
 - **Pengujian aktual:** 22 test backend lulus, termasuk PDF/DOCX sintetis, urutan paragraf/tabel, batas halaman/dekompresi/teks, dokumen rusak/terenkripsi/tanpa teks, cleanup tanpa file sementara, serta regresi rentang tahun dan redaksi kontak. Ruff check dan format lulus; `uv lock --check` lulus. Fixture awal salah menempatkan harapan tanda pisah tahun pada PDF dan DOCX; diperbaiki sebelum test final.
 - **Keterbatasan:** redaksi kontak tidak menjamin anonimisasi menyeluruh; kualitas ekstraksi PDF kompleks dan dokumen pindai belum didukung OCR. Tidak ada data CV asli atau provider eksternal yang digunakan.
 - **Tahap berikutnya:** H2.3 adapter dan tiga tugas AI dengan pengujian offline; live inference menunggu otorisasi terpisah.
+
+## FE2 - AppShell dashboard, login mode fixture, dan deploy Vercel
+
+- **ID:** FE2; **waktu:** 2026-12-05 11.22-11.45 WIB; **pengembang:** Khairul dengan bantuan AI agent (Claude sebagai perencana dan reviewer, agy/Gemini sebagai pelaksana); **modul:** `frontend/`.
+- **Perubahan:** dependensi `@tanstack/react-query` 5.108.4 dan `better-auth` 1.7.29 (versi pasti), komponen shadcn `sidebar`, `avatar`, `dropdown-menu`, `alert-dialog`, `alert`, `.env.example`, dan `vercel.json` untuk rewrite SPA (`f3a8a87`). Halaman `/analisis` (`d57ef7e`): layar login Google, sidebar lima tahap yang bisa diciutkan, header dengan status sesi dan tombol Akhiri sesi, menu akun (Keluar, Hapus akun) dengan dialog konfirmasi, stepper lima tahap, panel Privasi & Data, dan panel tahap berupa kerangka. Proxy dev `/api/auth` ke `:3001` dan `/api/v1` ke `:8000`.
+- **Mode fixture:** `VITE_USE_FIXTURES=true` memakai pengguna sintetis dan banner "Data contoh sintetis"; `/analisis?state=<SessionState>` menampilkan posisi tahap untuk pemeriksaan tampilan. Login asli memakai Better Auth (`signIn.social` Google) dan aktif setelah `auth-service/` berjalan.
+- **Ditunda:** tipe dari `openapi-contract.yaml`, client API, JWT di memory, dan query sesi menunggu persetujuan kontrak `0.3.0-rc.2` tercatat di `DECISION_LOG.md` (sesuai `FRONTEND_HANDOFF.md`).
+- **Deploy:** https://fixkarier-laskar-uhtp.vercel.app (Vercel, mode fixture, deploy manual dari `frontend/`).
+- **Pemeriksaan aktual:** `npm run build` dan `npm run lint` lulus; tidak ada warna hex di luar `src/index.css`, tidak ada `localStorage`/`sessionStorage`; `/`, `/analisis`, dan `/analisis?state=analysis_ready` di URL deploy mengembalikan 200. Tampilan desktop dan 375 px belum diperiksa manusia.
+- **Kendala:** instruksi `git fetch` di `frontend/AGENTS.md` menghentikan agent pelaksana karena tidak diizinkan di lingkungan agent; sinkronisasi git dikerjakan perencana.
+- **Tahap berikutnya:** pemeriksaan tampilan; lapisan data (tipe kontrak, client API, TanStack Query) setelah kontrak disetujui; panel Unggah CV dan persetujuan.

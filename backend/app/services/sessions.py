@@ -40,6 +40,40 @@ class StaleSessionETag(Exception):
         super().__init__("revision_conflict")
 
 
+class InvalidSessionTransition(Exception):
+    pass
+
+
+_ALLOWED_TRANSITIONS: dict[str, set[str]] = {
+    "created": {"awaiting_cv", "cv_processing", "awaiting_cv_confirmation"},
+    "awaiting_cv": {"cv_processing", "awaiting_cv_confirmation"},
+    "cv_processing": {"awaiting_cv", "awaiting_cv_confirmation"},
+    "awaiting_cv_confirmation": {"awaiting_cv", "cv_processing", "cv_confirmed"},
+    "cv_confirmed": {
+        "cv_confirmed",
+        "cv_processing",
+        "awaiting_target",
+        "analysis_processing",
+    },
+    "awaiting_target": {"cv_confirmed", "cv_processing", "analysis_processing"},
+    "analysis_processing": {"analysis_ready", "awaiting_target", "cv_confirmed"},
+    "analysis_ready": {
+        "analysis_processing",
+        "recommendations_ready",
+        "cv_confirmed",
+        "cv_processing",
+        "awaiting_target",
+    },
+    "recommendations_ready": {
+        "recommendations_ready",
+        "analysis_processing",
+        "cv_confirmed",
+        "cv_processing",
+        "awaiting_target",
+    },
+}
+
+
 @dataclass
 class AnalysisSession:
     session_id: UUID
@@ -55,6 +89,8 @@ class AnalysisSession:
     cv_profile: dict | None = None
     cv_text: str | None = None
     cv_evidence: list[dict] = field(default_factory=list)
+    ai_consent: bool = False
+    analysis_failure_code: str | None = None
     job_description: str | None = None
     target_title: str | None = None
     analysis: dict | None = None
@@ -129,6 +165,77 @@ class AnalysisSessionStore:
                 raise SessionNotFound
             return deepcopy(item)
 
+    def check_etag(
+        self, session_id: UUID, owner_user_id: str, auth_session_id: str, if_match: str
+    ) -> AnalysisSession:
+        """Validate ownership and a mutation precondition without refreshing activity."""
+        with self._lock:
+            item = self._owned_locked(session_id, owner_user_id, auth_session_id)
+            if not secrets.compare_digest(item.etag, if_match):
+                raise StaleSessionETag(item.etag, item.revision)
+            return deepcopy(item)
+
+    def publish_analysis(
+        self,
+        session_id: UUID,
+        owner_user_id: str,
+        auth_session_id: str,
+        analysis_id: UUID,
+        analysis_revision: int,
+        expected_input_revision: int,
+        analysis: dict,
+    ) -> bool:
+        """Publish only if the exact input and current analysis are still live."""
+        with self._lock:
+            try:
+                item = self._owned_locked(session_id, owner_user_id, auth_session_id)
+            except SessionNotFound:
+                return False
+            if (
+                item.current_analysis_id != analysis_id
+                or item.analysis_revision != analysis_revision
+                or item.revision != expected_input_revision
+                or item.state != "analysis_processing"
+            ):
+                return False
+            item.analysis = deepcopy(analysis)
+            item.analysis_failure_code = None
+            item.state = "analysis_ready"
+            item.revision += 1
+            item.last_activity_at = self._clock()
+            item.etag = self._etag()
+            return True
+
+    def fail_analysis(
+        self,
+        session_id: UUID,
+        owner_user_id: str,
+        auth_session_id: str,
+        analysis_id: UUID,
+        analysis_revision: int,
+        expected_input_revision: int,
+        safe_code: str,
+    ) -> bool:
+        """End current work without publishing partial output or reviving stale sessions."""
+        with self._lock:
+            try:
+                item = self._owned_locked(session_id, owner_user_id, auth_session_id)
+            except SessionNotFound:
+                return False
+            if (
+                item.current_analysis_id != analysis_id
+                or item.analysis_revision != analysis_revision
+                or item.revision != expected_input_revision
+                or item.state != "analysis_processing"
+            ):
+                return False
+            item.state = "awaiting_target"
+            item.analysis_failure_code = safe_code
+            item.revision += 1
+            item.last_activity_at = self._clock()
+            item.etag = self._etag()
+            return True
+
     def mutate(
         self,
         session_id: UUID,
@@ -145,6 +252,8 @@ class AnalysisSessionStore:
             if not secrets.compare_digest(item.etag, if_match):
                 raise StaleSessionETag(item.etag, item.revision)
             if state is not None:
+                if state not in _ALLOWED_TRANSITIONS.get(item.state, set()):
+                    raise InvalidSessionTransition
                 item.state = state
             for key, value in (changes or {}).items():
                 if key.startswith("_") or not hasattr(item, key):

@@ -1,4 +1,5 @@
-from contextlib import asynccontextmanager
+import asyncio
+from contextlib import asynccontextmanager, suppress
 from uuid import uuid4
 
 from fastapi import FastAPI, Request
@@ -7,13 +8,17 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
+from app.api.analysis import router as analysis_router
+from app.api.cv import router as cv_router
 from app.api.health import router as health_router
+from app.api.recommendations import router as recommendations_router
 from app.api.sessions import router as sessions_router
 from app.auth.internal import router as internal_auth_router
 from app.auth.revocation import RevocationRegistry
 from app.auth.verification import AuthSettings, AuthVerifier
 from app.core.config import Settings
 from app.db.session import dispose_database
+from app.services.sessions import AnalysisSessionStore
 
 
 def _error(
@@ -39,15 +44,40 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
-        yield
+        cleanup_task = asyncio.create_task(_expire_sessions(_app.state.analysis_sessions))
+        try:
+            yield
+        finally:
+            cleanup_task.cancel()
+            with suppress(asyncio.CancelledError):
+                await cleanup_task
+            for task in tuple(_app.state.analysis_tasks):
+                task.cancel()
+            if _app.state.analysis_tasks:
+                await asyncio.gather(*_app.state.analysis_tasks, return_exceptions=True)
         dispose_database()
 
-    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
+    async def _expire_sessions(store) -> None:
+        while True:
+            await asyncio.sleep(60)
+            store.cleanup_expired()
+
+    app = FastAPI(
+        docs_url=None,
+        redoc_url=None,
+        openapi_url=None,
+        lifespan=lifespan,
+        max_body_size=11 * 1024 * 1024,
+    )
     app.state.settings = settings
     app.state.revocation_registry = RevocationRegistry()
-    from app.services.sessions import AnalysisSessionStore
-
     app.state.analysis_sessions = AnalysisSessionStore()
+    app.state.ai_processing_policy_verified = False
+    app.state.ai_adapter = None
+    app.state.analysis_tasks = set()
+    app.state.catalog_loader = None
+    app.state.canonical_skills = None
+    app.state.verified_skill_aliases = None
     app.state.internal_service_secret = (
         settings.internal_service_secret.get_secret_value()
         if settings.internal_service_secret
@@ -88,7 +118,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.exception_handler(HTTPException)
     async def http_error(request: Request, exc: HTTPException):
         detail = exc.detail if isinstance(exc.detail, dict) else {}
-        code = detail.get("code") or ("not_found" if exc.status_code == 404 else "request_error")
+        status_codes = {404: "not_found", 413: "file_too_large", 415: "unsupported_media"}
+        code = detail.get("code") or status_codes.get(exc.status_code, "request_error")
         message = {
             "not_found": "Halaman tidak ditemukan.",
             "session_not_found": "Sesi analisis tidak ditemukan.",
@@ -110,12 +141,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         CORSMiddleware,
         allow_origins=[settings.frontend_origin],
         allow_credentials=False,
-        allow_methods=["GET", "POST", "PUT", "DELETE"],
+        allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
         allow_headers=["Authorization", "Content-Type", "If-Match"],
         expose_headers=["ETag", "Retry-After", "X-Request-ID"],
     )
     app.include_router(health_router)
     app.include_router(sessions_router)
+    app.include_router(cv_router)
+    app.include_router(analysis_router)
+    app.include_router(recommendations_router)
     app.include_router(internal_auth_router)
     return app
 

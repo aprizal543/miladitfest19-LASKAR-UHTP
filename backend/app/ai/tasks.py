@@ -165,15 +165,27 @@ async def extract_cv(adapter: Adapter, blocks: list[EvidenceBlock]) -> tuple[Fac
     return tuple(result)
 
 
-async def extract_job(adapter: Adapter, blocks: list[EvidenceBlock]) -> tuple[Requirement, ...]:
+async def extract_job(
+    adapter: Adapter, blocks: list[EvidenceBlock], *, target_title: str | None = None
+) -> tuple[Requirement, ...]:
     response = _parse(
-        await adapter.generate("job_extraction", _prompt("Ekstraksi JD", blocks), JOB_SCHEMA),
+        await adapter.generate(
+            "job_extraction",
+            _prompt(
+                "Ekstraksi JD. Jabatan hanya konteks; requirement harus bersumber dari JD.",
+                blocks,
+                {"target_title": target_title} if target_title else None,
+            ),
+            JOB_SCHEMA,
+        ),
         RequirementResponse,
     )
     result = []
     for item in response.requirements:
         _source_check(item.evidence_id, item.quote, blocks)
-        if item.group_logic != "NONE" and not item.group_id:
+        if (item.group_logic != "NONE" and not item.group_id) or (
+            item.group_logic == "NONE" and item.group_id
+        ):
             raise AIValidationError("invalid_group")
         result.append(
             Requirement(

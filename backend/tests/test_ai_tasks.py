@@ -100,6 +100,12 @@ def test_job_preserves_or_group_and_importance():
     assert all(item.importance == "preferred" for item in result)
 
 
+def test_job_prompt_receives_target_title_as_context_only():
+    adapter = FakeAdapter({"requirements": []})
+    asyncio.run(extract_job(adapter, JD, target_title="Data Analyst"))
+    assert '"target_title": "Data Analyst"' in adapter.calls[0][1]
+
+
 def test_mapping_keeps_semantics_unconfirmed_and_checks_fact_refs():
     facts = asyncio.run(
         extract_cv(

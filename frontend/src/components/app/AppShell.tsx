@@ -20,7 +20,10 @@ type AppShellProps = {
   onEndSession: () => Promise<void>
   onSignOut: () => Promise<void>
   onDeleteAccount: () => Promise<void>
-  renderPanel: (panel: PanelId) => ReactNode
+  renderPanel: (
+    panel: PanelId,
+    selectPanel: (panel: PanelId) => void
+  ) => ReactNode
 }
 
 function getPanelTitle(panel: PanelId): string {
@@ -115,7 +118,7 @@ export function AppShell({
           />
 
           <section aria-label={getPanelTitle(activePanel)}>
-            {renderPanel(activePanel)}
+            {renderPanel(activePanel, setPicked)}
           </section>
         </div>
       </SidebarInset>

@@ -11,6 +11,11 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { useAuth } from "@/lib/auth"
 import { STAGES, type StageDefinition } from "@/lib/stages"
+import { AnalysisPanel } from "@/stages/AnalysisPanel"
+import { ConfirmPanel } from "@/stages/ConfirmPanel"
+import { RecommendationPanel } from "@/stages/RecommendationPanel"
+import { TargetPanel } from "@/stages/TargetPanel"
+import { UploadPanel } from "@/stages/UploadPanel"
 
 const PRIVACY_FACTS = [
   "Akun Google hanya digunakan untuk masuk dan tidak memberi izin memproses CV.",
@@ -125,10 +130,76 @@ export function Analysis() {
     )
   }
 
-  function renderPanel(panel: PanelId) {
+  function renderPanel(
+    panel: PanelId,
+    selectPanel: (panel: PanelId) => void
+  ) {
     if (panel === "privacy") {
       return <PrivacyPanel />
     }
+
+    if (panel === 1) {
+      return (
+        <UploadPanel
+          hasCv={!!analysis.session?.cv_profile}
+          onUpload={async (file) => {
+            await analysis.uploadCv(file)
+            selectPanel(2)
+          }}
+        />
+      )
+    }
+
+    const session = analysis.session
+    if (panel === 2 && session?.cv_profile) {
+      return (
+        <ConfirmPanel
+          key={`${session.session_id}-${session.revision}`}
+          profile={session.cv_profile}
+          isConfirmed={session.state !== "awaiting_cv_confirmation"}
+          onConfirm={async (body) => {
+            await analysis.confirmCv(body)
+            selectPanel(3)
+          }}
+          onReupload={() => selectPanel(1)}
+        />
+      )
+    }
+
+    if (panel === 3) {
+      return (
+        <TargetPanel
+          onSubmit={async (body) => {
+            await analysis.startAnalysis(body)
+            selectPanel(4)
+          }}
+        />
+      )
+    }
+
+    if (panel === 4 && session) {
+      return (
+        <AnalysisPanel
+          state={session.state}
+          analysis={session.analysis}
+          profile={session.cv_profile}
+          targetTitle={analysis.targetTitle}
+          onSelectStage={selectPanel}
+        />
+      )
+    }
+
+    if (panel === 5 && session?.analysis) {
+      return (
+        <RecommendationPanel
+          key={session.analysis.analysis_revision}
+          analysis={session.analysis}
+          recommendations={session.recommendations}
+          onSubmit={analysis.requestRecommendations}
+        />
+      )
+    }
+
     return <StagePlaceholderPanel stage={STAGES[panel - 1]} />
   }
 

@@ -55,3 +55,15 @@ export const FACT_CATEGORY_LABEL: Record<CvFact["category"], string> = {
   certification: "Sertifikasi",
   other: "Lainnya",
 }
+
+// ponytail: kode bahasa id/en dan tingkat beginner dari contoh kontrak; intermediate/advanced asumsi, cocokkan dengan katalog backend.
+export const LANGUAGE_LABEL: Record<string, string> = {
+  id: "Indonesia",
+  en: "Inggris",
+}
+
+export const DIFFICULTY_LABEL: Record<string, string> = {
+  beginner: "Pemula",
+  intermediate: "Menengah",
+  advanced: "Lanjutan",
+}

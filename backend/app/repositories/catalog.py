@@ -36,7 +36,10 @@ def load_skill_taxonomy(
         with Session(engine) as db:
             skills = db.scalars(select(Skill).where(Skill.active.is_(True))).all()
             aliases = db.scalars(
-                select(SkillAlias).where(SkillAlias.verification_status == "verified")
+                select(SkillAlias).where(
+                    SkillAlias.verification_status == "verified",
+                    SkillAlias.language == "en",
+                )
             ).all()
             names = [item.canonical_name for item in skills]
             by_id = {item.id: item.canonical_name for item in skills}

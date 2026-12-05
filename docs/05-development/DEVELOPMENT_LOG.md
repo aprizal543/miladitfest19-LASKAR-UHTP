@@ -160,3 +160,11 @@
 - **Penanganan frontend:** antisipasi 401 untuk JWT/sesi autentikasi tidak valid, 404 untuk sesi yang kedaluwarsa/dihapus/tidak dimiliki, 412 untuk ETag usang, 422 untuk input atau ID learning need tidak valid, 502/503 untuk keluaran AI atau kebijakan provider, serta state `catalog_unavailable` ketika katalog eligible kosong. Ambil ETag baru dari response/GET sebelum mutasi berikutnya.
 - **Batas runtime saat handoff:** adapter provider nyata tertutup secara default sampai gerbang privasi dan otorisasi diselesaikan; uji end-to-end memakai provider tiruan dan satu kursus sintetis. Katalog Neon testing terbaca kosong (0 skill kanonis aktif, 0 alias terverifikasi, 0 kursus eligible). OAuth Google dan interoperabilitas JWT live belum diuji. Kontrak tunggal tetap `0.3.0-rc.2`; tidak ada perubahan route atau DTO.
 - **Tahap berikutnya:** Khairul dapat menghubungkan enam operasi sesuai `openapi-contract.yaml`; H5 melanjutkan integrasi auth/API, polling, konflik revisi, expiry, state provider, dan empty catalog.
+
+## H4.4 — Seed awal taxonomy skill untuk development
+
+- **Waktu:** 5 Desember 2026, 17.02 WIB; **pengembang:** Aprizal dengan AI agent Codex; **modul:** `backend/app/db/seed_taxonomy.py`, repository katalog.
+- **Perubahan:** menambahkan seed idempoten untuk 12 skill kanonis lintas frontend, backend, database, dan analitik serta 4 alias yang ditinjau dari daftar requirement H4. Seed menolak target selain `development`, memvalidasi konfigurasi cabang Neon, dan gagal jika record lama bertentangan.
+- **Verifikasi aktual:** pada branch development, seed pertama menambahkan 12 skill dan 4 alias; pengulangan menambahkan 0 record. Pembacaan setelah seed menghasilkan 12 skill kanonis aktif, 4 alias terverifikasi, dan 0 kursus permitted yang eligible. Branch testing tetap tidak diubah; production tidak diakses.
+- **Keterbatasan:** `DATABASE_TARGET` belum ditetapkan pada environment lokal proses aplikasi, sehingga pembacaan taxonomy oleh runtime memerlukan konfigurasi target development yang eksplisit. Katalog kursus tetap kosong dan recommendation API mengembalikan `catalog_unavailable`.
+- **Tahap berikutnya:** validasi penuh H3/H4, lalu H5 integrasi API dengan frontend Khairul dan penyedia autentikasi.

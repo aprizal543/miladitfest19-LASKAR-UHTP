@@ -1,4 +1,4 @@
-import { ArrowRight, Briefcase } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 
@@ -40,17 +40,7 @@ export function FinalCtaSection() {
 
       <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
         <div className="reveal">
-          <div className="inline-flex items-center justify-center gap-2">
-            <span
-              aria-hidden="true"
-              className="size-2 shrink-0 rounded-full bg-highlight"
-            />
-            <p className="text-xs font-medium tracking-widest text-primary-foreground/90 uppercase">
-              Langkah Pertama Persiapan Karier
-            </p>
-          </div>
-
-          <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-bold tracking-tight text-primary-foreground sm:text-4xl lg:text-5xl lg:leading-[1.15]">
+          <h2 className="mx-auto max-w-2xl text-3xl font-bold tracking-tight text-primary-foreground sm:text-4xl lg:text-5xl lg:leading-[1.15]">
             Kariermu dimulai dari langkah berikutnya.
           </h2>
 
@@ -85,9 +75,6 @@ export function FinalCtaSection() {
 
         <div className="reveal mx-auto mt-10 flex max-w-2xl flex-col items-center gap-3 border-t border-primary-foreground/15 pt-6">
           <div className="flex items-start gap-3 text-left sm:items-center sm:text-center">
-            <span className="mt-0.5 inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-primary-foreground/10 text-highlight sm:mt-0">
-              <Briefcase className="size-4" aria-hidden="true" />
-            </span>
             <p className="text-xs leading-relaxed text-primary-foreground/90 sm:text-sm">
               <strong className="font-semibold text-primary-foreground">
                 Mendukung SDG 8:

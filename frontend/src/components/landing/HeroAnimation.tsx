@@ -1,6 +1,5 @@
 import { Check, CheckCircle2 } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
 import { Card } from "@/components/ui/card"
 
 const DETECTED_SKILLS = [
@@ -42,12 +41,6 @@ export function HeroAnimation() {
         aria-hidden="true"
         className="relative gap-4 rounded-3xl border-0 bg-transparent p-4 ring-0 sm:p-5"
       >
-        <div className="flex justify-end">
-          <Badge variant="secondary" className="text-[11px]">
-            Contoh
-          </Badge>
-        </div>
-
         <div className="grid gap-4 sm:grid-cols-12 sm:items-start">
           {/* Kartu CV (kiri di desktop, atas di 375 px) */}
           <div className="relative overflow-hidden rounded-xl border border-border bg-workspace p-3.5 sm:col-span-5">

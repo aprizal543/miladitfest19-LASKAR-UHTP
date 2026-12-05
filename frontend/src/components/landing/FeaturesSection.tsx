@@ -7,7 +7,6 @@ import {
   GitCompareArrows,
 } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
 import { Card } from "@/components/ui/card"
 import { DecorShape } from "@/components/landing/DecorShape"
 
@@ -61,7 +60,6 @@ export function FeaturesSection() {
                 <span className="text-[11px] font-medium text-muted-foreground">
                   Ilustrasi bukti CV
                 </span>
-                <Badge variant="secondary">Contoh</Badge>
               </div>
               <div className="flex flex-col gap-3 rounded-xl border border-border/70 bg-card p-3.5">
                 <p className="text-xs leading-relaxed text-foreground italic">
@@ -106,7 +104,6 @@ export function FeaturesSection() {
                 <span className="text-[11px] font-medium text-muted-foreground">
                   Ilustrasi pemetaan
                 </span>
-                <Badge variant="secondary">Contoh</Badge>
               </div>
               <div className="flex flex-col gap-2.5 rounded-xl border border-border/70 bg-card p-3.5">
                 <div className="flex items-start justify-between gap-2 text-[11px]">
@@ -159,7 +156,6 @@ export function FeaturesSection() {
                 <span className="text-[11px] font-medium text-muted-foreground">
                   Ilustrasi kursus
                 </span>
-                <Badge variant="secondary">Contoh</Badge>
               </div>
               <div className="flex flex-col gap-2.5 rounded-xl border border-border/70 bg-card p-3.5">
                 <div>

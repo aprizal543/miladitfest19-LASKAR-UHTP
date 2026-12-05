@@ -83,9 +83,6 @@ export function CourseShowcaseSection() {
                     course.surfaceClassName
                   )}
                 >
-                  <Badge className="absolute top-2.5 left-2.5 rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-semibold text-primary-foreground">
-                    Contoh
-                  </Badge>
                   <Icon
                     className="size-12 text-primary/80 transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                     strokeWidth={1.6}

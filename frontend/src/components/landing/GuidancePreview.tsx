@@ -1,6 +1,5 @@
 import { Briefcase, FileText, GraduationCap, UserRound } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 
 const PROGRESS_SEGMENTS = [
@@ -76,9 +75,6 @@ export function GuidancePreview() {
           </div>
 
           <div className="flex items-start gap-2.5">
-            <Badge variant="secondary" className="mt-0.5 border-primary/25 text-[11px]">
-              Contoh
-            </Badge>
             <div className="text-right">
               <p className="text-[11px] font-medium text-muted-foreground">
                 Langkah

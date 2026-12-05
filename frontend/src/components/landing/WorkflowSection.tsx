@@ -56,7 +56,7 @@ export function WorkflowSection() {
         <div className="relative mt-10 md:mt-14">
           <div
             aria-hidden="true"
-            className="reveal-grow-x pointer-events-none hidden md:absolute md:inset-x-0 md:top-5 md:block md:h-px md:bg-primary/30"
+            className="reveal-grow-x pointer-events-none hidden md:absolute md:inset-x-[calc(10%-0.5rem)] md:top-5 md:block md:h-px md:bg-primary/30"
           />
 
           <ol className="grid gap-6 md:grid-cols-5 md:gap-5">

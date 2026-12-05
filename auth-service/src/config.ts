@@ -45,7 +45,7 @@ function validServiceUrl(value: string, options: { originOnly?: boolean } = {}):
   return url;
 }
 
-function validDatabaseUrl(value: string): string {
+export function validDatabaseUrl(value: string): string {
   let url: URL;
   try {
     url = new URL(value);

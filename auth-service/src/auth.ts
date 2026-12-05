@@ -1,5 +1,6 @@
 import { betterAuth, type BetterAuthOptions } from "better-auth";
 import { jwt } from "better-auth/plugins/jwt";
+import { PostgresDialect } from "kysely";
 import type { Pool } from "pg";
 import type { AuthConfig } from "./config.js";
 import { notifyBackend } from "./lifecycle.js";
@@ -24,7 +25,11 @@ export function buildAuthOptions(config: AuthConfig, database: Pool): BetterAuth
     baseURL: config.betterAuthUrl,
     basePath: "/api/auth",
     secret: config.betterAuthSecret,
-    database,
+    database: {
+      dialect: new PostgresDialect({ pool: database }),
+      type: "postgres",
+      schemaName: "auth",
+    },
     trustedOrigins: config.trustedOrigins,
     emailAndPassword: { enabled: false },
     socialProviders: {

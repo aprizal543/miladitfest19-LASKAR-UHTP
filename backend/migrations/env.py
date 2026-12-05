@@ -1,12 +1,12 @@
 """Alembic environment: direct PostgreSQL connection, career schema only."""
 
-import os
 from logging.config import fileConfig
 
 from alembic import context
 from sqlalchemy import create_engine, text
 
-from app.db.config import normalize_postgres_url
+from app.core.config import Settings
+from app.db.config import normalize_postgres_url, select_migration_database_url
 from app.db.models import Base
 
 config = context.config
@@ -31,12 +31,7 @@ def run_migrations_offline() -> None:
 
 
 def run_migrations_online() -> None:
-    target = os.getenv("DATABASE_TARGET")
-    if target not in {"development", "testing"}:
-        raise RuntimeError("DATABASE_TARGET must explicitly be development or testing")
-    direct_url = os.getenv("DATABASE_URL_DIRECT")
-    if not direct_url:
-        raise RuntimeError("DATABASE_URL_DIRECT is required for Alembic migrations")
+    direct_url = select_migration_database_url(Settings())
 
     engine = create_engine(
         normalize_postgres_url(direct_url),

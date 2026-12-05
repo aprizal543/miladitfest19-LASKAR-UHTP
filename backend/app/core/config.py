@@ -1,3 +1,4 @@
+from typing import Literal
 from urllib.parse import urlsplit
 
 from pydantic import Field, SecretStr, field_validator
@@ -13,6 +14,10 @@ class Settings(BaseSettings):
         default=None, validation_alias="DATABASE_URL_DIRECT"
     )
     test_database_url: SecretStr | None = Field(default=None, validation_alias="TEST_DATABASE_URL")
+    database_target: Literal["development", "testing"] | None = Field(
+        default=None, validation_alias="DATABASE_TARGET"
+    )
+    gemini_api_key: SecretStr | None = Field(default=None, validation_alias="GEMINI_API_KEY")
     better_auth_jwks_url: str | None = Field(default=None, validation_alias="BETTER_AUTH_JWKS_URL")
     better_auth_jwt_issuer: str | None = Field(
         default=None, validation_alias="BETTER_AUTH_JWT_ISSUER"

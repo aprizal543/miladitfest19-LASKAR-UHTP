@@ -2,18 +2,18 @@ openapi: 3.1.0
 info:
   title: FixKarier Career API
   version: 0.3.0-rc.2
-  summary: Planned temporary CV analysis API; Product Owner-approved contract release candidate.
+  summary: Planned temporary CV analysis API; jointly frozen contract.
   description: >-
-    Product Owner approved this 0.3.0-rc.2 contract on 2026-12-03; Khairul review and joint freeze remain pending. Not implemented.
+    The Product Owner approved this 0.3.0-rc.2 contract on 2026-12-03; Khairul's approval of this version is recorded in FE3. Aprizal recorded the joint freeze on 2026-12-05 after confirming no semantic changes followed those approvals. Implementation and runtime verification remain in progress.
     Better Auth-managed /api/auth routes are outside this FastAPI OpenAPI document. All business operations require a FixKarier JWT bound to a live Better Auth session; anonymous bearer authorization is superseded. Analysis sessions are in memory and bound to owner plus auth-session ID.
 x-document:
-  status: PRODUCT OWNER APPROVED RELEASE CANDIDATE 0.3.0-rc.2; frontend approval and joint freeze pending; not frozen or implemented
+  status: JOINTLY FROZEN CONTRACT 0.3.0-rc.2; implementation and runtime verification in progress
   owner: Aprizal (Backend); Khairul Anuar (Frontend); joint contract coordination
   purpose: Machine-readable candidate for six FastAPI business operations and health endpoint; Better Auth owns /api/auth separately.
   requirements: [FR-CV-001, FR-CV-002, FR-JOB-001, FR-SKILL-001, FR-SKILL-002, FR-SKILL-003, FR-CV-003, FR-COURSE-001, FR-COURSE-002, FR-COURSE-003, FR-PRIV-001, FR-SESSION-001, FR-AUTH-001, FR-AUTH-002]
   related: [API_CONTRACT.md, ../01-product/SRS.md, ../02-architecture/SYSTEM_ARCHITECTURE.md]
-  implementation_guidance: Product Owner approval is recorded; Aprizal and Khairul must jointly approve the contract before implementation or client generation.
-  limitations: [Not implemented, Frontend approval pending, Joint freeze pending, OAuth runtime NOT RUN, Database runtime NOT RUN, JWT/JWKS runtime NOT RUN, External AI terms pending, Provider/model access unverified, Course permissions/catalog unverified, Mobile/accessibility pending]
+  implementation_guidance: The Product Owner and Khairul approvals of version 0.3.0-rc.2 are recorded; Aprizal recorded the joint freeze on 2026-12-05. Implement and generate clients against this version; any semantic change requires renewed joint review.
+  limitations: [Business operations implementation in progress, Google OAuth runtime NOT VERIFIED, Authenticated JWT/session interoperability pending owner login, External AI terms pending, Provider/model access unverified, Course permissions/catalog unverified, Mobile/accessibility pending]
 servers:
   - url: https://api.example.invalid
     description: Placeholder; deployment host is pending.
@@ -247,7 +247,7 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
-      description: Product Owner-approved five-minute Better Auth FixKarier API JWT, not a Google token or Better Auth cookie. FastAPI validates signature with an explicit algorithm allowlist, issuer, audience, expiry, subject and trusted sid, then verifies the corresponding live Better Auth session. Every business operation is protected; the superseded anonymous bearer is rejected. Runtime verification and joint freeze remain pending.
+      description: Jointly frozen five-minute Better Auth FixKarier API JWT, not a Google token or Better Auth cookie. FastAPI validates signature with an explicit algorithm allowlist, issuer, audience, expiry, subject and trusted sid, then verifies the corresponding live Better Auth session. Every business operation is protected; the superseded anonymous bearer is rejected. Authenticated runtime interoperability remains pending owner login.
   parameters:
     SessionId:
       name: session_id

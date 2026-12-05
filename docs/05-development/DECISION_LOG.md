@@ -39,13 +39,13 @@ The following project-owner decisions govern the official hackathon monorepo and
 | Clean start | Application source starts from zero; historical repositories and rehearsal workspaces are reference-only | Approved by project owner |
 | Career architecture | Modular monolith in `backend/`; required auth runtime is `auth-service/` in this monorepo | Approved by project owner |
 | Team | Exactly two developers: Aprizal owns backend/auth/AI/database; Khairul Anuar owns frontend/UI/UX/frontend tests | Approved by project owner |
-| Shared contract | One canonical contract under `docs/03-api/`; API `0.3.0-rc.2` remains Product Owner approved, pending Khairul review and joint freeze | Approval status preserved; not frozen |
+| Shared contract | One canonical contract under `docs/03-api/`; `0.3.0-rc.2` was approved by the Product Owner and Khairul; Aprizal recorded joint freeze on 2026-12-05 after confirming no semantic changes followed | `JOINTLY_FROZEN`; existing approvals recorded in API contract and FE3 log |
 | AI model | `gemini-3.5-flash-lite` is recommended for initial synthetic verification based on one diagnostic fixture; explicit model decision remains required before implementation | Pending decision/verification |
 
 The source revision and historical evidence are recorded in the official [H0 development log](DEVELOPMENT_LOG.md) and [rehearsal lessons](REHEARSAL_LESSONS_LEARNED.md). No organizer approval or permission to reuse historical implementation/design artifacts is inferred.
 
 **Version:** 0.5 (R1 auth contract candidate 0.3.0-rc.2)<br>
-**Status:** Product Owner approved 2026-12-03; Khairul review and joint freeze pending<br>
+**Status:** Jointly frozen `0.3.0-rc.2` on 2026-12-05 from Product Owner approval (2026-12-03) and Khairul approval recorded in FE3<br>
 **Owner:** Aprizal (Technical Lead / decision recorder)<br>
 **Purpose:** Record authoritative decisions, superseded choices and implementation verification gates.<br>
 **Requirements:** Cross-cutting product, API, architecture and privacy requirements.<br>
@@ -69,7 +69,7 @@ The source revision and historical evidence are recorded in the official [H0 dev
 | D-008 | Recommendation weights 50/20/15/10/5 remain configurable heuristics, not probabilities or measured quality. | `PRODUCT_OWNER_APPROVED` |
 | D-009 | Preserve permanent catalog tables: `course_providers`, `courses`, `skills`, `skill_aliases`, `course_skills`. CV and analysis data remain temporary in process memory; no permanent analysis history. | `PRODUCT_OWNER_APPROVED` |
 | D-010 | Analysis session is a UUID object owned by authenticated user and Better Auth session ID; single FastAPI worker, 60-minute inactivity, 4-hour absolute life, manual deletion and revision tracking. | `PRODUCT_OWNER_APPROVED` |
-| D-011 | Preserve six FastAPI business operations and public `GET /health`. Contract version 0.3.0-rc.2 is a Product Owner-approved release candidate; joint freeze is pending. | `PRODUCT_OWNER_APPROVED` |
+| D-011 | Preserve six FastAPI business operations and public `GET /health`. Contract version 0.3.0-rc.2 is jointly frozen based on the recorded Product Owner and Khairul approvals; no semantic change followed those approvals. | `JOINTLY_FROZEN` |
 | D-012 | SWISS LIGHT PRECISION, approved brand colors, white-dominant surfaces, five-stage workflow and Plus Jakarta Sans remain the design direction. Mobile/accessibility review remains pending. | `PRODUCT_OWNER_APPROVED` |
 | D-013 | Team roles and separation of rehearsal from official competition repositories remain as documented in AGENTS and development guidelines. | `PRODUCT_OWNER_APPROVED` |
 
@@ -127,4 +127,4 @@ Better Auth documentation verifies the library's documented capabilities but doe
 
 ## Review status
 
-Product Owner: **APPROVED**, 2026-12-03. Frontend owner Khairul: **PENDING**. Joint contract freeze: **PENDING**. API remains release candidate `0.3.0-rc.2`, not frozen. Model/provider, course catalog, external AI privacy, mobile/accessibility and runtime checks remain pending as identified above.
+Product Owner: **APPROVED**, 2026-12-03. Khairul: approval of `0.3.0-rc.2` recorded in FE3. Aprizal recorded the joint freeze on 2026-12-05 after confirming unchanged contract semantics. Model/provider, course catalog, external AI privacy, mobile/accessibility and runtime checks remain pending as identified above.

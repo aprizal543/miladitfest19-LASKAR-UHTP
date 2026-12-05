@@ -39,7 +39,7 @@ Buat commit kecil, terfokus, dan informatif. Hindari pesan umum seperti “updat
 - Gunakan CV/JD sintetis sampai ketentuan provider dan persetujuan pengguna terpisah terpenuhi. Jangan mencatat kredensial, token, data pribadi, CV/JD mentah, prompt, atau respons model.
 - Mulai implementasi aplikasi dari nol. Repository rehearsal hanya referensi; jangan menyalin kode, migrasi, fixture, API client hasil generate, build, dependency, credential, atau riwayat Git.
 - Aprizal hanya mengubah `backend/` dan `auth-service/`; Khairul memiliki `frontend/`. Perubahan lintas modul memerlukan koordinasi. Jangan mengambil alih pekerjaan frontend Khairul.
-- Pertahankan scope produk dan kontrak API `0.3.0-rc.2`. Khairul review dan joint freeze masih pending. Perubahan semantik kontrak harus disepakati bersama dan diperbarui pada YAML serta dokumentasi prose.
+- Pertahankan scope produk dan kontrak API beku `0.3.0-rc.2`. Perubahan semantik kontrak harus disepakati bersama dan diperbarui pada YAML serta dokumentasi prose.
 
 ## Agent skills
 

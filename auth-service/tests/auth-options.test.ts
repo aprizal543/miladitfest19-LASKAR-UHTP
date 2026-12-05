@@ -24,6 +24,9 @@ test("Better Auth options enforce Google-only OAuth and approved session/JWT lif
   const pool = createAuthPool(config.databaseUrl);
   try {
     const options = buildAuthOptions(config, pool);
+    assert.equal(typeof options.database, "object");
+    assert.equal((options.database as { schemaName?: string }).schemaName, "auth");
+    assert.equal(pool.options.options, undefined);
     assert.equal(options.emailAndPassword?.enabled, false);
     assert.deepEqual(Object.keys(options.socialProviders ?? {}), ["google"]);
     assert.deepEqual(options.socialProviders?.google?.scope, ["openid", "email", "profile"]);

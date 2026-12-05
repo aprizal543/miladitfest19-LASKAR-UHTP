@@ -1,7 +1,7 @@
 # System Architecture
 
 **Version:** 0.3 (R1 auth amendment)<br>
-**Status:** Product Owner-approved architecture; H2.1-H2.5 local foundations partially implemented; joint contract review and live integration pending<br>
+**Status:** Product Owner-approved architecture; H2.1-H2.5 local foundations partially implemented; contract `0.3.0-rc.2` jointly frozen; live integration partially verified<br>
 **Owner:** Aprizal (Technical Lead / Backend / AI)<br>
 **Purpose:** Define runtime components, boundaries and deployment constraints.<br>
 **Requirements:** FR-CV-001…FR-SESSION-001; NFR-SEC-001…NFR-API-001.<br>
@@ -9,7 +9,7 @@
 
 ## Career architecture and authentication amendment
 
-Keep the career backend as a Python/FastAPI modular monolith: React/Vite frontend → REST JSON API → application use cases → domain rules and ports → PostgreSQL career catalog, document parsers, AI providers, and in-memory temporary analysis sessions. The required Node.js/TypeScript/Express + Better Auth runtime lives in the monorepo's `auth-service/` module and owns auth routes and the generated `auth` schema only; all career business logic remains in FastAPI. This is a separate runtime in one repository, not another career microservice. Implementation remains pending. See [Authentication Architecture](AUTHENTICATION_ARCHITECTURE.md).
+Keep the career backend as a Python/FastAPI modular monolith: React/Vite frontend → REST JSON API → application use cases → domain rules and ports → PostgreSQL career catalog, document parsers, AI providers, and in-memory temporary analysis sessions. The required Node.js/TypeScript/Express + Better Auth runtime lives in the monorepo's `auth-service/` module and owns auth routes and the generated `auth` schema only; all career business logic remains in FastAPI. This is a separate runtime in one repository, not another career microservice. Foundation implementation is underway; business operations remain pending. See [Authentication Architecture](AUTHENTICATION_ARCHITECTURE.md).
 
 ```mermaid
 flowchart LR

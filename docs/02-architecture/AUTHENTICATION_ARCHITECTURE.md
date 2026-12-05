@@ -1,7 +1,7 @@
 # Authentication Architecture
 
 **Version:** 0.2 (R1 contract candidate 0.3.0-rc.2)<br>
-**Status:** Product Owner-approved auth scope; offline Better Auth/JWT foundations implemented; lifecycle integration runtime verification and joint sign-off pending<br>
+**Status:** Product Owner-approved auth scope; Neon migrations and pooled JWKS verified; Google OAuth and authenticated JWT/session interoperability pending owner login<br>
 **Owner:** Aprizal (Backend / Security); Khairul Anuar (Frontend); shared integration review<br>
 **Purpose:** Define the approved authentication boundary and the implementation gates needed to enforce it.<br>
 **Requirements:** FR-AUTH-001, FR-AUTH-002, FR-PRIV-001, FR-SESSION-001, NFR-SEC-001.<br>
@@ -111,7 +111,7 @@ Candidate server-side configuration names are `BETTER_AUTH_URL`, `BETTER_AUTH_SE
 - Prove lifecycle hooks synchronously and idempotently purge associated in-memory sessions, fence in-flight work, and fail deletion/logout when cleanup cannot be confirmed.
 - Prove account deletion cleanup, minimal session metadata/provider-token retention, encryption for any retained OAuth tokens, no sensitive logs, and synthetic-only CV/AI rehearsal until external provider terms and consent are cleared.
 
-These are runtime acceptance gates, not unresolved product decisions. Live Google OAuth, PostgreSQL auth migration, real JWT/JWKS interoperability, and complete security acceptance tests are `NOT RUN`; frontend owner approval and joint contract freeze are `PENDING`.
+These are runtime acceptance gates, not unresolved product decisions. PostgreSQL auth migration and pooled JWKS access were verified on nonproduction branches. Live Google OAuth, authenticated JWT/session interoperability, and complete security acceptance tests remain pending owner login and further verification.
 
 ## Sources
 

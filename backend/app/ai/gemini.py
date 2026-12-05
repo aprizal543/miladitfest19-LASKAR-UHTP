@@ -1,13 +1,14 @@
 """Single-call Gemini adapter with injectable transport and sanitized diagnostics."""
 
 import asyncio
-import os
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from time import perf_counter
 
 from google import genai
 from google.genai import types
+
+from app.core.config import Settings
 
 
 class ProviderError(RuntimeError):
@@ -33,11 +34,11 @@ class Diagnostic:
 
 
 async def _sdk_request(prompt: str, schema: dict, model: str) -> ProviderReply:
-    key = os.getenv("GEMINI_API_KEY")
-    if not key:
+    configured_key = Settings().gemini_api_key
+    if not configured_key:
         raise ProviderError("missing_configuration")
     client = genai.Client(
-        api_key=key,
+        api_key=configured_key.get_secret_value(),
         http_options=types.HttpOptions(
             timeout=30_000, retry_options=types.HttpRetryOptions(attempts=1)
         ),

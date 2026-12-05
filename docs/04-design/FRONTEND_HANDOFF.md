@@ -1,7 +1,7 @@
 # Frontend Handoff
 
 **Version:** 0.4 (R1 auth amendment)<br>
-**Status:** Canonical frontend handoff for Khairul; API review and joint contract freeze pending; implementation not started<br>
+**Status:** Canonical frontend handoff for Khairul; API `0.3.0-rc.2` jointly frozen; frontend implementation in progress<br>
 **Owner:** Khairul Anuar (Frontend)<br>
 **Purpose:** Map the approved user workflow to frontend responsibilities and API boundaries.<br>
 **Requirements:** FR-CV-001/002, FR-JOB-001, FR-SKILL-001…003, FR-CV-003, FR-COURSE-001/002, FR-SESSION-001, NFR-UX-001.<br>
@@ -40,7 +40,7 @@ Recommended component boundaries: `AppShell` (session lifecycle/navigation), `Wo
 
 ## API configuration and session lifecycle
 
-Use `VITE_API_BASE_URL` as a host-only API origin; direct local development default is `http://localhost:8000`. Frontend code constructs `/api/v1/...`; health is `/health`. Do not append `/api/v1` to this variable. Vite development origin is `http://localhost:5173`; auth service is `http://localhost:3001`. Prefer a local/deployment same-origin proxy for `/api/auth` and `/api/v1`; keep exact trusted origins and CORS. Never put credentials or secrets in `VITE_*`. Read API behavior only from the shared [0.3.0-rc.2 candidate](../03-api/API_CONTRACT.md) and [OpenAPI](../03-api/openapi-contract.yaml); no competing contract copy. Product Owner approved the candidate; Khairul approval and joint freeze remain pending, so layout work can proceed but API integration/client generation must wait.
+Use `VITE_API_BASE_URL` as a host-only API origin; direct local development default is `http://localhost:8000`. Frontend code constructs `/api/v1/...`; health is `/health`. Do not append `/api/v1` to this variable. Vite development origin is `http://localhost:5173`; auth service is `http://localhost:3001`. Prefer a local/deployment same-origin proxy for `/api/auth` and `/api/v1`; keep exact trusted origins and CORS. Never put credentials or secrets in `VITE_*`. Read API behavior only from the shared frozen [0.3.0-rc.2 contract](../03-api/API_CONTRACT.md) and [OpenAPI](../03-api/openapi-contract.yaml); no competing contract copy. API integration and client generation may proceed against this version; any semantic change requires joint review.
 
 Operation mapping remains the six existing paths: `POST /api/v1/sessions`, `GET /api/v1/sessions/{session_id}`, `PUT /api/v1/sessions/{session_id}/cv`, `POST /api/v1/sessions/{session_id}/analysis`, `POST /api/v1/sessions/{session_id}/recommendations`, and `DELETE /api/v1/sessions/{session_id}`. Mutations use current ETag/`If-Match`; health is unauthenticated. Every business operation requires a Better Auth FixKarier JWT and per-request live auth-session verification. Analysis sessions bind to JWT `sub` plus `sid`; no anonymous bearer fallback. Better Auth-managed `/api/auth/*` endpoints are not described by the FastAPI OpenAPI file.
 

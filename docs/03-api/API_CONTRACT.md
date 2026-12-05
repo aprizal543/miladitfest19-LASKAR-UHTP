@@ -1,7 +1,7 @@
 # API Contract
 
 **Version:** 0.3.0-rc.2<br>
-**Status:** Product Owner-approved release candidate; Khairul review and joint contract freeze pending; not frozen or implemented<br>
+**Status:** Jointly frozen `0.3.0-rc.2`; implementation and runtime verification remain in progress<br>
 **Owner:** Aprizal (Backend); Khairul Anuar (Frontend); joint contract coordination<br>
 **Purpose:** Contract-first FastAPI business API; approved security model uses Better Auth JWTs and user/auth-session-owned temporary sessions.<br>
 **Requirements:** FR-CV-001/002, FR-JOB-001, FR-SKILL-001…003, FR-CV-003, FR-COURSE-001/002/003, FR-PRIV-001, FR-SESSION-001.<br>
@@ -9,7 +9,7 @@
 
 ## Status and rules
 
-This is contract candidate `0.3.0-rc.2`. Better Auth with Google-only OAuth before CV upload, JWT authorization, active-session verification and internal retention boundaries were approved by the Product Owner on 2026-12-03. Khairul review and joint approval by Aprizal and Khairul remain pending. The contract is not implemented or authorization to generate clients. The YAML is machine-readable; update prose and YAML together. Better Auth-managed `/api/auth/*` endpoints are outside this FastAPI OpenAPI surface; do not invent their schemas here.
+Contract `0.3.0-rc.2` was approved by the Product Owner on 2026-12-03 and Khairul's approval of the same version is recorded in FE3 in the development log. Aprizal recorded the joint freeze on 2026-12-05 after confirming the YAML version and semantics remained unchanged. This records existing approvals; it does not create a new approval for either reviewer. The contract is frozen for implementation and client generation; implementation and runtime verification remain in progress. The YAML is machine-readable; update prose and YAML together. Better Auth-managed `/api/auth/*` endpoints are outside this FastAPI OpenAPI surface; do not invent their schemas here.
 
 Paths include the full `/api/v1` prefix. Requests and JSON responses use UTF-8; CV upload is multipart. `revision` is a monotonic session-content revision. A strong `ETag` is an opaque validator for the complete session representation, including its effective expiry timestamp; it may change after an authorized GET refreshes inactivity even if `revision` does not. Every mutation after creation requires the latest ETag in `If-Match`; a mismatch returns `412 revision_conflict`, current `revision`, and current ETag, with no mutation. Do not derive or construct ETags from the integer revision. Creation has no `If-Match` or idempotency header and is intentionally non-idempotent.
 
@@ -247,7 +247,7 @@ A missing `consent` field is `422 consent_required`; `consent=false` is `403 con
 
 The OpenAPI `BetterAuthJWT` scheme replaces the superseded RC1 anonymous bearer and applies to all six business operations; `GET /health` remains public. FastAPI verifies signature/algorithm, issuer, audience, expiration, `sub`, and trusted `sid`, then checks that the Better Auth session is still active and bound to the subject. An analysis session must match both owner and `sid`. Google tokens and Better Auth cookies are not API credentials. Missing/invalid/expired/revoked JWT returns 401; policy denial returns 403; cross-owner/device access returns non-disclosing 404; unavailable auth-state verification returns fail-closed 503. Logout revokes the current auth session, synchronously purges its analysis sessions and fences in-flight work before success. The exact implementation gates are in [Authentication Architecture](../02-architecture/AUTHENTICATION_ARCHITECTURE.md).
 
-Better Auth owns `/api/auth/*`; those dynamic endpoints are intentionally not modeled as FastAPI operations or given invented schemas here. `POST /api/v1/sessions` returns only the session representation and ETag, not a bearer token. Product Owner approval is recorded; Khairul review and joint contract freeze remain pending. No anonymous bearer fallback is allowed.
+Better Auth owns `/api/auth/*`; those dynamic endpoints are intentionally not modeled as FastAPI operations or given invented schemas here. `POST /api/v1/sessions` returns only the session representation and ETag, not a bearer token. Contract `0.3.0-rc.2` is jointly frozen from the approvals recorded above. No anonymous bearer fallback is allowed.
 
 ## Errors and recovery
 
@@ -285,6 +285,6 @@ Unexpected 5xx uses a generic safe message and server-generated `X-Request-ID`. 
 
 ## Release-candidate notes
 
-This contract is Product Owner-approved for joint review, not frozen or implemented. Khairul review and joint freeze are pending. OAuth, database and JWT/JWKS runtime checks are `NOT RUN`; model identifiers/access/provider terms, external AI privacy, course permissions/catalog availability, mobile and accessibility remain unverified. See [Decision Log](../05-development/DECISION_LOG.md).
+This contract is jointly frozen for implementation; business API implementation remains in progress. Google OAuth and live JWT/session interoperability remain pending; model access/provider terms, external AI privacy, course permissions/catalog availability, mobile and accessibility remain unverified. See [Decision Log](../05-development/DECISION_LOG.md).
 
 \n

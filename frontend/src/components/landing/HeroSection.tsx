@@ -32,11 +32,14 @@ export function HeroSection() {
             <Button
               asChild
               size="lg"
-              className="h-12 rounded-xl px-6 text-sm font-semibold shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:text-base"
+              className="group h-12 rounded-xl px-6 text-sm font-semibold shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:text-base"
             >
               <a href="/analisis">
                 <span>Mulai Analisis CV</span>
-                <ArrowRight className="size-4" aria-hidden="true" />
+                <ArrowRight
+                  className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
+                  aria-hidden="true"
+                />
               </a>
             </Button>
 
@@ -59,14 +62,14 @@ export function HeroSection() {
         <div className="relative min-w-0 lg:col-span-6">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-6 -left-6 size-32 rounded-full bg-highlight/40 sm:-top-8 sm:-left-8 sm:size-44"
+            className="float-slow pointer-events-none absolute -top-6 -left-6 size-32 rounded-full bg-highlight/40 sm:-top-8 sm:-left-8 sm:size-44"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-6 -bottom-6 h-40 w-44 rounded-[62%_38%_54%_46%/44%_58%_42%_56%] bg-teal/20 sm:-right-8 sm:-bottom-8 sm:h-52 sm:w-56"
+            className="float-slow pointer-events-none absolute -right-6 -bottom-6 h-40 w-44 rounded-[62%_38%_54%_46%/44%_58%_42%_56%] bg-teal/20 [animation-delay:-4s] sm:-right-8 sm:-bottom-8 sm:h-52 sm:w-56"
           />
 
-          <div className="relative z-10 rounded-3xl bg-card shadow-md">
+          <div className="relative z-10 rounded-3xl bg-card shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
             <HeroAnimation />
           </div>
         </div>

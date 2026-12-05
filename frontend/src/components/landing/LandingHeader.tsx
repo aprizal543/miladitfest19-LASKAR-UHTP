@@ -46,7 +46,7 @@ export function LandingHeader() {
             asChild
             className="hidden h-10 rounded-full px-6 text-sm font-semibold shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:inline-flex"
           >
-            <a href="/analisis">Masuk</a>
+            <a href="/analisis">Mulai Analisis CV</a>
           </Button>
 
           <Button
@@ -92,7 +92,7 @@ export function LandingHeader() {
                 className="min-h-11 w-full rounded-full text-sm font-semibold shadow-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 <a href="/analisis" onClick={() => setMenuOpen(false)}>
-                  Masuk
+                  Mulai Analisis CV
                 </a>
               </Button>
             </li>

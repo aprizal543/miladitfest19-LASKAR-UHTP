@@ -12,6 +12,8 @@
     --color-highlight-foreground: var(--highlight-foreground);
     --color-teal: var(--teal);
     --color-cream: var(--cream);
+    --color-sage: var(--sage);
+    --color-deep: var(--deep);
     --color-success: var(--success);
     --color-warning: var(--warning);
     --color-error: var(--error);
@@ -99,6 +101,8 @@
     --highlight-foreground: #141E1C;
     --teal: #00C294;
     --cream: #F6EFE2;
+    --sage: #C5D5C6;
+    --deep: #073A38;
     --hero-cycle: 11.5s;
 }
 
@@ -403,5 +407,508 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
+  }
+}
+/* Animasi landing (sesi 10). reveal memakai scroll-driven animation bawaan CSS:
+   browser tanpa dukungan atau pengguna dengan reduced motion melihat elemen langsung tanpa animasi. */
+@keyframes reveal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes reveal-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes float-slow {
+  to {
+    transform: translate(10px, -14px) rotate(4deg);
+  }
+}
+
+@keyframes drift-x {
+  to {
+    transform: translateX(-80px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+
+    .reveal-late {
+      animation-range: entry 15% cover 35%;
+    }
+
+    .reveal-grow-x {
+      transform-origin: left;
+      animation: reveal-grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+  }
+
+  .float-slow {
+    animation: float-slow 9s ease-in-out infinite alternate;
+  }
+
+  .drift-x {
+    animation: drift-x 18s linear infinite alternate;
+  }
+}
+
+/* Animasi loop kartu pratinjau section Persiapkan karier */
+:root {
+  --guide-cycle: 8s;
+}
+
+@keyframes guide-scan {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  2.5% {
+    top: 4%;
+    opacity: 1;
+  }
+  20% {
+    top: 94%;
+    opacity: 1;
+  }
+  22.5%, 100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes guide-seg-1 {
+  0%, 5% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  6% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  15%, 92% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  97%, 100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes guide-seg-2 {
+  0%, 23% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  24% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  33%, 92% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  97%, 100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes guide-seg-3 {
+  0%, 42% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  43% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  51%, 92% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  97%, 100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes guide-seg-4 {
+  0%, 60% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  61% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  69%, 92% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  97%, 100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes guide-step-1 {
+  0% {
+    opacity: 0;
+  }
+  3%, 21% {
+    opacity: 1;
+  }
+  23%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes guide-step-2 {
+  0%, 21% {
+    opacity: 0;
+  }
+  23%, 41% {
+    opacity: 1;
+  }
+  43%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes guide-step-3 {
+  0%, 41% {
+    opacity: 0;
+  }
+  43%, 59% {
+    opacity: 1;
+  }
+  61%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes guide-step-4 {
+  0%, 59% {
+    opacity: 0;
+  }
+  61%, 92% {
+    opacity: 1;
+  }
+  97%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes guide-dot-1 {
+  0%, 17% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  21%, 92% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  97%, 100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes guide-dot-2 {
+  0%, 29% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  33%, 92% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  97%, 100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes guide-dot-3 {
+  0%, 39% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  43%, 92% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  97%, 100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes guide-dot-4 {
+  0%, 50% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  54%, 92% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  97%, 100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes guide-dot-5 {
+  0%, 58% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  62%, 92% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  97%, 100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes guide-line-1 {
+  0%, 20% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  21% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  28%, 92% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  97%, 100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes guide-line-2 {
+  0%, 32% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  33% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  39%, 92% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  97%, 100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes guide-line-3 {
+  0%, 42% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  43% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  50%, 92% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  97%, 100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes guide-line-4 {
+  0%, 53% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  54% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  59%, 92% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  97%, 100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes guide-line-5 {
+  0%, 61% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  62% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  68%, 92% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  97%, 100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+.guide-scan-line {
+  animation: guide-scan var(--guide-cycle) linear infinite;
+}
+
+.guide-seg-1,
+.guide-seg-2,
+.guide-seg-3,
+.guide-seg-4,
+.guide-line-1,
+.guide-line-2,
+.guide-line-3,
+.guide-line-4,
+.guide-line-5 {
+  transform-origin: left center;
+}
+
+.guide-seg-1 {
+  animation: guide-seg-1 var(--guide-cycle) ease-out infinite;
+}
+
+.guide-seg-2 {
+  animation: guide-seg-2 var(--guide-cycle) ease-out infinite;
+}
+
+.guide-seg-3 {
+  animation: guide-seg-3 var(--guide-cycle) ease-out infinite;
+}
+
+.guide-seg-4 {
+  animation: guide-seg-4 var(--guide-cycle) ease-out infinite;
+}
+
+.guide-step-1 {
+  animation: guide-step-1 var(--guide-cycle) ease-out infinite;
+}
+
+.guide-step-2 {
+  animation: guide-step-2 var(--guide-cycle) ease-out infinite;
+}
+
+.guide-step-3 {
+  animation: guide-step-3 var(--guide-cycle) ease-out infinite;
+}
+
+.guide-step-4 {
+  animation: guide-step-4 var(--guide-cycle) ease-out infinite;
+}
+
+.guide-dot-1 {
+  animation: guide-dot-1 var(--guide-cycle) ease-out infinite;
+}
+
+.guide-dot-2 {
+  animation: guide-dot-2 var(--guide-cycle) ease-out infinite;
+}
+
+.guide-dot-3 {
+  animation: guide-dot-3 var(--guide-cycle) ease-out infinite;
+}
+
+.guide-dot-4 {
+  animation: guide-dot-4 var(--guide-cycle) ease-out infinite;
+}
+
+.guide-dot-5 {
+  animation: guide-dot-5 var(--guide-cycle) ease-out infinite;
+}
+
+.guide-line-1 {
+  animation: guide-line-1 var(--guide-cycle) ease-out infinite;
+}
+
+.guide-line-2 {
+  animation: guide-line-2 var(--guide-cycle) ease-out infinite;
+}
+
+.guide-line-3 {
+  animation: guide-line-3 var(--guide-cycle) ease-out infinite;
+}
+
+.guide-line-4 {
+  animation: guide-line-4 var(--guide-cycle) ease-out infinite;
+}
+
+.guide-line-5 {
+  animation: guide-line-5 var(--guide-cycle) ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guide-scan-line {
+    display: none;
+  }
+
+  .guide-dot-1,
+  .guide-dot-2,
+  .guide-dot-3,
+  .guide-dot-4,
+  .guide-dot-5 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .guide-line-1,
+  .guide-line-2,
+  .guide-line-3,
+  .guide-line-4,
+  .guide-line-5,
+  .guide-seg-1,
+  .guide-seg-2,
+  .guide-seg-3,
+  .guide-seg-4 {
+    animation: none;
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  .guide-step-1,
+  .guide-step-2,
+  .guide-step-3 {
+    animation: none;
+    opacity: 0;
+  }
+
+  .guide-step-4 {
+    animation: none;
+    opacity: 1;
   }
 }

@@ -1,3 +1,5 @@
+import { cn } from "@/lib/utils"
+
 const WORKFLOW_STEPS = [
   {
     number: "01",
@@ -38,7 +40,7 @@ export function WorkflowSection() {
       className="scroll-mt-20 bg-cream py-14 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
+        <div className="reveal max-w-2xl">
           <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase sm:text-sm">
             Alur Terstruktur
           </p>
@@ -54,14 +56,17 @@ export function WorkflowSection() {
         <div className="relative mt-10 md:mt-14">
           <div
             aria-hidden="true"
-            className="pointer-events-none hidden md:absolute md:inset-x-0 md:top-5 md:block md:h-px md:bg-primary/30"
+            className="reveal-grow-x pointer-events-none hidden md:absolute md:inset-x-0 md:top-5 md:block md:h-px md:bg-primary/30"
           />
 
           <ol className="grid gap-6 md:grid-cols-5 md:gap-5">
             {WORKFLOW_STEPS.map((step, index) => (
               <li
                 key={step.number}
-                className="relative flex items-start gap-4 md:flex-col md:items-center md:gap-0 md:text-center"
+                className={cn(
+                  "reveal relative flex items-start gap-4 md:flex-col md:items-center md:gap-0 md:text-center",
+                  index > 0 && "reveal-late"
+                )}
               >
                 {index < WORKFLOW_STEPS.length - 1 && (
                   <span

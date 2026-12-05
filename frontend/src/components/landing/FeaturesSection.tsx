@@ -17,7 +17,7 @@ export function FeaturesSection() {
       className="scroll-mt-20 bg-cream py-14 sm:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
+        <div className="reveal max-w-2xl">
           <p className="text-xs font-semibold tracking-widest text-muted-foreground uppercase sm:text-sm">
             Mengapa FixKarier Berbeda
           </p>
@@ -32,7 +32,7 @@ export function FeaturesSection() {
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {/* FITUR 01 */}
-          <Card className="flex flex-col justify-between gap-0 rounded-2xl border-0 bg-card p-0 shadow-sm ring-0">
+          <Card className="reveal flex flex-col justify-between gap-0 rounded-2xl border-0 bg-card p-0 shadow-sm ring-0 transition duration-300 hover:-translate-y-1 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
             <div className="flex flex-col gap-2 p-6">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-muted-foreground">
@@ -77,7 +77,7 @@ export function FeaturesSection() {
           </Card>
 
           {/* FITUR 02 */}
-          <Card className="flex flex-col justify-between gap-0 rounded-2xl border-0 bg-card p-0 shadow-sm ring-0">
+          <Card className="reveal reveal-late flex flex-col justify-between gap-0 rounded-2xl border-0 bg-card p-0 shadow-sm ring-0 transition duration-300 hover:-translate-y-1 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
             <div className="flex flex-col gap-2 p-6">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-muted-foreground">
@@ -130,7 +130,7 @@ export function FeaturesSection() {
           </Card>
 
           {/* FITUR 03 */}
-          <Card className="flex flex-col justify-between gap-0 rounded-2xl border-0 bg-card p-0 shadow-sm ring-0">
+          <Card className="reveal reveal-late flex flex-col justify-between gap-0 rounded-2xl border-0 bg-card p-0 shadow-sm ring-0 transition duration-300 hover:-translate-y-1 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
             <div className="flex flex-col gap-2 p-6">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-semibold text-muted-foreground">

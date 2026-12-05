@@ -1,5 +1,7 @@
+import { CourseShowcaseSection } from "@/components/landing/CourseShowcaseSection"
 import { FeaturesSection } from "@/components/landing/FeaturesSection"
 import { FinalCtaSection } from "@/components/landing/FinalCtaSection"
+import { GuidanceSection } from "@/components/landing/GuidanceSection"
 import { HeroSection } from "@/components/landing/HeroSection"
 import { LandingFooter } from "@/components/landing/LandingFooter"
 import { LandingHeader } from "@/components/landing/LandingHeader"
@@ -19,6 +21,8 @@ export function Landing() {
 
       <main id="konten-utama">
         <HeroSection />
+        <CourseShowcaseSection />
+        <GuidanceSection />
         <FeaturesSection />
         <WorkflowSection />
         <FinalCtaSection />

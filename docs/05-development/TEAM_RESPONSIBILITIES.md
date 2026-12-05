@@ -25,4 +25,6 @@ Khairul uses his own AI coding agent. The shared root/module instructions and ca
 
 ## Collaboration strategy
 
-Use short-lived, focused feature branches named for the module or task. Keep commits scoped and reviewable. Merge without rewriting shared history; fetch and inspect the target branch before integrating, resolve conflicts with the affected owner, and never force-push. Backend and frontend can proceed in parallel when the contract and interface assumptions are clear. Record shared decisions in the decision log and development log. Avoid complex Git Flow and additional role assignments.
+Seluruh pekerjaan dilakukan langsung pada `main`; feature branch, branch `develop`, dan pull request bukan alur rutin. Sebelum mulai dan sebelum push, fetch `origin/main`, bandingkan riwayat, serta sinkronkan tanpa menghapus commit atau perubahan pengembang lain. Jika konflik tidak dapat diselesaikan dengan aman, hentikan operasi dan koordinasikan dengan pemilik berkas. Dilarang force push.
+
+Gunakan commit kecil dan terfokus dengan format `<jenis>(<modul>): <deskripsi bahasa Indonesia>`. Dokumentasikan setiap perubahan teknis bermakna dalam bahasa Indonesia formal dan catat checkpoint stabil di [Development Log](DEVELOPMENT_LOG.md) sebelum push. Backend dan frontend tetap dapat berjalan paralel selama asumsi kontrak jelas. Hindari Git Flow yang kompleks dan penambahan peran pengembang.

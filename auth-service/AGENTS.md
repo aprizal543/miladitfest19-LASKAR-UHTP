@@ -5,3 +5,9 @@ Follow the shared [root AGENTS.md](../AGENTS.md), [authentication architecture](
 Use Better Auth with Google-only OAuth. OAuth must complete before CV upload. Preserve the five-minute FixKarier API JWT, browser-memory-only token storage, seven-day auth session, Secure/HttpOnly cookie under HTTPS, trusted JWKS, JWT signature/claim validation, and active auth-session verification for every protected API request. Bind user and auth-session ownership, revoke on logout, isolate users/devices, and fail closed when verification or cleanup cannot be confirmed.
 
 Better Auth alone owns generated schema and migrations in PostgreSQL `auth`; the career backend owns `career`. Coordinate the private lifecycle boundary with the backend owner. Do not add password login, anonymous bypass, extra public career routes, or edit `backend/` or `frontend/` without coordination. Never log credentials, cookies, JWTs, OAuth tokens, or private keys.
+
+## Aturan kerja langsung di main
+
+Kerjakan perubahan pada branch `main`. Fetch `origin/main` sebelum mulai dan sebelum push; sinkronkan secara aman tanpa menghapus commit lokal atau perubahan Khairul. Feature branch dan pull request bukan alur rutin. Jangan force push atau menghapus pekerjaan pengembang lain. Dokumentasikan perubahan autentikasi/konfigurasi yang bermakna dan checkpoint stabil di development log.
+
+Gunakan `create-auth` dan `better-auth-best-practices` (nama resmi repository dapat berupa `best-practices`) untuk tugas Better Auth; gunakan `security-best-practices` untuk tinjauan keamanan, `systematic-debugging` untuk diagnosis, serta `verification-before-completion` sebelum menyatakan perubahan siap. Keputusan Product Owner dan dokumen kanonis proyek tetap menjadi acuan utama.

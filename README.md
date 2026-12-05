@@ -41,3 +41,7 @@ Frontend `5173`, career API `8000`, authentication service `3001`. Do not change
 ## Current status
 
 H0 documentation and repository initialization only. No application source code, framework scaffolding, dependency manifests, database migrations, or generated implementation files are included. Historical AI and test results are diagnostic evidence only and do not represent this repository's implementation.
+
+## Aturan kolaborasi
+
+Pengembangan dilakukan langsung pada `main`; feature branch, branch `develop`, dan pull request bukan alur rutin. Fetch `origin/main` sebelum mulai dan sebelum push, pastikan riwayat lokal tidak tertinggal, serta jangan force push atau menimpa perubahan pengembang lain. Dokumentasikan setiap perubahan teknis yang bermakna dan catat checkpoint stabil pada [development log](docs/05-development/DEVELOPMENT_LOG.md). Gunakan pesan commit bahasa Indonesia formal dengan format `<jenis>(<modul>): <deskripsi>`; identifier source code tetap dalam bahasa Inggris. Jangan publikasikan kredensial, data pribadi, atau artefak sensitif.

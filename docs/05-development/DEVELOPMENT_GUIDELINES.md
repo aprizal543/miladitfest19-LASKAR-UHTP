@@ -1,26 +1,46 @@
-﻿# Development Guidelines
+﻿# Pedoman Pengembangan
 
-These guidelines coordinate work by the two developers in the official monorepo. Module ownership and shared responsibilities are defined in [Team Responsibilities](TEAM_RESPONSIBILITIES.md).
+Pedoman ini berlaku bagi Aprizal dan Khairul pada repository resmi FixKarier. Kepemilikan modul dan tanggung jawab bersama tercantum pada [Team Responsibilities](TEAM_RESPONSIBILITIES.md). Produk, batasan teknologi, privasi, keamanan, dan kontrak API dalam dokumentasi kanonis tetap menjadi acuan utama.
 
-## Collaboration
+## Aturan branch dan sinkronisasi
 
-- Aprizal owns `backend/` and `auth-service/`; Khairul Anuar owns `frontend/`.
-- Keep feature branches focused and commits reviewable. Fetch and inspect shared branch state before merging. Use non-destructive merges; never force-push or rewrite another developer's work.
-- Coordinate edits that cross module boundaries. The canonical shared contract is `docs/03-api/openapi-contract.yaml`; do not maintain a second copy.
-- Record product/architecture changes in [Decision Log](DECISION_LOG.md), and record implementation/test evidence in [Development Log](DEVELOPMENT_LOG.md).
+1. Seluruh pengembangan dilakukan langsung pada branch `main`. Feature branch, branch `develop`, dan pull request bukan alur rutin.
+2. Sebelum bekerja, periksa root Git, URL `origin`, branch, dan working tree. Pastikan branch lokal adalah `main`, lalu `fetch origin` dan bandingkan riwayat lokal dengan `origin/main`.
+3. Jika remote lebih baru dan lokal belum memiliki commit tambahan, sinkronkan dengan fast-forward. Jika riwayat telah bercabang atau terdapat konflik, pertahankan seluruh pekerjaan dan hentikan operasi yang tidak dapat direkonsiliasi dengan aman.
+4. Sebelum push, fetch kembali, periksa commit baru dari pengembang lain, dan pastikan commit lokal menjadi bagian dari riwayat remote setelah sinkronisasi.
+5. Setelah push, pastikan commit terlihat pada `origin/main` dan working tree menunjukkan status yang diharapkan.
+6. Dilarang menggunakan force push, reset destruktif, atau menghapus maupun menimpa perubahan pengembang lain.
 
-## Contract changes
+## Dokumentasi dan development log
 
-The current contract is `0.3.0-rc.2`. Product Owner approval is recorded; Khairul review and joint freeze remain pending. Before a semantic API change, agree across backend and frontend owners, update prose and YAML together, preserve requirement traceability, and review compatibility. Do not generate clients or claim the contract is frozen before joint approval.
+Dokumentasikan setiap fitur, inisialisasi modul, perbaikan bug, perubahan konfigurasi, dan perubahan teknis yang bermakna. Dokumentasi pengembangan baru ditulis dalam bahasa Indonesia formal yang singkat, jelas, dan mudah dipahami. Nama identifier source code tetap dalam bahasa Inggris.
 
-## Implementation and verification
+Gunakan satu catatan pengembangan utama: [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md). Setiap checkpoint bermakna mencatat ID milestone/pekerjaan, tanggal dan waktu aktual WIB, pengembang, modul, perubahan, hasil pemeriksaan aktual, kendala/keterbatasan, dan tahap berikutnya. Jangan mengarang hasil uji atau persentase. Catat checkpoint stabil, bukan setiap perubahan kecil, lalu commit dan push.
 
-- Start application implementation from zero source code. Historical repositories and rehearsal workspaces are read-only references; do not copy code, migrations, fixtures, generated clients, build artifacts, dependencies, secrets, or Git history.
-- Preserve approved product scope, technology, architecture, design, privacy, and security requirements. Resolve conflicts through the decision log; do not invent product-owner or organizer approval.
-- Use synthetic CV/JD for AI verification until provider terms and separate user consent are satisfied. Never log raw CV/JD, extracted personal data, credentials, tokens, prompts, or model responses.
-- Run focused tests for changed behavior, contract tests at integration points, and the relevant lint/type/format checks once configured. Report actual commands and outcomes; documentation review alone is not a passing application test.
-- Keep historical rehearsal results clearly labeled as historical and fixture-specific. They are not official implementation or production evidence.
+Catat keputusan produk/teknis yang mengubah batas atau pilihan yang disetujui pada [DECISION_LOG.md](DECISION_LOG.md). Jangan membuat laporan terpisah jika development log sudah memadai.
 
-## Completion evidence
+## Standar commit
 
-A change is complete when acceptance criteria are mapped to evidence, affected documentation/contracts agree, failure and empty states are considered, security/privacy constraints are met, checks are reported accurately, and the relevant owner reviewed it. See the [QA plan](../06-quality/QA_TEST_PLAN.md).
+Gunakan format `<jenis>(<modul>): <deskripsi bahasa Indonesia>` dengan jenis `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `build`, `chore`, `ci`, atau `security`.
+
+Contoh:
+
+- `feat(backend): menambahkan konfigurasi awal FastAPI`
+- `fix(auth): memperbaiki validasi sesi autentikasi`
+- `test(ai): menambahkan pengujian bukti ekstraksi`
+- `docs: menetapkan aturan dokumentasi dan kolaborasi Git`
+
+Buat commit kecil, terfokus, dan informatif. Hindari pesan umum seperti “update”, “fix bug”, “done”, atau “final”.
+
+## Pengujian, keamanan, dan batas kerja
+
+- Sebelum commit, tinjau seluruh perubahan, jalankan pemeriksaan yang relevan, perbaiki kegagalan yang berasal dari perubahan sendiri, perbarui development log, stage hanya berkas terkait, lalu periksa staged diff dan pola kredensial.
+- Jalankan pengujian aplikasi yang relevan untuk perubahan aplikasi. Untuk perubahan dokumentasi, jalankan pemeriksaan tautan dan format yang tersedia. Jangan menyatakan pengujian aplikasi lulus apabila tidak dijalankan.
+- Gunakan CV/JD sintetis sampai ketentuan provider dan persetujuan pengguna terpisah terpenuhi. Jangan mencatat kredensial, token, data pribadi, CV/JD mentah, prompt, atau respons model.
+- Mulai implementasi aplikasi dari nol. Repository rehearsal hanya referensi; jangan menyalin kode, migrasi, fixture, API client hasil generate, build, dependency, credential, atau riwayat Git.
+- Aprizal hanya mengubah `backend/` dan `auth-service/`; Khairul memiliki `frontend/`. Perubahan lintas modul memerlukan koordinasi. Jangan mengambil alih pekerjaan frontend Khairul.
+- Pertahankan scope produk dan kontrak API `0.3.0-rc.2`. Khairul review dan joint freeze masih pending. Perubahan semantik kontrak harus disepakati bersama dan diperbarui pada YAML serta dokumentasi prose.
+
+## Agent skills
+
+Gunakan skill yang cocok dengan pekerjaan setelah memeriksa instruksi dan berkas pendukungnya. Dokumentasi proyek dan keputusan Product Owner mengungguli rekomendasi generik skill. Jangan menjalankan script pendukung sebelum meninjau isinya. Jangan memperluas arsitektur dengan LangChain, LangGraph, RAG, Redis, vector database, atau infrastruktur yang belum disetujui.

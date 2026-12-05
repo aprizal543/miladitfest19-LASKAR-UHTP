@@ -37,7 +37,25 @@ Historical rehearsal evidence is synthetic-diagnostic only. It is not official i
 
 ## Ownership and collaboration
 
-Work only in your assigned module unless the owner coordinates a cross-module change. Aprizal owns `backend/`, `auth-service/`, architecture and backend integration. Khairul owns `frontend/`, UI/UX implementation and frontend/browser testing. API and cross-module decisions are coordinated. Use focused feature branches and non-destructive merges; preserve collaborators' commits and never force-push shared history.
+Kerjakan perubahan langsung pada branch `main`. Repository ini tidak menggunakan feature branch, branch `develop`, atau pull request sebagai alur rutin. Sebelum bekerja, periksa root Git, `origin`, branch, dan working tree; fetch `origin/main`, lalu pastikan commit lokal tidak tertinggal. Sebelum push, fetch kembali dan pertahankan semua commit terbaru. Jika terjadi konflik yang tidak aman diselesaikan, hentikan operasi terkait dan laporkan; jangan menghapus atau menimpa perubahan pengembang lain.
+
+Aprizal memiliki `backend/` dan `auth-service/`; Khairul memiliki `frontend/`. Jangan mengubah modul milik pengembang lain tanpa koordinasi. Dokumentasikan fitur, inisialisasi modul, perbaikan bug, perubahan konfigurasi, dan perubahan teknis yang bermakna. Catat checkpoint stabil di `docs/05-development/DEVELOPMENT_LOG.md`, lalu commit dan push langsung ke `main`.
+
+Gunakan pesan commit bahasa Indonesia formal dengan format `<jenis>(<modul>): <deskripsi>`. Jenis yang diizinkan: `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `build`, `chore`, `ci`, `security`. Identifier source code tetap berbahasa Inggris. Jangan gunakan force push, reset destruktif, atau penghapusan perubahan pengembang lain. Jangan publikasikan kredensial, data pribadi, atau artefak sensitif.
+
+## Penggunaan agent skills
+
+Gunakan skill yang relevan dan tersedia sebelum pekerjaan teknis terkait. Dokumentasi kanonis dan keputusan Product Owner selalu lebih tinggi prioritasnya daripada rekomendasi generik skill. Periksa instruksi dan supporting files sebelum menjalankan skrip. Jangan menambah LangChain, LangGraph, RAG, Redis, vector database, atau teknologi lain di luar scope.
+
+- AI Engine: `gemini-api-dev`, `prompt-engineering-patterns`, `llm-evaluation`, `systematic-debugging`.
+- Backend: `fastapi`, `python-testing-patterns`, `test-driven-development`.
+- API: `openapi-spec-generation`.
+- Database: `postgresql-table-design`.
+- Authentication: `create-auth`, `better-auth-best-practices`.
+- Security: `security-best-practices`.
+- Verifikasi akhir: `verification-before-completion`.
+
+Gunakan `best-practices` dari repository resmi Better Auth bila itu nama skill yang tersedia. Jangan memasang skill frontend atas nama Khairul. Skill Neon hanya diperlukan jika Neon dipilih melalui keputusan yang sesuai; jangan membuat resource database untuk menguji skill.
 
 ## Validation and definition of done
 

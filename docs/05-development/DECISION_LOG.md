@@ -1,5 +1,20 @@
 # Decision Log
 
+## H1 — Aturan kolaborasi Git dan dokumentasi (berlaku)
+
+Keputusan Product Owner ini berlaku bagi kedua developer dan menggantikan aturan feature branch/merge pada catatan sebelumnya.
+
+| Keputusan | Aturan resmi | Status |
+|---|---|---|
+| Branch kerja | Seluruh pengembangan langsung pada `main`; tidak menggunakan feature branch, branch `develop`, atau pull request sebagai alur rutin | Disetujui Product Owner |
+| Sinkronisasi | Periksa root/origin/branch/status; fetch sebelum bekerja dan push; pertahankan commit serta perubahan developer lain | Disetujui Product Owner |
+| Riwayat | Tidak boleh force push, reset destruktif, atau menghapus/menimpa pekerjaan developer lain | Disetujui Product Owner |
+| Dokumentasi | Perubahan teknis bermakna dicatat dalam bahasa Indonesia formal; checkpoint stabil dicatat pada satu DEVELOPMENT_LOG | Disetujui Product Owner |
+| Pesan commit | `<jenis>(<modul>): <deskripsi bahasa Indonesia>` dengan jenis yang ditentukan dalam DEVELOPMENT_GUIDELINES | Disetujui Product Owner |
+| Identifier source code | Tetap menggunakan bahasa Inggris | Disetujui Product Owner |
+
+Pedoman lengkap dan langkah sinkronisasi yang aman terdapat di [DEVELOPMENT_GUIDELINES.md](DEVELOPMENT_GUIDELINES.md). Keputusan H1 ini mengubah tata kerja saja; tidak mengubah scope produk, business rules, atau API `0.3.0-rc.2`.
+
 ## H0 monorepo decisions (current)
 
 The following project-owner decisions govern the official hackathon monorepo and supersede any conflicting historical repository, ownership, or implementation instructions retained below.

@@ -14,3 +14,11 @@
 - **Validation:** relative Markdown links and code-fence balance passed; OpenAPI YAML parsed successfully as version `0.3.0-rc.2` with six business operations and `/health`; historical requirement/acceptance ID sets were preserved; Git whitespace check passed. Application source scan found no implementation files. No application tests are claimed.
 - **Security review:** no credential patterns remain; no env/key/database files or nested Git repository were found. Historical implementation artifacts, generated clients, migrations, build/dependency output, design images, and real CV/JD data are excluded. Staged paths are documentation, instructions, READMEs, `.gitignore`, and the required skills-directory `.gitkeep` only.
 - **Official implementation status:** H0 documentation/repository initialization only. No application implementation, provider request, database access, OAuth execution, or real-CV processing occurred.
+
+## H1.1 — Pembaruan aturan dokumentasi dan kolaborasi Git
+
+- **ID:** H1.1; **waktu:** 2026-12-05 10:57 WIB; **pengembang:** Aprizal dengan bantuan AI agent Codex; **modul:** dokumentasi dan tata kerja.
+- **Perubahan:** menetapkan pengembangan langsung pada `main`, sinkronisasi aman sebelum mulai/push, larangan force push dan penimpaan kerja, dokumentasi perubahan bermakna, format commit bahasa Indonesia, serta struktur catatan checkpoint stabil. Aturan diperbarui pada root, modul, panduan, tanggung jawab tim, keputusan, dan roadmap.
+- **Pemeriksaan aktual:** tautan Markdown pada dokumen H1.1 lulus; konsistensi aturan direct-to-main lulus; `git diff --check` lulus. Tidak ada pengujian aplikasi karena perubahan hanya dokumentasi.
+- **Kendala:** sesudah fetch, `origin/main` memiliki commit baru `31fb097` dari pekerjaan frontend Khairul, termasuk perubahan `frontend/AGENTS.md`. Perubahan itu dipertahankan; sinkronisasi non-destruktif harus diselesaikan sebelum push H1.1.
+- **Tahap berikutnya:** integrasikan dokumentasi H1.1 dengan commit remote tanpa menimpa instruksi Khairul, lalu lanjutkan inventaris environment dan discovery skills.

@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { useMutation } from "@tanstack/react-query"
-import { AlertCircle, FileSearch, Plus } from "lucide-react"
+import { AlertCircle, FileSearch, LoaderCircle, Plus } from "lucide-react"
 
 import type {
   CvConfirmationRequest,
@@ -243,7 +243,17 @@ export function ConfirmPanel({
             onClick={handleConfirm}
             className="h-11 rounded-xl px-5 font-semibold"
           >
-            {mutation.isPending ? "Menyimpan..." : "Simpan dan lanjutkan"}
+            {mutation.isPending ? (
+              <>
+                <LoaderCircle
+                  className="size-4 motion-safe:animate-spin"
+                  aria-hidden="true"
+                />
+                Menyimpan…
+              </>
+            ) : (
+              "Simpan dan lanjutkan"
+            )}
           </Button>
         </div>
       </div>

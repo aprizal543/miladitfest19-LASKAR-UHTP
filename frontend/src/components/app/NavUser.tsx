@@ -65,11 +65,16 @@ export function AccountMenuItems({
 }: Omit<NavUserProps, "user">) {
   return (
     <>
-      <DropdownMenuItem onSelect={onSignOut}>
+      <DropdownMenuItem className="min-h-11 md:min-h-0" onSelect={onSignOut}>
         <LogOut aria-hidden="true" />
         <span>Keluar</span>
       </DropdownMenuItem>
-      <DropdownMenuItem variant="destructive" onSelect={onDeleteAccount}>
+      <DropdownMenuSeparator />
+      <DropdownMenuItem
+        variant="destructive"
+        className="min-h-11 md:min-h-0"
+        onSelect={onDeleteAccount}
+      >
         <Trash2 aria-hidden="true" />
         <span>Hapus akun</span>
       </DropdownMenuItem>

@@ -1,4 +1,4 @@
-import { Lock } from "lucide-react"
+import { Check, Lock } from "lucide-react"
 
 import type { PanelId } from "@/components/app/AppSidebar"
 import { STAGES, type StageNumber } from "@/lib/stages"
@@ -27,7 +27,8 @@ export function MobileBottomNav({
         {STAGES.map((stage) => {
           const isActive = activePanel === stage.step
           const isLocked = stage.step > unlocked
-          const Icon = isLocked ? Lock : stage.icon
+          const isCompleted = stage.step < current && !isActive && !isLocked
+          const Icon = isLocked ? Lock : isCompleted ? Check : stage.icon
 
           return (
             <li key={stage.step}>
@@ -41,10 +42,17 @@ export function MobileBottomNav({
                   "flex h-11 items-center gap-2 rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-40",
                   isActive
                     ? "bg-secondary px-4 text-primary"
-                    : "w-11 justify-center text-muted-foreground hover:text-primary"
+                    : "w-11 justify-center text-muted-foreground hover:text-primary",
+                  !isActive && !isLocked && "hover:bg-secondary/60"
                 )}
               >
-                <Icon className="size-5 shrink-0" aria-hidden="true" />
+                <Icon
+                  className={cn(
+                    "size-5 shrink-0",
+                    isCompleted && "text-primary"
+                  )}
+                  aria-hidden="true"
+                />
                 {isActive && (
                   <span className="text-xs font-semibold whitespace-nowrap">
                     {stage.shortLabel}

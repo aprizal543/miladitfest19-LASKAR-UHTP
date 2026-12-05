@@ -36,7 +36,7 @@ export function ActionCell({ action, onSelectStage }: ActionCellProps) {
         type="button"
         variant="outline"
         size="sm"
-        className="rounded-xl"
+        className="h-11 rounded-xl md:h-7"
         onClick={() => onSelectStage(2)}
       >
         Perbaiki di CV
@@ -50,7 +50,7 @@ export function ActionCell({ action, onSelectStage }: ActionCellProps) {
       type="button"
       variant="outline"
       size="sm"
-      className="rounded-xl"
+      className="h-11 rounded-xl md:h-7"
       onClick={() => onSelectStage(5)}
     >
       Atur rencana belajar

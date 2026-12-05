@@ -73,7 +73,7 @@ export function CourseShowcaseSection() {
               <li
                 key={course.title}
                 className={cn(
-                  "group reveal flex flex-col rounded-2xl border border-border/60 bg-card p-3.5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+                  "group reveal flex flex-col rounded-2xl border border-border/60 bg-card p-3.5 shadow-sm",
                   index > 0 && "reveal-late"
                 )}
               >

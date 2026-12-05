@@ -75,7 +75,7 @@ export function AnalysisPanel({
             <Button
               type="button"
               variant="outline"
-              className="rounded-xl"
+              className="h-11 rounded-xl md:h-8"
               onClick={() => onSelectStage(3)}
             >
               Ubah target

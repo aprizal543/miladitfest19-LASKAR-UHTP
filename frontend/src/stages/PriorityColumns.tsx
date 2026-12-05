@@ -48,14 +48,14 @@ export function PriorityColumns({
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex min-w-0 items-center gap-2.5">
                       <div
                         className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground tabular-nums"
                         aria-hidden="true"
                       >
                         {index + 1}
                       </div>
-                      <h3 className="text-base font-semibold text-foreground">
+                      <h3 className="min-w-0 text-base font-semibold break-words text-foreground">
                         {priority.skill_label}
                       </h3>
                     </div>
@@ -88,7 +88,7 @@ export function PriorityColumns({
                       type="button"
                       variant="ghost"
                       size="sm"
-                      className="rounded-xl px-2.5"
+                      className="h-11 rounded-xl px-2.5 md:h-7"
                       onClick={() =>
                         onSelectStage(priority.action === "improve_cv" ? 2 : 5)
                       }

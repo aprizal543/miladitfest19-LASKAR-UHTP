@@ -66,7 +66,7 @@ export function Analysis() {
         role="status"
         className="flex min-h-svh items-center justify-center bg-cream px-4 text-sm text-muted-foreground"
       >
-        Memeriksa status masuk...
+        Memeriksa status masuk…
       </main>
     )
   }
@@ -120,7 +120,7 @@ export function Analysis() {
             type="button"
             variant="outline"
             size="sm"
-            className="w-fit shrink-0"
+            className="h-11 w-fit shrink-0 md:h-7"
             onClick={onAction}
           >
             {actionLabel}

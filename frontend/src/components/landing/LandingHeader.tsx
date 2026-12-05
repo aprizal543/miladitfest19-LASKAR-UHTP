@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { Menu, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -11,6 +11,21 @@ const NAV_ITEMS = [
 
 export function LandingHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!menuOpen) return
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMenuOpen(false)
+        menuButtonRef.current?.focus()
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown)
+    return () => document.removeEventListener("keydown", handleKeyDown)
+  }, [menuOpen])
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background">
@@ -50,6 +65,7 @@ export function LandingHeader() {
           </Button>
 
           <Button
+            ref={menuButtonRef}
             type="button"
             variant="outline"
             size="icon"

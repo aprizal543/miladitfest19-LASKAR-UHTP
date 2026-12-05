@@ -1,6 +1,6 @@
 import { useId, useState, type FormEvent } from "react"
 import { useMutation } from "@tanstack/react-query"
-import { AlertCircle } from "lucide-react"
+import { AlertCircle, LoaderCircle } from "lucide-react"
 
 import type { AnalysisRequest } from "@/api/client"
 import { SectionCard } from "@/components/app/SectionCard"
@@ -152,7 +152,17 @@ export function TargetPanel({ onSubmit }: TargetPanelProps) {
             disabled={mutation.isPending}
             className="h-11 rounded-xl px-5 font-semibold"
           >
-            {mutation.isPending ? "Mengirim..." : "Mulai analisis"}
+            {mutation.isPending ? (
+              <>
+                <LoaderCircle
+                  className="size-4 motion-safe:animate-spin"
+                  aria-hidden="true"
+                />
+                Mengirim…
+              </>
+            ) : (
+              "Mulai analisis"
+            )}
           </Button>
         </div>
       </form>

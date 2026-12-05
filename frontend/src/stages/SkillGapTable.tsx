@@ -66,7 +66,7 @@ export function SkillGapTable({
                   <TableRow key={requirement.requirement_id}>
                     <TableCell className="min-w-52 px-4 py-3.5 align-top whitespace-normal">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-semibold text-foreground">
+                        <span className="font-semibold break-words text-foreground">
                           {requirement.text}
                         </span>
                         {requirement.alternative_logic === "or" && (
@@ -76,7 +76,7 @@ export function SkillGapTable({
                       {requirement.source_quote && (
                         <p
                           title={requirement.source_quote}
-                          className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground"
+                          className="mt-1.5 line-clamp-2 text-xs leading-relaxed break-words text-muted-foreground"
                         >
                           Dari lowongan: {requirement.source_quote}
                         </p>
@@ -95,7 +95,7 @@ export function SkillGapTable({
                           {quotes.map((quote, index) => (
                             <blockquote
                               key={`${requirement.requirement_id}-quote-${index}`}
-                              className="border-l-2 border-primary/20 pl-3 text-sm leading-relaxed text-foreground"
+                              className="border-l-2 border-primary/20 pl-3 text-sm leading-relaxed break-words text-foreground"
                             >
                               {quote}
                             </blockquote>
@@ -107,7 +107,7 @@ export function SkillGapTable({
                         </p>
                       )}
                       {mapping?.rationale && (
-                        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                        <p className="mt-2 text-xs leading-relaxed break-words text-muted-foreground">
                           {mapping.rationale}
                         </p>
                       )}

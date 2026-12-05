@@ -118,13 +118,13 @@ function CourseCardItem({ course }: { course: CourseCard }) {
     <article className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-5 shadow-sm">
       <div className="flex items-start justify-between gap-2">
         <PriceBadge accessPrice={course.access_price} />
-        <span className="text-right text-xs text-muted-foreground">
+        <span className="min-w-0 text-right text-xs break-words text-muted-foreground">
           {course.provider}
         </span>
       </div>
 
       <div className="space-y-1.5">
-        <h3 className="text-base leading-snug font-semibold text-foreground">
+        <h3 className="text-base leading-snug font-semibold break-words text-foreground">
           {course.title}
         </h3>
         {course.reason && (
@@ -137,8 +137,13 @@ function CourseCardItem({ course }: { course: CourseCard }) {
       {course.skill_tags.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {course.skill_tags.map((tag) => (
-            <Badge key={tag} variant="outline">
-              {tag}
+            <Badge
+              key={tag}
+              variant="outline"
+              className="max-w-full"
+              title={tag}
+            >
+              <span className="min-w-0 truncate">{tag}</span>
             </Badge>
           ))}
         </div>
@@ -176,7 +181,7 @@ function CourseCardItem({ course }: { course: CourseCard }) {
             Data diverifikasi {formatVerifiedDate(course.metadata_verified_at)}
           </span>
           {canOpenUrl && (
-            <Button variant="ghost" size="sm" className="rounded-xl" asChild>
+            <Button variant="ghost" size="sm" className="h-11 rounded-xl md:h-7" asChild>
               <a href={course.official_url} target="_blank" rel="noopener noreferrer">
                 <span>Buka situs resmi</span>
                 <ExternalLink className="size-3.5" aria-hidden="true" />

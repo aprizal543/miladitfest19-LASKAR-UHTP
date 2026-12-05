@@ -88,7 +88,7 @@ function MobileAccountMenu({
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={`Menu akun ${user.name}`}
-        className="rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        className="inline-flex size-11 items-center justify-center rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
       >
         <UserAvatar user={user} />
       </DropdownMenuTrigger>
@@ -100,11 +100,15 @@ function MobileAccountMenu({
           <SessionStatusPill expiresAt={expiresAt} className="w-fit" />
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onSelect={onOpenPrivacy}>
+        <DropdownMenuItem className="min-h-11 md:min-h-0" onSelect={onOpenPrivacy}>
           <ShieldCheck aria-hidden="true" />
           <span>Privasi &amp; Data</span>
         </DropdownMenuItem>
-        <DropdownMenuItem disabled={!expiresAt} onSelect={onEndSession}>
+        <DropdownMenuItem
+          className="min-h-11 md:min-h-0"
+          disabled={!expiresAt}
+          onSelect={onEndSession}
+        >
           <TimerOff aria-hidden="true" />
           <span>Akhiri sesi</span>
         </DropdownMenuItem>

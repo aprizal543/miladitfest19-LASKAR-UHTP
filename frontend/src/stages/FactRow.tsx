@@ -27,7 +27,9 @@ export function FactRow({
   return (
     <div className="flex items-start justify-between gap-3 px-4 py-3.5">
       <div className="min-w-0 flex-1 space-y-2">
-        <p className="text-sm font-medium text-foreground">{fact.text}</p>
+        <p className="text-sm font-medium break-words text-foreground">
+          {fact.text}
+        </p>
 
         {(fact.confirmation === "needs_confirmation" ||
           fact.confirmation === "user_provided") && (
@@ -51,7 +53,7 @@ export function FactRow({
             {evidences.map((block) => (
               <blockquote
                 key={block.evidence_id}
-                className="border-l-2 border-primary/20 pl-3 text-xs leading-relaxed text-muted-foreground italic"
+                className="border-l-2 border-primary/20 pl-3 text-xs leading-relaxed break-words text-muted-foreground italic"
               >
                 <span>&ldquo;{block.quote}&rdquo;</span>
                 {block.location && (

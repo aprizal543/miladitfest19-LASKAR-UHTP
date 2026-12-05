@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { AlertCircle } from "lucide-react"
+import { AlertCircle, LoaderCircle } from "lucide-react"
 
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import {
@@ -28,7 +28,7 @@ const DIALOG_COPY: Record<ConfirmAction, DialogCopy> = {
     description:
       "CV, hasil analisis, dan rekomendasi di sesi ini akan dihapus dan tidak bisa dikembalikan.",
     confirmLabel: "Akhiri sesi",
-    variant: "default",
+    variant: "destructive",
   },
   sign_out: {
     title: "Keluar dari FixKarier?",
@@ -117,7 +117,17 @@ export function ConfirmDialog({
               onClick={handleConfirm}
               className="h-11 rounded-xl px-5 font-semibold"
             >
-              {isProcessing ? "Memproses..." : copy.confirmLabel}
+              {isProcessing ? (
+                <>
+                  <LoaderCircle
+                    className="size-4 motion-safe:animate-spin"
+                    aria-hidden="true"
+                  />
+                  Memproses…
+                </>
+              ) : (
+                copy.confirmLabel
+              )}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

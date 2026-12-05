@@ -101,13 +101,13 @@ export function OverviewCards({
                     <Button
                       type="button"
                       variant="ghost"
-                      className="rounded-xl px-3"
+                      className="h-11 rounded-xl px-3 md:h-8"
                     >
                       <Eye className="size-4" aria-hidden="true" />
                       Lihat persyaratan lowongan
                     </Button>
                   </DialogTrigger>
-                  <DialogContent className="flex max-h-[90vh] flex-col overflow-hidden sm:max-w-2xl">
+                  <DialogContent className="flex max-h-[90dvh] flex-col overflow-hidden sm:max-w-2xl">
                     <DialogHeader className="shrink-0">
                       <DialogTitle>Persyaratan lowongan</DialogTitle>
                       <DialogDescription>
@@ -115,7 +115,7 @@ export function OverviewCards({
                         tahap Tentukan Target Karier.
                       </DialogDescription>
                     </DialogHeader>
-                    <p className="min-h-0 flex-1 overflow-y-auto rounded-xl border border-border bg-cream/40 p-4 text-sm leading-relaxed break-words whitespace-pre-wrap text-foreground">
+                    <p className="min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-xl border border-border bg-cream/40 p-4 text-sm leading-relaxed break-words whitespace-pre-wrap text-foreground">
                       {target.job_description}
                     </p>
                   </DialogContent>
@@ -124,7 +124,7 @@ export function OverviewCards({
               <Button
                 type="button"
                 variant="ghost"
-                className="rounded-xl px-3"
+                className="h-11 rounded-xl px-3 md:h-8"
                 onClick={() => onSelectStage(3)}
               >
                 Ubah target
@@ -165,7 +165,7 @@ export function OverviewCards({
                   </p>
                 )}
                 {educationFact && (
-                  <p className="text-sm text-muted-foreground">
+                  <p className="text-sm break-words text-muted-foreground">
                     {educationFact.text}
                   </p>
                 )}
@@ -181,8 +181,13 @@ export function OverviewCards({
                     </h3>
                     <div className="flex flex-wrap gap-1.5">
                       {visibleSkills.map((skill) => (
-                        <Badge key={skill.fact_id} variant="outline">
-                          {skill.text}
+                        <Badge
+                          key={skill.fact_id}
+                          variant="outline"
+                          className="max-w-full"
+                          title={skill.text}
+                        >
+                          <span className="min-w-0 truncate">{skill.text}</span>
                         </Badge>
                       ))}
                       {extraSkillCount > 0 && (
@@ -208,7 +213,7 @@ export function OverviewCards({
             <Button
               type="button"
               variant="ghost"
-              className="rounded-xl px-3"
+              className="h-11 rounded-xl px-3 md:h-8"
               onClick={() => onSelectStage(2)}
             >
               Koreksi informasi

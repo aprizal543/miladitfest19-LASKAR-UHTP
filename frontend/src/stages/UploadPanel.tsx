@@ -1,6 +1,6 @@
 import { useId, useState, type ChangeEvent, type FormEvent } from "react"
 import { useMutation } from "@tanstack/react-query"
-import { AlertCircle, FileUp } from "lucide-react"
+import { AlertCircle, FileUp, LoaderCircle } from "lucide-react"
 
 import { SectionCard } from "@/components/app/SectionCard"
 import { Alert, AlertDescription } from "@/components/ui/alert"
@@ -110,7 +110,7 @@ export function UploadPanel({ hasCv, onUpload }: UploadPanelProps) {
           <FieldLabel
             htmlFor={fileInputId}
             className={cn(
-              "flex min-h-44 cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-primary/30 bg-cream/40 px-6 py-8 text-center transition-colors hover:border-primary has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2",
+              "flex min-h-44 cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-primary/30 bg-cream/40 px-6 py-8 text-center transition-colors hover:border-primary hover:bg-secondary/40 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2",
               fileError && "border-destructive",
               mutation.isPending && "cursor-not-allowed opacity-60"
             )}
@@ -200,9 +200,17 @@ export function UploadPanel({ hasCv, onUpload }: UploadPanelProps) {
             disabled={!file || !consent || mutation.isPending}
             className="h-11 rounded-xl px-5 font-semibold"
           >
-            {mutation.isPending
-              ? "Mengunggah dan membaca CV..."
-              : "Unggah dan proses CV"}
+            {mutation.isPending ? (
+              <>
+                <LoaderCircle
+                  className="size-4 motion-safe:animate-spin"
+                  aria-hidden="true"
+                />
+                Mengunggah dan membaca CV…
+              </>
+            ) : (
+              "Unggah dan proses CV"
+            )}
           </Button>
         </div>
       </form>

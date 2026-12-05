@@ -57,7 +57,7 @@ const STATUS_ROWS = [
 
 export function GuidancePreview() {
   return (
-    <div className="reveal reveal-late rounded-3xl bg-card p-5 shadow-xl shadow-foreground/10 transition duration-300 hover:-translate-y-1 hover:shadow-2xl motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6">
+    <div className="reveal reveal-late rounded-3xl bg-card p-5 shadow-xl shadow-foreground/10 sm:p-6">
       <p className="sr-only">
         Contoh tampilan: CV dibaca, status bukti tiap kebutuhan, dan langkah
         analisis 4 dari 5.

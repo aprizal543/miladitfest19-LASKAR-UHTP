@@ -54,7 +54,9 @@ export function WorkflowStepper({
                   >
                     <span
                       className={cn(
-                        "relative z-10 flex size-10 items-center justify-center rounded-full text-sm font-bold tabular-nums transition-colors",
+                        "relative z-10 flex size-10 items-center justify-center rounded-full text-sm font-bold tabular-nums transition-[color,background-color,box-shadow]",
+                        !isLocked &&
+                          "group-hover:ring-2 group-hover:ring-primary/30",
                         isCompleted && "bg-primary text-primary-foreground",
                         isCurrent &&
                           "bg-primary text-primary-foreground ring-4 ring-highlight/60",

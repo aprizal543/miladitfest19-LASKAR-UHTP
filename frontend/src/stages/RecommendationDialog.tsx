@@ -1,5 +1,5 @@
 import type { FormEvent } from "react"
-import { AlertCircle } from "lucide-react"
+import { AlertCircle, LoaderCircle } from "lucide-react"
 
 import type {
   LearningNeed,
@@ -73,7 +73,7 @@ export function RecommendationDialog({
   const canSubmit = selectedCount > 0 && !hasMissingOrAlternative && !isPending
 
   const submitLabel = isPending
-    ? "Mencari kursus..."
+    ? "Mencari kursus…"
     : hasExistingRecommendations
       ? "Perbarui rekomendasi"
       : "Tampilkan rekomendasi"
@@ -94,7 +94,7 @@ export function RecommendationDialog({
         }
       }}
     >
-      <DialogContent className="flex max-h-[90vh] flex-col overflow-hidden sm:max-w-3xl">
+      <DialogContent className="flex max-h-[90dvh] flex-col overflow-hidden sm:max-w-3xl">
         <DialogHeader className="shrink-0">
           <DialogTitle>Atur Rencana Belajar</DialogTitle>
           <DialogDescription>
@@ -106,7 +106,7 @@ export function RecommendationDialog({
           onSubmit={handleFormSubmit}
           className="flex min-h-0 flex-1 flex-col gap-4"
         >
-          <div className="min-h-0 flex-1 space-y-6 overflow-y-auto pr-1">
+          <div className="-mx-1 min-h-0 flex-1 space-y-6 overflow-y-auto overscroll-contain px-1 pr-2">
             <section className="space-y-3">
               <div className="space-y-1">
                 <h3 className="text-sm font-semibold text-foreground">
@@ -175,6 +175,12 @@ export function RecommendationDialog({
                 className="h-11 rounded-xl px-5 font-semibold"
                 disabled={!canSubmit}
               >
+                {isPending && (
+                  <LoaderCircle
+                    className="size-4 motion-safe:animate-spin"
+                    aria-hidden="true"
+                  />
+                )}
                 {submitLabel}
               </Button>
             </div>

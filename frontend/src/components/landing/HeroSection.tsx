@@ -48,7 +48,7 @@ export function HeroSection() {
               asChild
               variant="secondary"
               size="lg"
-              className="h-12 rounded-xl border-0 bg-secondary px-6 text-sm font-medium text-primary shadow-none hover:bg-secondary/80 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:text-base"
+              className="h-12 rounded-xl border border-primary/30 bg-secondary px-6 text-sm font-medium text-primary shadow-none hover:border-primary hover:bg-secondary/80 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-cream sm:text-base"
             >
               <a href="#cara-kerja">Lihat Cara Kerja</a>
             </Button>
@@ -65,7 +65,7 @@ export function HeroSection() {
           <DecorShape className="-right-6 -bottom-8 h-44 w-36 -rotate-6 bg-teal/20 [animation-delay:-4s] sm:h-52 sm:w-44" />
           <DecorShape className="top-10 -right-5 size-14 rotate-45 bg-sage/70 [animation-delay:-2s]" />
 
-          <div className="relative z-10 rounded-3xl bg-card shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+          <div className="relative z-10 rounded-3xl bg-card shadow-md">
             <HeroAnimation />
           </div>
         </div>

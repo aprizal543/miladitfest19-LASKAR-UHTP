@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { AlertCircle } from "lucide-react"
+import { AlertCircle, LoaderCircle } from "lucide-react"
 
 import { Wordmark } from "@/components/app/Wordmark"
 import { DecorShape } from "@/components/landing/DecorShape"
@@ -82,7 +82,7 @@ export function LoginScreen({ error, onRetry, onSignIn }: LoginScreenProps) {
                       type="button"
                       variant="outline"
                       size="sm"
-                      className="w-fit text-foreground"
+                      className="h-11 w-fit text-foreground md:h-7"
                       onClick={onRetry}
                     >
                       Coba lagi
@@ -98,9 +98,16 @@ export function LoginScreen({ error, onRetry, onSignIn }: LoginScreenProps) {
               onClick={handleSignIn}
               className="h-12 w-full gap-2.5 rounded-full bg-secondary text-base font-semibold text-primary hover:bg-secondary/90 focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
             >
-              <img src="/google-g.svg" alt="" className="size-5" />
+              {isSigningIn ? (
+                <LoaderCircle
+                  className="size-4 motion-safe:animate-spin"
+                  aria-hidden="true"
+                />
+              ) : (
+                <img src="/google-g.svg" alt="" className="size-5" />
+              )}
               <span>
-                {isSigningIn ? "Mengalihkan..." : "Masuk dengan Google"}
+                {isSigningIn ? "Mengalihkan…" : "Masuk dengan Google"}
               </span>
             </Button>
 
@@ -111,7 +118,7 @@ export function LoginScreen({ error, onRetry, onSignIn }: LoginScreenProps) {
 
             <a
               href="/"
-              className="inline-flex w-fit rounded-md px-1 py-0.5 text-sm text-primary-foreground/80 underline-offset-4 transition-colors hover:text-primary-foreground hover:underline focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2 focus-visible:ring-offset-primary focus-visible:outline-none"
+              className="inline-flex min-h-11 w-fit items-center rounded-md px-1 py-0.5 text-sm text-primary-foreground/80 underline underline-offset-4 transition-colors hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-highlight focus-visible:ring-offset-2 focus-visible:ring-offset-primary focus-visible:outline-none"
             >
               Kembali ke beranda
             </a>

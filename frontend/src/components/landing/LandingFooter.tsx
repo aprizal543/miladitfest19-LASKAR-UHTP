@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react"
 
 const LINK_CLASS =
-  "rounded-sm text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+  "inline-flex min-h-11 items-center rounded-sm text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:min-h-0"
 
 const FOOTER_COLUMNS = [
   {
@@ -76,7 +76,7 @@ export function LandingFooter() {
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.title}>
                 <h3 className="text-base font-semibold">{column.title}</h3>
-                <ul className="mt-4 flex flex-col gap-3 text-sm">
+                <ul className="mt-4 flex flex-col gap-1 text-sm md:gap-3">
                   {column.links.map((link) => (
                     <li key={link.label}>
                       <a href={link.href} className={LINK_CLASS}>

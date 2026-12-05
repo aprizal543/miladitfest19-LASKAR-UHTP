@@ -28,7 +28,7 @@ export function LandingFooter() {
             </div>
 
             <p className="max-w-sm text-sm leading-relaxed text-background/75">
-              Platform evaluasi kesiapan kerja untuk talenta muda Indonesia.
+              Platform persiapan karier berbasis bukti untuk talenta muda Indonesia.
               Bandingkan CV dengan kualifikasi lowongan, temukan celah skill,
               dan susun langkah belajar yang terukur.
             </p>

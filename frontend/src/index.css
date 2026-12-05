@@ -90,6 +90,293 @@
     --sidebar-accent-foreground: #121212;
     --sidebar-border: #E4E7E1;
     --sidebar-ring: #121212;
+    --hero-cycle: 11.5s;
+}
+
+@keyframes hero-scan {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  2% {
+    top: 4%;
+    opacity: 1;
+  }
+  12% {
+    top: 94%;
+    opacity: 1;
+  }
+  13.5%, 100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes hero-highlight-1 {
+  0%, 3.5% {
+    background-color: transparent;
+  }
+  5.2%, 91.3% {
+    background-color: var(--primary);
+  }
+  97.4%, 100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes hero-highlight-2 {
+  0%, 8.2% {
+    background-color: transparent;
+  }
+  10%, 91.3% {
+    background-color: var(--primary);
+  }
+  97.4%, 100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes hero-chip-1 {
+  0%, 4.3% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  7%, 91.3% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  97.4%, 100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-chip-2 {
+  0%, 10.4% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  13%, 91.3% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  97.4%, 100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-chip-3 {
+  0%, 17.4% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  20%, 91.3% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  97.4%, 100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-chip-4 {
+  0%, 21.7% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  24.3%, 91.3% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  97.4%, 100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-status-block {
+  0%, 26.1% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  29%, 91.3% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  97.4%, 100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-plan-card {
+  0%, 34.8% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  38%, 91.3% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  97.4%, 100% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-timeline-fill {
+  0%, 45.2% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  46% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  60.9% {
+    transform: scaleX(0.5);
+    opacity: 1;
+  }
+  73.9%, 91.3% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  97.4%, 100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-dot-1 {
+  0%, 43.5% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  46.5%, 91.3% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  97.4%, 100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-dot-2 {
+  0%, 60.9% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  63.9%, 91.3% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  97.4%, 100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-dot-3 {
+  0%, 73.9% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  76.9%, 91.3% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  97.4%, 100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+.hero-scan-line {
+  animation: hero-scan var(--hero-cycle) linear infinite;
+}
+
+.hero-hl-1 {
+  animation: hero-highlight-1 var(--hero-cycle) ease-out infinite;
+}
+
+.hero-hl-2 {
+  animation: hero-highlight-2 var(--hero-cycle) ease-out infinite;
+}
+
+.hero-chip-1 {
+  animation: hero-chip-1 var(--hero-cycle) ease-out infinite;
+}
+
+.hero-chip-2 {
+  animation: hero-chip-2 var(--hero-cycle) ease-out infinite;
+}
+
+.hero-chip-3 {
+  animation: hero-chip-3 var(--hero-cycle) ease-out infinite;
+}
+
+.hero-chip-4 {
+  animation: hero-chip-4 var(--hero-cycle) ease-out infinite;
+}
+
+.hero-status-block {
+  animation: hero-status-block var(--hero-cycle) ease-out infinite;
+}
+
+.hero-plan-card {
+  animation: hero-plan-card var(--hero-cycle) ease-out infinite;
+}
+
+.hero-timeline-fill {
+  transform-origin: left center;
+  animation: hero-timeline-fill var(--hero-cycle) ease-in-out infinite;
+}
+
+.hero-dot-1 {
+  animation: hero-dot-1 var(--hero-cycle) ease-out infinite;
+}
+
+.hero-dot-2 {
+  animation: hero-dot-2 var(--hero-cycle) ease-out infinite;
+}
+
+.hero-dot-3 {
+  animation: hero-dot-3 var(--hero-cycle) ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scan-line {
+    display: none;
+  }
+
+  .hero-hl-1,
+  .hero-hl-2 {
+    animation: none;
+    background-color: var(--primary);
+  }
+
+  .hero-chip-1,
+  .hero-chip-2,
+  .hero-chip-3,
+  .hero-chip-4,
+  .hero-status-block,
+  .hero-plan-card,
+  .hero-dot-1,
+  .hero-dot-2,
+  .hero-dot-3 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-timeline-fill {
+    animation: none;
+    opacity: 1;
+    transform: scaleX(1);
+  }
 }
 
 @layer base {

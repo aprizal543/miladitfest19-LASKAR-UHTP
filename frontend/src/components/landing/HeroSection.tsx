@@ -1,15 +1,7 @@
-import {
-  AlertCircle,
-  ArrowRight,
-  CheckCircle2,
-  FileText,
-  HelpCircle,
-} from "lucide-react"
+import { ArrowRight, FileText } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
+import { HeroAnimation } from "@/components/landing/HeroAnimation"
 import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
-import { Separator } from "@/components/ui/separator"
 
 export function HeroSection() {
   return (
@@ -59,79 +51,7 @@ export function HeroSection() {
         </div>
 
         <div className="min-w-0 lg:col-span-6">
-          <Card className="gap-4 rounded-xl border border-border bg-card p-5 ring-0 sm:p-6">
-            <div className="flex items-center justify-between gap-3">
-              <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                Pemetaan Bukti CV
-              </p>
-              <Badge variant="secondary">Contoh</Badge>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div className="flex flex-col gap-3 rounded-lg border border-border bg-workspace p-4">
-                <p className="text-xs font-semibold text-foreground">
-                  Cuplikan Teks CV
-                </p>
-                <div className="rounded-md border border-border bg-card p-3">
-                  <p className="text-xs leading-relaxed text-foreground">
-                    &ldquo;Mengolah data penjualan harian dengan Microsoft Excel
-                    Pivot untuk laporan mingguan.&rdquo;
-                  </p>
-                </div>
-                <div className="rounded-md border border-border bg-card p-3">
-                  <p className="text-xs leading-relaxed text-muted-foreground">
-                    &ldquo;Proyek akademik: aplikasi pengolahan data
-                    sederhana.&rdquo;
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-col gap-3 rounded-lg border border-border bg-workspace p-4">
-                <p className="text-xs font-semibold text-foreground">
-                  Status Bukti Keterampilan
-                </p>
-
-                <div className="flex flex-col gap-2.5">
-                  <div className="rounded-md border border-border bg-card p-2.5">
-                    <p className="text-xs font-semibold text-foreground">
-                      Microsoft Excel
-                    </p>
-                    <span className="mt-1.5 inline-flex items-center gap-1 rounded-sm bg-success/10 px-2 py-0.5 text-[11px] font-semibold text-success">
-                      <CheckCircle2 className="size-3 shrink-0" aria-hidden="true" />
-                      <span>Didukung Bukti</span>
-                    </span>
-                  </div>
-
-                  <div className="rounded-md border border-border bg-card p-2.5">
-                    <p className="text-xs font-semibold text-foreground">
-                      SQL Query
-                    </p>
-                    <span className="mt-1.5 inline-flex items-center gap-1 rounded-sm bg-warning/10 px-2 py-0.5 text-[11px] font-semibold text-warning">
-                      <AlertCircle className="size-3 shrink-0" aria-hidden="true" />
-                      <span>Bukti Belum Cukup</span>
-                    </span>
-                  </div>
-
-                  <div className="rounded-md border border-border bg-card p-2.5">
-                    <p className="text-xs font-semibold text-foreground">
-                      Visualisasi Data
-                    </p>
-                    <span className="mt-1.5 inline-flex items-center gap-1 rounded-sm bg-uncertain/10 px-2 py-0.5 text-[11px] font-semibold text-uncertain">
-                      <HelpCircle className="size-3 shrink-0" aria-hidden="true" />
-                      <span>Perlu Konfirmasi</span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <Separator />
-
-            <p className="text-xs leading-relaxed text-muted-foreground">
-              Setiap status merujuk langsung pada bukti tertulis di CV, tanpa
-              skor kelayakan otomatis.
-            </p>
-          </Card>
+          <HeroAnimation />
         </div>
       </div>
     </section>

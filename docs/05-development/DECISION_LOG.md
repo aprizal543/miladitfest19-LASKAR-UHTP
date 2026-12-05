@@ -91,6 +91,14 @@ All rows in this section are `PRODUCT_OWNER_APPROVED`. They do not claim impleme
 | D-023 | Retain only necessary identity/auth records. Never persist raw CVs, extracted personal data, job descriptions, analysis results or permanent history. OAuth consent is separate from CV/AI processing consent. | `PRODUCT_OWNER_APPROVED` |
 | D-024 | Use synthetic CV/JD during rehearsal until external AI provider terms and applicable consent are satisfied. Do not log documents, tokens or sensitive content. | `PRODUCT_OWNER_APPROVED` |
 
+## Project Owner decision dated 2026-12-05
+
+This infrastructure choice comes from the Project Owner's H2 recovery instructions. It does not authorize access to production or a database migration.
+
+| ID | Approved decision | State |
+|---|---|---|
+| D-025 | Neon PostgreSQL Free, project `FixKarier-Hackathon`, AWS Singapore, database `neondb`; use the existing `development`, `testing`, and `production` branches according to their separate purposes. Runtime credentials and branch connectivity remain unverified. Do not access or migrate `production` in H2. | `PRODUCT_OWNER_APPROVED` |
+
 ## Reopened and superseded decisions
 
 | Earlier decision | Reconciliation | Status |

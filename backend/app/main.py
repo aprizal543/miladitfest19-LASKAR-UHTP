@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 from uuid import uuid4
 
 from fastapi import FastAPI, Request
@@ -8,6 +9,7 @@ from starlette.exceptions import HTTPException
 
 from app.api.health import router as health_router
 from app.core.config import Settings
+from app.db.session import dispose_database
 
 
 def _error(request: Request, code: str, message: str, status: int) -> JSONResponse:
@@ -28,7 +30,13 @@ def _error(request: Request, code: str, message: str, status: int) -> JSONRespon
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or Settings()
-    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
+
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        yield
+        dispose_database()
+
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
     app.state.settings = settings
 
     @app.middleware("http")

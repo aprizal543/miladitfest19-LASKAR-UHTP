@@ -32,7 +32,7 @@ Skill baru dipasang secara global melalui installer resmi Codex ke `$CODEX_HOME/
 
 Sebelum menggunakan skill, baca `SKILL.md` dan referensi pendukung yang sesuai. Periksa skrip pendukung sebelum digunakan; tidak ada supporting script yang dijalankan pada H1. Panduan skill Gemini menyebut model/SDK baru, sedangkan keputusan model dan SDK proyek masih terbuka; jangan mengganti kandidat, SDK, fallback, atau disclosure secara otomatis. Contoh LangChain/RAG dan teknologi di luar batas proyek harus diabaikan.
 
-Tidak ada skill frontend yang dipasang untuk Khairul. Ia menggunakan agent serta skill yang dikelolanya sendiri. Skill `neon`/`neon-postgres` belum dipasang karena Neon belum dipilih; tidak ada resource database yang dibuat.
+Tidak ada skill frontend yang dipasang untuk Khairul. Ia menggunakan agent serta skill yang dikelolanya sendiri. Neon PostgreSQL dipilih oleh Product Owner pada 2026-12-05 (D-025). Tidak ada skill tambahan yang diperlukan untuk fondasi offline dan tidak ada resource database baru yang dibuat oleh agent.
 
 ## Cara memasang ulang dengan aman
 

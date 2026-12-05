@@ -177,3 +177,11 @@
 - **Pengujian aktual:** seluruh suite backend lulus 98 test, 0 gagal, 0 dilewati; Ruff check/format dan `uv lock --check` lulus. Dua peringatan deprecation berasal dari dependency.
 - **Keterbatasan:** database kursus eligible masih kosong; pengujian memakai fixture sintetis. Tidak ada inferensi Gemini atau OAuth live.
 - **Tahap berikutnya:** H5 integrasi frontend pada kontrak API yang sama.
+
+## H4.1 — Normalisasi alias pada kebutuhan belajar
+
+- **Waktu:** 5 Desember 2026, 17.07 WIB; **pengembang:** Aprizal dengan AI agent Codex; **modul:** `backend/app/domain/career.py`, `backend/app/services/analysis.py`.
+- **Perubahan:** kebutuhan belajar kini memakai nama skill kanonis untuk alias yang telah diverifikasi, sambil mempertahankan teks persyaratan asli dan mencatat alias/provenance pada rationale. Ini memastikan kebutuhan “Postgres” cocok dengan mapping kursus “PostgreSQL” tanpa menambah kesetaraan yang belum ditinjau.
+- **Pengujian aktual:** 99 test backend lulus, 0 gagal, 0 dilewati; test baru memastikan alias terverifikasi cocok ke kursus kanonis. Ruff check/format dan `uv lock --check` lulus.
+- **Keterbatasan:** operasi production tetap belum memiliki katalog kursus permitted; metrik live AI dan login OAuth tidak tersedia.
+- **Tahap berikutnya:** H5 integrasi frontend serta konfigurasi eksplisit target development untuk runtime lokal.

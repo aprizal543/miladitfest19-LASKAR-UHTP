@@ -90,7 +90,12 @@ async def run_analysis(
         suggestion_candidates = [{"fact_refs": [item.fact_id]} for item in links]
         suggestions = build_grounded_suggestions(snapshot.cv_profile, suggestion_candidates)
         learning_needs = build_learning_needs(
-            str(snapshot.session_id), snapshot.analysis_revision, requirements, mappings
+            str(snapshot.session_id),
+            snapshot.analysis_revision,
+            requirements,
+            mappings,
+            canonical_skills,
+            aliases,
         )
         result = {
             "analysis_id": str(analysis_id),

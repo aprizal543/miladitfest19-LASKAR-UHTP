@@ -183,7 +183,12 @@ def build_priorities(requirements: list[dict], mappings: list[dict]) -> list[dic
 
 
 def build_learning_needs(
-    session_id: str, analysis_revision: int, requirements: list[dict], mappings: list[dict]
+    session_id: str,
+    analysis_revision: int,
+    requirements: list[dict],
+    mappings: list[dict],
+    canonical_skills: list[str] | None = None,
+    aliases: dict[str, tuple[str, str]] | None = None,
 ) -> list[dict]:
     mapping_by_id = {item["requirement_id"]: item for item in mappings}
     grouped: dict[str, list[dict]] = {}
@@ -214,18 +219,33 @@ def build_learning_needs(
                 else "not_found"
             )
         )
+        normalized_names = []
+        alias_notes = []
+        for member in members:
+            normalized = normalize_skill(member["text"], canonical_skills or [], aliases or {})
+            name = normalized.canonical_name or member["text"]
+            if name not in normalized_names:
+                normalized_names.append(name)
+            if normalized.alias_used and normalized.canonical_name:
+                alias_notes.append(
+                    f"{normalized.source_text} → {normalized.canonical_name} "
+                    f"({normalized.provenance})"
+                )
+        reason = (
+            "Kandidat ini menunggu keputusan pengguna; bukti yang belum ditemukan "
+            "tidak otomatis berarti kebutuhan belajar."
+        )
+        if alias_notes:
+            reason += " Normalisasi alias yang ditinjau: " + "; ".join(alias_notes) + "."
         result.append(
             {
                 "learning_need_id": str(need_id),
                 "requirement_id": first["requirement_id"],
-                "skill_names": [item["text"] for item in members],
+                "skill_names": normalized_names,
                 "alternative_group_id": first.get("alternative_group_id"),
                 "alternative_logic": first.get("alternative_logic"),
                 "evidence_status": status,
-                "reason": (
-                    "Kandidat ini menunggu keputusan pengguna; bukti yang belum ditemukan "
-                    "tidak otomatis berarti kebutuhan belajar."
-                ),
+                "reason": reason,
                 "confirmation_state": "pending",
             }
         )

@@ -113,6 +113,26 @@ def test_or_group_does_not_create_learning_need_when_one_alternative_is_supporte
     assert priority["action"] == "maintain"
 
 
+def test_learning_need_normalizes_only_reviewed_aliases_for_course_matching():
+    requirements = [{"requirement_id": "r1", "text": "Postgres", "importance": "required"}]
+    mappings = [{"requirement_id": "r1", "status": "not_found"}]
+    aliases = {"postgres": ("PostgreSQL", "reviewed:catalog-alias-1")}
+    needs = build_learning_needs("s1", 1, requirements, mappings, ["PostgreSQL"], aliases)
+    assert needs[0]["skill_names"] == ["PostgreSQL"]
+    assert "Postgres → PostgreSQL (reviewed:catalog-alias-1)" in needs[0]["reason"]
+
+    now = datetime(2026, 12, 5, tzinfo=UTC)
+    course = {
+        "course_id": "00000000-0000-0000-0000-000000000004",
+        "eligible": True,
+        "skill_tags": ["PostgreSQL"],
+        "metadata_verified_at": now,
+        "next_check_at": now + timedelta(days=1),
+    }
+    needs[0]["confirmation_state"] = "willing_to_learn"
+    assert rank_courses([course], needs, {"r1": {"importance": "required"}}, {}, now=now)
+
+
 def test_targeted_negation_and_related_but_insufficient_evidence():
     requirements = [
         {"requirement_id": "r1", "text": "Python", "importance": "required"},

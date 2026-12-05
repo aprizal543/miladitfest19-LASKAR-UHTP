@@ -17,6 +17,11 @@ import { Textarea } from "@/components/ui/textarea"
 import { STAGES } from "@/lib/stages"
 
 const MAX_JOB_DESCRIPTION_LENGTH = 15000
+const JD_PLACEHOLDER = `Contoh:
+- Pendidikan minimal S1 semua jurusan
+- Menguasai SQL dan Microsoft Excel
+- Terbiasa membuat dashboard dengan Power BI atau Tableau
+- Mampu menyampaikan hasil analisis dengan jelas`
 const characterCountFormatter = new Intl.NumberFormat("id-ID")
 
 export type TargetPanelProps = {
@@ -46,11 +51,11 @@ export function TargetPanel({ onSubmit }: TargetPanelProps) {
 
   const titleError =
     (touchedTitle || submitted) && trimmedTitle.length === 0
-      ? "Isi posisi target."
+      ? "Isi posisi yang ingin kamu lamar."
       : null
   const jdError =
     (touchedJd || submitted) && trimmedJd.length === 0
-      ? "Tempel deskripsi lowongan."
+      ? "Tempel persyaratan lowongan."
       : null
 
   const jdDescribedBy = jdError
@@ -81,7 +86,7 @@ export function TargetPanel({ onSubmit }: TargetPanelProps) {
           data-invalid={!!titleError || undefined}
           data-disabled={mutation.isPending || undefined}
         >
-          <FieldLabel htmlFor={titleId}>Posisi target</FieldLabel>
+          <FieldLabel htmlFor={titleId}>Posisi yang ingin kamu lamar</FieldLabel>
           <Input
             id={titleId}
             type="text"
@@ -104,7 +109,7 @@ export function TargetPanel({ onSubmit }: TargetPanelProps) {
           data-disabled={mutation.isPending || undefined}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <FieldLabel htmlFor={jdId}>Deskripsi lowongan</FieldLabel>
+            <FieldLabel htmlFor={jdId}>Persyaratan lowongan</FieldLabel>
             <span
               aria-live="polite"
               className="text-xs text-muted-foreground tabular-nums"
@@ -122,13 +127,13 @@ export function TargetPanel({ onSubmit }: TargetPanelProps) {
             disabled={mutation.isPending}
             aria-invalid={!!jdError}
             aria-describedby={jdDescribedBy}
+            placeholder={JD_PLACEHOLDER}
             onChange={(event) => setJobDescription(event.target.value)}
             onBlur={() => setTouchedJd(true)}
             className="min-h-64 rounded-xl"
           />
           <FieldDescription id={jdDescriptionId}>
-            Tempel teks lowongan lengkap. FixKarier hanya memakai lowongan yang
-            kamu berikan.
+            Salin bagian kualifikasi atau persyaratan pelamar dari lowongan. Boleh juga seluruh teks lowongan.
           </FieldDescription>
           {jdError && <FieldError id={jdErrorId}>{jdError}</FieldError>}
         </Field>

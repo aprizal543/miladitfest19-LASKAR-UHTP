@@ -243,14 +243,14 @@ export function CourseResults({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-cream/40 p-3.5">
-        <SlidersHorizontal className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+      <div className="flex items-start gap-2.5 rounded-xl border border-border bg-cream/40 p-3.5">
+        <SlidersHorizontal className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
         {recommendations.applied_constraints.length > 0 ? (
-          recommendations.applied_constraints.map((constraint, index) => (
-            <Badge key={`${index}-${constraint}`} variant="outline" className="h-auto whitespace-normal py-1 text-left">
-              {constraint}
-            </Badge>
-          ))
+          <ul className="space-y-1 text-sm text-muted-foreground">
+            {recommendations.applied_constraints.map((constraint, index) => (
+              <li key={`${index}-${constraint}`}>{constraint}</li>
+            ))}
+          </ul>
         ) : (
           <span className="text-sm text-muted-foreground">Tanpa preferensi wajib.</span>
         )}

@@ -43,7 +43,7 @@ export function AnalysisPanel({
             aria-hidden="true"
           />
           <p className="max-w-md text-sm leading-relaxed text-foreground">
-            Sedang membandingkan CV dengan deskripsi lowongan. Halaman ini
+            Sedang membandingkan CV dengan persyaratan lowongan. Halaman ini
             diperbarui otomatis.
           </p>
         </div>
@@ -61,7 +61,7 @@ export function AnalysisPanel({
             </EmptyMedia>
             <EmptyDescription>
               Tidak ada persyaratan yang bisa dipetakan dari lowongan ini.
-              Periksa kembali deskripsi lowongan.
+              Periksa kembali persyaratan lowongan yang kamu tempel.
             </EmptyDescription>
           </EmptyHeader>
           <EmptyContent>

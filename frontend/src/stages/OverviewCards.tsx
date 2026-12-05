@@ -41,8 +41,8 @@ export function OverviewCards({
 
   const requirementSummary =
     importanceParts.length > 0
-      ? `${requirements.length} persyaratan dari deskripsi lowongan: ${importanceParts.join(", ")}`
-      : `${requirements.length} persyaratan dari deskripsi lowongan`
+      ? `${requirements.length} persyaratan dari lowongan: ${importanceParts.join(", ")}`
+      : `${requirements.length} persyaratan dari lowongan`
 
   const educationFact = profile?.facts.find(
     (fact) => fact.category === "education"
@@ -51,7 +51,7 @@ export function OverviewCards({
     profile?.facts.filter((fact) => fact.category === "skill") ?? []
   const visibleSkills = skillFacts.slice(0, MAX_VISIBLE_SKILLS)
   const extraSkillCount = Math.max(0, skillFacts.length - MAX_VISIBLE_SKILLS)
-  const displayTargetTitle = targetTitle?.trim() || "Target karier sesi ini"
+  const displayTargetTitle = targetTitle?.trim() || "Posisi yang dilamar"
 
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -67,7 +67,7 @@ export function OverviewCards({
                   {displayTargetTitle}
                 </h2>
                 <p className="text-sm text-muted-foreground">
-                  Diuraikan dari deskripsi lowongan yang kamu tempel di sesi ini.
+                  Diambil dari persyaratan lowongan yang kamu tempel.
                 </p>
               </div>
             </div>

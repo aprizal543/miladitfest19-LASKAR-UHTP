@@ -45,7 +45,7 @@ export const STAGES: readonly StageDefinition[] = [
     title: "Tentukan Target Karier",
     shortLabel: "Target Karier",
     description:
-      "Tulis posisi yang kamu incar dan tempel teks lowongannya sebagai acuan analisis.",
+      "Tulis posisi yang ingin kamu lamar dan tempel persyaratan lowongannya sebagai acuan analisis.",
     icon: Target,
   },
   {

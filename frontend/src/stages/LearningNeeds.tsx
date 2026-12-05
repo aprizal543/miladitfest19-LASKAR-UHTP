@@ -76,7 +76,7 @@ export function LearningNeeds({
             className="rounded-xl border border-border bg-cream/40 p-4"
           >
             <FieldSet className="gap-3">
-              <FieldLegend className="mb-0 w-full">
+              <FieldLegend className="mb-1 w-full">
                 <span className="flex flex-wrap items-center gap-2 text-sm font-semibold text-foreground">
                   <span>{need.skill_names.join(" atau ")}</span>
                   {isOrGroup && (

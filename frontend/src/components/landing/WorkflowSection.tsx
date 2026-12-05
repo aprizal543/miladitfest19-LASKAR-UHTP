@@ -17,7 +17,7 @@ const WORKFLOW_STEPS = [
     number: "03",
     title: "Tentukan Target Karier",
     description:
-      "Masukkan deskripsi lowongan kerja sebagai acuan kebutuhan peran.",
+      "Tempel persyaratan lowongan yang ingin kamu lamar sebagai acuan analisis.",
   },
   {
     number: "04",

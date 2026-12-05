@@ -175,10 +175,7 @@ export function UploadPanel({ hasCv, onUpload }: UploadPanelProps) {
             htmlFor={consentId}
             className="cursor-pointer text-sm leading-relaxed font-normal text-foreground"
           >
-            Saya setuju CV ini diproses untuk analisis. Teks CV dan deskripsi
-            lowongan dapat dikirim ke Google (Gemini) sebagai penyedia AI utama,
-            dan ke OpenAI sebagai cadangan hanya jika penyedia utama gagal. CV
-            tidak disimpan permanen dan ikut terhapus saat sesi berakhir.
+            Saya setuju CV dan persyaratan lowongan dikirim ke AI Google untuk dianalisis, atau ke OpenAI jika Google gagal. CV tidak disimpan permanen.
           </FieldLabel>
         </Field>
 

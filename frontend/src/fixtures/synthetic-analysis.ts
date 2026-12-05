@@ -129,7 +129,7 @@ export const SYNTHETIC_ANALYSIS: AnalysisResult = {
       importance: "preferred",
       action: "clarify",
       rationale:
-        "CV baru mencatat mata kuliah statistika dasar sehingga penerapannya pada pengolahan data nyata perlu dikonfirmasi.",
+        "CV baru mencatat mata kuliah statistika dasar sehingga penerapannya pada pengolahan data nyata perlu diperjelas.",
     },
     {
       requirement_id: "req-06",
@@ -193,7 +193,7 @@ export const SYNTHETIC_ANALYSIS: AnalysisResult = {
       alternative_logic: null,
       evidence_status: "not_found",
       reason:
-        "SQL menjadi kebutuhan wajib dan belum ditemukan buktinya di CV; konfirmasi apakah ingin dipelajari atau sudah dikuasai.",
+        "SQL menjadi kebutuhan wajib dan belum ditemukan buktinya di CV; pilih apakah ingin dipelajari atau sudah dikuasai.",
       confirmation_state: "pending",
     },
     {

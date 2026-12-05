@@ -139,10 +139,9 @@ export function ConfirmPanel({
               </p>
               <Button
                 type="button"
-                variant="outline"
                 disabled={mutation.isPending}
                 onClick={() => setEditing("new")}
-                className="min-h-11 rounded-xl px-4"
+                className="min-h-11 rounded-xl px-4 font-semibold"
               >
                 <Plus className="size-4" aria-hidden="true" />
                 <span>Tambah poin</span>

@@ -166,9 +166,8 @@ export function RecommendationPanel({
           hasLearningNeeds ? (
             <Button
               type="button"
-              variant="outline"
               size="sm"
-              className="rounded-xl"
+              className="rounded-xl font-semibold"
               onClick={handleOpenDialog}
             >
               <SlidersHorizontal aria-hidden="true" />

@@ -34,7 +34,7 @@ Google OAuth is required before CV upload and sits outside the five analysis sta
 - [Team responsibilities](docs/05-development/TEAM_RESPONSIBILITIES.md), [roadmap](docs/05-development/DEVELOPMENT_ROADMAP.md), and [QA plan](docs/06-quality/QA_TEST_PLAN.md)
 - [Development guidelines](docs/05-development/DEVELOPMENT_GUIDELINES.md), [environment inventory](docs/05-development/DEVELOPMENT_ENVIRONMENT.md), [agent skills](docs/05-development/AGENT_SKILLS.md), and [development log](docs/05-development/DEVELOPMENT_LOG.md)
 
-The API contract is version `0.3.0-rc.2`: Product Owner approved; Khairul review and joint freeze remain pending. It is not frozen or implemented. The initial AI provider/model decision also remains pending; see the [AI Engine specification](docs/02-architecture/AI_ENGINE_SPECIFICATION.md) and [rehearsal lessons](docs/05-development/REHEARSAL_LESSONS_LEARNED.md).
+The API contract is version `0.3.0-rc.2`: Product Owner approved; Khairul review and joint freeze remain pending. It is not frozen, and its six business operations are not yet implemented. The AI provider remains Gemini; the exact model choice and live-use gates remain pending.
 
 ## Approved local ports
 
@@ -42,7 +42,7 @@ Frontend `5173`, career API `8000`, authentication service `3001`. Do not change
 
 ## Current status
 
-H0 initialized the shared documentation and repository structure. After H0, Khairul pushed commit `31fb097` with the initial Vite/shadcn frontend scaffold. This H1 work preserves that remote change and does not modify frontend source. Backend, authentication, and AI feature implementation have not been started by this H1 task. Historical AI and test results remain diagnostic evidence only.
+H0/H1 established the monorepo, shared documentation, environment inventory, and skills. Khairul owns the evolving frontend and its committed work. H2.1-H2.5 now provide offline FastAPI/parser/Gemini foundations, a PostgreSQL career-catalog model and initial migration, and Better Auth/JWT/session-verification foundations. Database, Google OAuth, and auth interoperability runtime checks remain pending external credentials and branch verification. Historical rehearsal metrics remain diagnostic evidence only.
 
 ## Aturan kolaborasi
 

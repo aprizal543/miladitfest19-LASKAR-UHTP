@@ -1,7 +1,7 @@
 # Database Design
 
 **Version:** 0.4 (R1 auth amendment)<br>
-**Status:** Product Owner-approved schema ownership and retention boundary; no migrations or runtime verification<br>
+**Status:** Product Owner-approved schema ownership and retention boundary; offline career models and initial migration implemented; PostgreSQL runtime pending<br>
 **Owner:** Aprizal (Database / Data Engineering)<br>
 **Purpose:** Define permanent catalog storage and temporary session data boundary.<br>
 **Requirements:** FR-COURSE-001/002, FR-PREF-001, FR-SESSION-001, NFR-PRIV-002.<br>
@@ -83,4 +83,4 @@ Use SQLAlchemy 2.x and Alembic for the `career` schema only. Better Auth owns it
 
 ## Known limitations
 
-No physical schema is implemented or validated against PostgreSQL. Better Auth generated schema, account/provider-token lifecycle, active-session verification and cross-runtime cleanup remain unverified implementation gates. Internal retention policy and account-deletion outcome are approved, but runtime enforcement is not verified. Course permission evidence, refresh cadence, status lifecycle and exact metadata constraints need source-owner review. In-memory session state provides no multi-worker support or crash recovery. Do not add career user/history tables; authentication identity data belongs only in Better Auth-owned `auth`.
+The career models and initial Alembic migration exist, but no physical schema has been applied or validated against PostgreSQL. Better Auth generated schema, account/provider-token lifecycle, active-session verification and cross-runtime cleanup remain unverified runtime gates. Internal retention policy and account-deletion outcome are approved, but runtime enforcement is not verified. Course permission evidence, refresh cadence, status lifecycle and exact metadata constraints need source-owner review. In-memory session state provides no multi-worker support or crash recovery. Do not add career user/history tables; authentication identity data belongs only in Better Auth-owned `auth`.

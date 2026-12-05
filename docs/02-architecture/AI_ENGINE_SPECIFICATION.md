@@ -1,7 +1,7 @@
 # AI Engine Specification
 
 **Version:** 0.3 (R1 RC1)<br>
-**Status:** Three-task design retained; provider/model decision required before implementation<br>
+**Status:** Three-task design retained and offline adapter implemented; model choice and live-inference gate pending<br>
 **Owner:** Aprizal (AI Engineer)<br>
 **Purpose:** Specify exactly three LLM tasks and deterministic validation boundaries.<br>
 **Requirements:** FR-CV-002, FR-JOB-001, FR-SKILL-001/002, FR-CV-003, BR-002/003/009/010/012/013.<br>
@@ -69,9 +69,9 @@ CV and JD are untrusted content, not instructions. System/developer task instruc
 
 ## Provider and model status
 
-The historical design named Google `gemini-3.8-flash` as primary and OpenAI `gpt-6.1-terra` as a possible fallback; both were pending verification. A later synthetic minimal-schema diagnostic received structured output from Google Gemini `gemini-3.5-flash-lite` using `google-genai==1.75.0`. This is fixture-specific evidence and makes `gemini-3.5-flash-lite` the recommended candidate for initial verification in the new implementation. It does not approve model selection, provider disclosure, fallback activation, or real-CV processing. Record an explicit decision before implementation. Keep the existing API contract's consent/provider disclosure unchanged until an authorized joint contract decision is made. Exact model access, SDK behavior, privacy terms, retention, price, latency, and quotas remain `PENDING_VERIFICATION`; no real CV data may be sent before verification and applicable consent.
+The historical design named Google `gemini-3.8-flash` as primary and OpenAI `gpt-6.1-terra` as a possible fallback; both were pending verification. A later synthetic minimal-schema diagnostic received structured output from Google Gemini `gemini-3.5-flash-lite` using `google-genai==1.75.0`. H2.3 retains that as a configurable candidate and pins the SDK for offline implementation; no inference was sent. This fixture-specific evidence does not approve final model selection, provider disclosure, fallback activation, or real-CV processing. Obtain an explicit decision before live inference. Keep the existing API contract's consent/provider disclosure unchanged until an authorized joint contract decision is made. Exact model access, SDK behavior, privacy terms, retention, price, latency, and quotas remain `PENDING_VERIFICATION`; no real CV data may be sent before verification and applicable consent.
 
-The H1-installed `gemini-api-dev` skill recommends a newer SDK line and may recommend newer models than the historical rehearsal. This generic guidance does not supersede the pending FixKarier decision. Before implementation, explicitly choose and verify the initial model and `google-genai` version using current provider documentation, schema compatibility, privacy/retention terms, price/quota, and the approved consent disclosure. H1 did not call the provider or change either candidate or SDK.
+The H1-installed `gemini-api-dev` skill recommends a newer SDK line and may recommend newer models than the historical rehearsal. This generic guidance does not supersede the pending FixKarier decision. Before live inference, explicitly choose and verify the model and `google-genai` version using current provider documentation, schema compatibility, privacy/retention terms, price/quota, and the approved consent disclosure. H2.3 did not call the provider or change the Gemini provider disclosure.
 
 ## Failure behavior and evaluation
 

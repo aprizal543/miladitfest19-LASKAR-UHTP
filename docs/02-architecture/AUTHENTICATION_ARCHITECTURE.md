@@ -1,7 +1,7 @@
 # Authentication Architecture
 
 **Version:** 0.2 (R1 contract candidate 0.3.0-rc.2)<br>
-**Status:** Product Owner-approved auth scope; lifecycle integration proposal pending runtime verification and joint sign-off<br>
+**Status:** Product Owner-approved auth scope; offline Better Auth/JWT foundations implemented; lifecycle integration runtime verification and joint sign-off pending<br>
 **Owner:** Aprizal (Backend / Security); Khairul Anuar (Frontend); shared integration review<br>
 **Purpose:** Define the approved authentication boundary and the implementation gates needed to enforce it.<br>
 **Requirements:** FR-AUTH-001, FR-AUTH-002, FR-PRIV-001, FR-SESSION-001, NFR-SEC-001.<br>
@@ -9,7 +9,7 @@
 
 ## Approved scope and status
 
-On 2026-12-03 the Product Owner approved Better Auth as mandatory, Google as the only OAuth provider, OAuth before CV upload for rehearsal and target official MVP, and replacing anonymous analysis authorization with Better Auth JWT/JWKS. The six FastAPI operations require a FixKarier JWT and active authentication session; the anonymous analysis bearer is **SUPERSEDED** and must not remain as a fallback. The private active-session verifier and cross-runtime lifecycle callbacks below are engineering proposals for implementing the approved outcome; their runtime behavior must pass R2 gates. API version `0.3.0-rc.2` is Product Owner approved and awaits Khairul's review and joint contract freeze. No runtime implementation or OAuth verification has been performed.
+On 2026-12-03 the Product Owner approved Better Auth as mandatory, Google as the only OAuth provider, OAuth before CV upload for rehearsal and target official MVP, and replacing anonymous analysis authorization with Better Auth JWT/JWKS. The six FastAPI operations require a FixKarier JWT and active authentication session; the anonymous analysis bearer is **SUPERSEDED** and must not remain as a fallback. H2.5 adds offline Better Auth configuration, a private live-session lookup, FastAPI JWT/JWKS verification, and fail-closed lifecycle callback foundations. Their runtime behavior must pass R2 gates. API version `0.3.0-rc.2` is Product Owner approved and awaits Khairul's review and joint contract freeze. PostgreSQL, Google OAuth, and cross-runtime runtime verification have not been performed.
 
 OAuth is an additional login gate outside the five-stage CV workflow. It does not change that workflow or authorize CV/AI processing. No email/password, other providers, roles, or unrelated account features are in scope.
 
@@ -30,7 +30,7 @@ Research against official documentation checked on 2026-12-03:
 | Better Auth documents CSRF/origin protections, trusted origins and HttpOnly/Secure production cookie behavior. | [Security](https://better-auth.com/docs/reference/security), [cookies](https://better-auth.com/docs/concepts/cookies) |
 | On 2026-12-03, npm listed `better-auth` 1.7.29 as `latest`; 1.8.0-beta.12 was still beta. This is observed package metadata, not a FixKarier version pin. | [npm versions](https://www.npmjs.com/package/better-auth?activeTab=versions) |
 
-These facts describe library capabilities, not FixKarier implementation. `1.7.29` was the observed stable version on the approval date, but is not selected; re-check and pin a compatible stable Better Auth release, supported Node version and Express version in R2. Runtime, generated schema, Google callback, exact JWT claims, active-session hooks, revocation and Python verification are `NOT RUN` and are R2 acceptance gates. Do not assume a default `sid` claim, a public revocation endpoint, or that JWT signature validation alone observes logout.
+These facts describe library capabilities, not FixKarier runtime evidence. H2.5 pins Better Auth `1.7.29` (matching the current frontend dependency), Node.js `22.x`, Express `5.1.0`, and Python PyJWT `2.x`; TypeScript compilation and offline configuration tests pass. This engineering pin does not represent additional Product Owner or Khairul approval. Generated schema, Google callback, exact JWT claims, active-session hooks, revocation and Python interoperability remain runtime acceptance gates. Do not assume a default `sid` claim, a public revocation endpoint, or that JWT signature validation alone observes logout.
 
 ## Component boundary
 
@@ -111,7 +111,7 @@ Candidate server-side configuration names are `BETTER_AUTH_URL`, `BETTER_AUTH_SE
 - Prove lifecycle hooks synchronously and idempotently purge associated in-memory sessions, fence in-flight work, and fail deletion/logout when cleanup cannot be confirmed.
 - Prove account deletion cleanup, minimal session metadata/provider-token retention, encryption for any retained OAuth tokens, no sensitive logs, and synthetic-only CV/AI rehearsal until external provider terms and consent are cleared.
 
-These are runtime acceptance gates, not unresolved product decisions. OAuth implementation, database runtime, JWT/JWKS runtime and security tests are `NOT RUN`; frontend owner approval and joint contract freeze are `PENDING`.
+These are runtime acceptance gates, not unresolved product decisions. Live Google OAuth, PostgreSQL auth migration, real JWT/JWKS interoperability, and complete security acceptance tests are `NOT RUN`; frontend owner approval and joint contract freeze are `PENDING`.
 
 ## Sources
 

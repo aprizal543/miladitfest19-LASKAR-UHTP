@@ -113,11 +113,11 @@ This infrastructure choice comes from the Project Owner's H2 recovery instructio
 | ID | Candidate detail | Status |
 |---|---|---|
 | P-013 | `VITE_API_BASE_URL` host-only origin; local FastAPI `http://localhost:8000`; frontend appends `/api/v1`. Auth routes use `/api/auth`. | `PROPOSED` |
-| P-014 | FastAPI private auth-service interface verifies active `(sub, sid)` on each protected request and synchronously purges/fences analysis sessions before logout/revocation/account deletion completes. Fail closed if verification/cleanup is unavailable. | `PROPOSED`; required R2 acceptance gate |
+| P-014 | FastAPI private auth-service interface verifies active `(sub, sid)` on each protected request and synchronously purges/fences analysis sessions before logout/revocation/account deletion completes. Fail closed if verification/cleanup is unavailable. | `OFFLINE_FOUNDATION_IMPLEMENTED`; live integration and session-store purge pending |
 | P-015 | ETag changes with effective expiry refresh while content revision is stable on GET; strong `If-Match` required for mutations; stale work cannot overwrite newer revisions. | `PRODUCT_OWNER_APPROVED`; runtime compatibility pending |
 | P-016 | Plus Jakarta Sans is primary font. | `PRODUCT_OWNER_APPROVED`; asset/loading `PENDING_VERIFICATION` |
-| P-019 | Pin stable Better Auth, Node.js, Express and JWT verifier versions; verify generated `auth` schema, Google callback/scopes, `sid` claim, signing, JWKS rotation, cookie/CSRF settings and Python interoperability. | `PENDING_VERIFICATION` |
-| P-020 | Verify Better Auth user/session lifecycle hooks, reliable live-session lookup, idempotent cross-runtime cleanup, fail-closed logout/account deletion, multi-device behavior and in-flight work fencing. | `PENDING_VERIFICATION` |
+| P-019 | Implementation pins Better Auth 1.7.29, Node.js 22, Express 5.1.0, and PyJWT 2.15.1; verify generated `auth` schema, Google callback/scopes, `sid` claim, signing, JWKS rotation, cookie/CSRF settings and Python interoperability. | `OFFLINE_PINNED`; live verification pending |
+| P-020 | Verify Better Auth user/session lifecycle hooks, reliable live-session lookup, idempotent cross-runtime cleanup, fail-closed logout/account deletion, multi-device behavior and in-flight work fencing. | `OFFLINE_FOUNDATION_IMPLEMENTED`; live verification pending |
 | P-021 | Exact deployment hostnames, HTTPS callback URLs, trusted origins and secret-manager configuration. | `PENDING_VERIFICATION` |
 | P-022 | Exact external AI data processing, retention terms and consent before real CV data. | `PENDING_VERIFICATION` |
 | P-023 | Model IDs/access/terms and eligible course catalog permissions/availability. | `PENDING_VERIFICATION` |

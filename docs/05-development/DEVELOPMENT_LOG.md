@@ -96,3 +96,13 @@
 - **Pengujian aktual:** 47 test Pytest lulus (delapan test DB metadata/config, tanpa koneksi PostgreSQL); Ruff check/format dan `uv lock --check` lulus; `alembic history --verbose` mengenali revisi awal. Dua peringatan deprecation dependency tetap muncul pada pytest.
 - **Status runtime:** belum ada connection string lokal atau bukti branch yang diverifikasi. Tidak ada koneksi, migration upgrade/downgrade, atau perubahan pada branch Neon mana pun; khususnya `production` tidak diakses. Pengujian PostgreSQL aktual masih pending.
 - **Tahap berikutnya:** H2.5 auth-service Better Auth/Google dan validasi JWT/JWKS dengan pengujian lokal; runtime PostgreSQL menunggu URL branch development/testing yang telah diverifikasi.
+
+## H2.5 — Fondasi Better Auth dan verifikasi sesi
+
+- Waktu: 5 Desember 2026, 13.56 WIB.
+- Pengembang: Aprizal (dibantu Codex).
+- Modul: `auth-service/`, `backend/app/auth/`, konfigurasi, dan dokumentasi arsitektur.
+- Perubahan: menambahkan konfigurasi Better Auth Google-only dengan PostgreSQL schema `auth`, JWT EdDSA berumur lima menit, JWKS, pemeriksaan sesi aktif pada setiap request, endpoint internal bertanda shared-secret, serta callback revokasi fail-closed. Migrasi auth mewajibkan target `development` atau `testing`; contoh environment tidak memuat credential.
+- Pengujian: backend `uv run pytest -q` lulus (58); Ruff check dan format, `uv lock --check`, serta render Alembic offline lulus. `npm.cmd run build` lulus; `npm.cmd test` lulus (14). GET `/health` FastAPI merespons 200. Belum ada koneksi PostgreSQL, Google OAuth, atau interoperabilitas JWT/JWKS live.
+- Kendala: credential pemilik dan branch Neon nonproduction belum diverifikasi.
+- Tahap berikutnya: sinkronkan `main` dengan perubahan terbaru Khairul, lalu verifikasi checkpoint remote.

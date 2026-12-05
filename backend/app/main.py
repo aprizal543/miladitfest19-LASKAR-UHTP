@@ -8,6 +8,9 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
 from app.api.health import router as health_router
+from app.auth.internal import router as internal_auth_router
+from app.auth.revocation import RevocationRegistry
+from app.auth.verification import AuthSettings, AuthVerifier
 from app.core.config import Settings
 from app.db.session import dispose_database
 
@@ -38,6 +41,35 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
     app.state.settings = settings
+    app.state.revocation_registry = RevocationRegistry()
+    app.state.internal_service_secret = (
+        settings.internal_service_secret.get_secret_value()
+        if settings.internal_service_secret
+        else None
+    )
+    auth_values = (
+        settings.better_auth_jwks_url,
+        settings.better_auth_jwt_issuer,
+        settings.better_auth_jwt_audience,
+        settings.auth_session_verify_url,
+        app.state.internal_service_secret,
+    )
+    if any(auth_values) and not all(auth_values):
+        raise ValueError("Authentication verification configuration is incomplete")
+    app.state.auth_verifier = (
+        AuthVerifier(
+            AuthSettings(
+                jwks_url=settings.better_auth_jwks_url,
+                issuer=settings.better_auth_jwt_issuer,
+                audience=settings.better_auth_jwt_audience,
+                session_verify_url=settings.auth_session_verify_url,
+                internal_secret=app.state.internal_service_secret,
+            ),
+            revocation_checker=app.state.revocation_registry.is_revoked,
+        )
+        if all(auth_values)
+        else None
+    )
 
     @app.middleware("http")
     async def request_context(request: Request, call_next):
@@ -65,6 +97,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_headers=["Authorization", "Content-Type", "If-Match"],
     )
     app.include_router(health_router)
+    app.include_router(internal_auth_router)
     return app
 
 

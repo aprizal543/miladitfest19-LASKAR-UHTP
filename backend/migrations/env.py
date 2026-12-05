@@ -17,7 +17,17 @@ target_metadata = Base.metadata
 
 
 def run_migrations_offline() -> None:
-    raise RuntimeError("Offline migration rendering is disabled; use the authorized testing target")
+    context.configure(
+        url="postgresql+psycopg://invalid.invalid/unused?sslmode=require",
+        target_metadata=target_metadata,
+        literal_binds=True,
+        include_schemas=True,
+        version_table_schema="career",
+        compare_type=True,
+    )
+    with context.begin_transaction():
+        context.execute("CREATE SCHEMA IF NOT EXISTS career")
+        context.run_migrations()
 
 
 def run_migrations_online() -> None:

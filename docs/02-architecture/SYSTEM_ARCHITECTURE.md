@@ -1,7 +1,7 @@
 # System Architecture
 
 **Version:** 0.3 (R1 auth amendment)<br>
-**Status:** Product Owner-approved architecture; not implemented; joint contract review pending<br>
+**Status:** Product Owner-approved architecture; H2.1-H2.5 local foundations partially implemented; joint contract review and live integration pending<br>
 **Owner:** Aprizal (Technical Lead / Backend / AI)<br>
 **Purpose:** Define runtime components, boundaries and deployment constraints.<br>
 **Requirements:** FR-CV-001…FR-SESSION-001; NFR-SEC-001…NFR-API-001.<br>
@@ -72,4 +72,4 @@ Use the exact stack in the [root AGENTS.md](../../AGENTS.md). Historical candida
 
 ## Known limitations
 
-This architecture is not deployed or security-reviewed. OAuth, database and JWT/JWKS runtime checks are `NOT RUN`; package compatibility, generated auth schema, active-session verifier and cleanup hooks must pass R2 gates. In-memory sessions constrain concurrency and availability. The course catalog has no verified permitted production records. External AI provider terms, deployment origins, mobile and accessibility need verification. Immediate JWT rejection depends on the required live-session check working and must be demonstrated before release.
+This architecture is not deployed or fully security-reviewed. Google OAuth, PostgreSQL and JWT/JWKS runtime checks are `NOT RUN`; generated auth schema, active-session verifier and cleanup hooks must pass R2 gates. In-memory sessions constrain concurrency and availability. The course catalog has no verified permitted production records. External AI provider terms, deployment origins, mobile and accessibility need verification. Immediate JWT rejection depends on the required live-session check working and must be demonstrated before release.

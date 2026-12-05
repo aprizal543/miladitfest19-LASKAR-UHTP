@@ -13,6 +13,19 @@ class Settings(BaseSettings):
         default=None, validation_alias="DATABASE_URL_DIRECT"
     )
     test_database_url: SecretStr | None = Field(default=None, validation_alias="TEST_DATABASE_URL")
+    better_auth_jwks_url: str | None = Field(default=None, validation_alias="BETTER_AUTH_JWKS_URL")
+    better_auth_jwt_issuer: str | None = Field(
+        default=None, validation_alias="BETTER_AUTH_JWT_ISSUER"
+    )
+    better_auth_jwt_audience: str | None = Field(
+        default=None, validation_alias="BETTER_AUTH_JWT_AUDIENCE"
+    )
+    auth_session_verify_url: str | None = Field(
+        default=None, validation_alias="AUTH_SESSION_VERIFY_URL"
+    )
+    internal_service_secret: SecretStr | None = Field(
+        default=None, validation_alias="INTERNAL_SERVICE_SECRET"
+    )
 
     @field_validator("frontend_origin")
     @classmethod

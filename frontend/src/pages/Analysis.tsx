@@ -183,7 +183,8 @@ export function Analysis() {
           state={session.state}
           analysis={session.analysis}
           profile={session.cv_profile}
-          targetTitle={analysis.targetTitle}
+          target={analysis.target}
+          cvFileName={analysis.cvFileName}
           onSelectStage={selectPanel}
         />
       )

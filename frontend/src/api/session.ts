@@ -32,7 +32,9 @@ type SessionSnapshot = {
 
 export type AnalysisSession = {
   session: SessionView | null
-  targetTitle: string | null
+  // Nama file dan isian target hanya disimpan di memori tab ini (tidak ada di API), hilang saat reload.
+  target: AnalysisRequest | null
+  cvFileName: string | null
   isPending: boolean
   error: Error | null
   refetch: () => Promise<unknown>
@@ -70,7 +72,8 @@ function useFixtureAnalysisSession(): AnalysisSession {
   const [session, setSession] = useState<SessionView | null>(
     createInitialFixtureSession
   )
-  const [targetTitle, setTargetTitle] = useState<string | null>(null)
+  const [target, setTarget] = useState<AnalysisRequest | null>(null)
+  const [cvFileName, setCvFileName] = useState<string | null>(null)
   const timerRef = useRef<number | null>(null)
 
   const clearTimer = useCallback(() => {
@@ -87,7 +90,8 @@ function useFixtureAnalysisSession(): AnalysisSession {
       if (id === null) {
         clearTimer()
         setSession(null)
-        setTargetTitle(null)
+        setTarget(null)
+        setCvFileName(null)
       }
     },
     [clearTimer]
@@ -102,14 +106,16 @@ function useFixtureAnalysisSession(): AnalysisSession {
 
   return {
     session,
-    targetTitle,
+    target,
+    cvFileName,
     isPending: stepMutation.isPending,
     error: null,
     refetch: async () => undefined,
     setSessionId,
-    uploadCv: () =>
+    uploadCv: (file) =>
       stepMutation.mutateAsync(() => {
         clearTimer()
+        setCvFileName(file.name)
         setSession(syntheticSession("awaiting_cv_confirmation"))
       }),
     confirmCv: () =>
@@ -119,7 +125,7 @@ function useFixtureAnalysisSession(): AnalysisSession {
     startAnalysis: (body) =>
       stepMutation.mutateAsync(() => {
         clearTimer()
-        setTargetTitle(body.target_title)
+        setTarget(body)
         setSession(syntheticSession("analysis_processing"))
         timerRef.current = window.setTimeout(() => {
           timerRef.current = null
@@ -130,12 +136,7 @@ function useFixtureAnalysisSession(): AnalysisSession {
       stepMutation.mutateAsync(() => {
         setSession(syntheticSession("recommendations_ready"))
       }),
-    deleteSession: () =>
-      stepMutation.mutateAsync(() => {
-        clearTimer()
-        setSession(null)
-        setTargetTitle(null)
-      }),
+    deleteSession: () => stepMutation.mutateAsync(() => setSessionId(null)),
   }
 }
 
@@ -144,14 +145,16 @@ function useLiveAnalysisSession(enabled: boolean): AnalysisSession {
   const [sessionId, setSessionIdState] = useState<string | null>(() =>
     sessionStorage.getItem(SESSION_KEY)
   )
-  const [targetTitle, setTargetTitle] = useState<string | null>(null)
+  const [target, setTarget] = useState<AnalysisRequest | null>(null)
+  const [cvFileName, setCvFileName] = useState<string | null>(null)
 
   const setSessionId = useCallback((id: string | null) => {
     if (id) {
       sessionStorage.setItem(SESSION_KEY, id)
     } else {
       sessionStorage.removeItem(SESSION_KEY)
-      setTargetTitle(null)
+      setTarget(null)
+      setCvFileName(null)
     }
     setSessionIdState(id)
   }, [])
@@ -230,7 +233,8 @@ function useLiveAnalysisSession(enabled: boolean): AnalysisSession {
 
   return {
     session: sessionId ? (query.data?.view ?? null) : null,
-    targetTitle,
+    target,
+    cvFileName,
     isPending: query.isLoading || actionMutation.isPending,
     error: query.error,
     refetch: query.refetch,
@@ -268,13 +272,14 @@ function useLiveAnalysisSession(enabled: boolean): AnalysisSession {
           method: "PUT",
           body: formData,
         })
+        setCvFileName(file.name)
       }),
     confirmCv: (body) =>
       actionMutation.mutateAsync(() => mutateJson("PUT", "cv", body)),
     startAnalysis: (body) =>
       actionMutation.mutateAsync(async () => {
         await mutateJson("POST", "analysis", body)
-        setTargetTitle(body.target_title)
+        setTarget(body)
       }),
     requestRecommendations: (body) =>
       actionMutation.mutateAsync(() =>
@@ -295,7 +300,6 @@ function useLiveAnalysisSession(enabled: boolean): AnalysisSession {
         }
         setSessionId(null)
         queryClient.removeQueries({ queryKey: ["session", id] })
-        setTargetTitle(null)
       }),
   }
 }

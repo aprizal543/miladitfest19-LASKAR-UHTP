@@ -1,9 +1,22 @@
-import { ArrowRight, FileText, Target } from "lucide-react"
+import { ArrowRight, Eye, FileText, Target } from "lucide-react"
 
-import type { CvProfile, Importance, Requirement } from "@/api/client"
+import type {
+  AnalysisRequest,
+  CvProfile,
+  Importance,
+  Requirement,
+} from "@/api/client"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
 import { Separator } from "@/components/ui/separator"
 import { EVIDENCE_STATUS, IMPORTANCE_LABEL } from "@/lib/labels"
 
@@ -12,14 +25,16 @@ const MAX_VISIBLE_SKILLS = 3
 
 type OverviewCardsProps = {
   profile: CvProfile | undefined
-  targetTitle: string | null
+  target: AnalysisRequest | null
+  cvFileName: string | null
   requirements: Requirement[]
   onSelectStage: (stage: 2 | 3 | 5) => void
 }
 
 export function OverviewCards({
   profile,
-  targetTitle,
+  target,
+  cvFileName,
   requirements,
   onSelectStage,
 }: OverviewCardsProps) {
@@ -51,7 +66,8 @@ export function OverviewCards({
     profile?.facts.filter((fact) => fact.category === "skill") ?? []
   const visibleSkills = skillFacts.slice(0, MAX_VISIBLE_SKILLS)
   const extraSkillCount = Math.max(0, skillFacts.length - MAX_VISIBLE_SKILLS)
-  const displayTargetTitle = targetTitle?.trim() || "Posisi yang dilamar"
+  const displayTargetTitle =
+    target?.target_title.trim() || "Posisi yang dilamar"
 
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -78,15 +94,43 @@ export function OverviewCards({
 
           <div className="space-y-3">
             <Separator />
-            <Button
-              type="button"
-              variant="ghost"
-              className="rounded-xl px-3"
-              onClick={() => onSelectStage(3)}
-            >
-              Ubah target
-              <ArrowRight className="size-4" aria-hidden="true" />
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              {target?.job_description && (
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      className="rounded-xl px-3"
+                    >
+                      <Eye className="size-4" aria-hidden="true" />
+                      Lihat persyaratan lowongan
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="flex max-h-[90vh] flex-col overflow-hidden sm:max-w-2xl">
+                    <DialogHeader className="shrink-0">
+                      <DialogTitle>Persyaratan lowongan</DialogTitle>
+                      <DialogDescription>
+                        {displayTargetTitle}, sesuai yang kamu tempel di
+                        tahap Tentukan Target Karier.
+                      </DialogDescription>
+                    </DialogHeader>
+                    <p className="min-h-0 flex-1 overflow-y-auto rounded-xl border border-border bg-cream/40 p-4 text-sm leading-relaxed break-words whitespace-pre-wrap text-foreground">
+                      {target.job_description}
+                    </p>
+                  </DialogContent>
+                </Dialog>
+              )}
+              <Button
+                type="button"
+                variant="ghost"
+                className="rounded-xl px-3"
+                onClick={() => onSelectStage(3)}
+              >
+                Ubah target
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Button>
+            </div>
           </div>
         </CardContent>
       </Card>
@@ -112,6 +156,14 @@ export function OverviewCards({
                     </Badge>
                   )}
                 </div>
+                {cvFileName && (
+                  <p
+                    className="truncate text-sm font-medium text-foreground"
+                    title={cvFileName}
+                  >
+                    {cvFileName}
+                  </p>
+                )}
                 {educationFact && (
                   <p className="text-sm text-muted-foreground">
                     {educationFact.text}

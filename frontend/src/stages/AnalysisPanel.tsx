@@ -1,6 +1,11 @@
 import { ArrowRight, FileSearch, LoaderCircle } from "lucide-react"
 
-import type { AnalysisResult, CvProfile, SessionState } from "@/api/client"
+import type {
+  AnalysisRequest,
+  AnalysisResult,
+  CvProfile,
+  SessionState,
+} from "@/api/client"
 import { SectionCard } from "@/components/app/SectionCard"
 import { Button } from "@/components/ui/button"
 import {
@@ -20,7 +25,8 @@ export type AnalysisPanelProps = {
   state: SessionState
   analysis: AnalysisResult | undefined
   profile: CvProfile | undefined
-  targetTitle: string | null
+  target: AnalysisRequest | null
+  cvFileName: string | null
   onSelectStage: (stage: 2 | 3 | 5) => void
 }
 
@@ -28,7 +34,8 @@ export function AnalysisPanel({
   state,
   analysis,
   profile,
-  targetTitle,
+  target,
+  cvFileName,
   onSelectStage,
 }: AnalysisPanelProps) {
   if (state === "analysis_processing" || !analysis) {
@@ -83,7 +90,8 @@ export function AnalysisPanel({
     <div className="flex flex-col gap-6">
       <OverviewCards
         profile={profile}
-        targetTitle={targetTitle}
+        target={target}
+        cvFileName={cvFileName}
         requirements={analysis.requirements}
         onSelectStage={onSelectStage}
       />

@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     internal_service_secret: SecretStr | None = Field(
         default=None, validation_alias="INTERNAL_SERVICE_SECRET"
     )
+    # Mode uji lokal: Gemini live hanya untuk fixture sintetis (lihat app/ai/synthetic.py).
+    local_synthetic_ai: bool = False
 
     @field_validator("frontend_origin")
     @classmethod

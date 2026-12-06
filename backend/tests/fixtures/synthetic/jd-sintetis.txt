@@ -1,0 +1,4 @@
+Wajib menguasai Python untuk analisis data.
+Wajib menguasai SQL.
+Pengalaman dengan Excel atau Google Sheets diutamakan.
+Sertifikasi cloud tidak diwajibkan.

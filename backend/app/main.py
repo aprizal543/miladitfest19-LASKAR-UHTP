@@ -1,4 +1,6 @@
 import asyncio
+import logging
+import re
 from contextlib import asynccontextmanager, suppress
 from uuid import uuid4
 
@@ -9,6 +11,8 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException
 
 from app.ai.capacity import InferenceCapacity
+from app.ai.gemini import GeminiAdapter
+from app.ai.synthetic import SyntheticOnlyAdapter, synthetic_allowlist
 from app.api.analysis import router as analysis_router
 from app.api.cv import router as cv_router
 from app.api.health import router as health_router
@@ -78,6 +82,22 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.rate_limiter = InMemoryRateLimiter()
     app.state.ai_processing_policy_verified = False
     app.state.ai_adapter = None
+    if settings.local_synthetic_ai:
+        if settings.database_target != "development" or not re.fullmatch(
+            r"http://(localhost|127\.0\.0\.1):\d+", settings.frontend_origin
+        ):
+            raise RuntimeError(
+                "FIXKARIER_LOCAL_SYNTHETIC_AI hanya boleh dengan DATABASE_TARGET=development "
+                "dan FIXKARIER_FRONTEND_ORIGIN http://localhost:<port> atau "
+                "http://127.0.0.1:<port>"
+            )
+        app.state.ai_processing_policy_verified = True
+        app.state.ai_adapter = SyntheticOnlyAdapter(
+            GeminiAdapter(allow_live=True), synthetic_allowlist()
+        )
+        logging.getLogger(__name__).warning(
+            "Mode AI sintetis lokal aktif: hanya fixture sintetis yang diteruskan ke Gemini."
+        )
     app.state.ai_capacity = InferenceCapacity(max_inflight=2)
     app.state.analysis_tasks = set()
     app.state.catalog_loader = None

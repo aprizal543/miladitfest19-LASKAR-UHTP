@@ -82,7 +82,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.rate_limiter = InMemoryRateLimiter()
     app.state.ai_processing_policy_verified = False
     app.state.ai_adapter = None
-    if settings.local_synthetic_ai:
+    if settings.ai_live:
+        app.state.ai_processing_policy_verified = True
+        app.state.ai_adapter = GeminiAdapter(allow_live=True)
+        logging.getLogger(__name__).warning(
+            "AI live aktif: semua CV dan lowongan yang diunggah diteruskan ke Gemini."
+        )
+    elif settings.local_synthetic_ai:
         if settings.database_target != "development" or not re.fullmatch(
             r"http://(localhost|127\.0\.0\.1):\d+", settings.frontend_origin
         ):

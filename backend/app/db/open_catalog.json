@@ -1,0 +1,690 @@
+{
+  "providers": [
+    {
+      "name": "Saylor University",
+      "official_url": "https://www.saylor.org/",
+      "terms_url": "https://www.saylor.org/LicensingInformation",
+      "permission_basis": "Konten authored Saylor berlisensi CC BY 3.0 (footer halaman kursus); hanya metadata minimal dan tautan resmi yang dipakai, materi pihak ketiga tidak disalin."
+    },
+    {
+      "name": "OpenLearn",
+      "official_url": "https://www.open.edu/openlearn/",
+      "terms_url": "https://about.open.ac.uk/strategy-and-policies/policies-and-statements/copyright-openlearn",
+      "permission_basis": "Materi OpenLearn (The Open University) dirilis dengan CC BY-NC-SA 4.0; dipakai nonkomersial dengan atribusi lewat nama penyedia dan tautan resmi, materi pihak ketiga tidak disalin."
+    },
+    {
+      "name": "MIT OpenCourseWare",
+      "official_url": "https://ocw.mit.edu/",
+      "terms_url": "https://ocw.mit.edu/terms/",
+      "permission_basis": "Konten MIT OpenCourseWare berlisensi CC BY-NC-SA 4.0; dipakai nonkomersial dengan atribusi lewat nama penyedia dan tautan resmi."
+    }
+  ],
+  "courses": [
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "BUS210",
+      "title": "BUS210: Business Communication",
+      "official_url": "https://learn.saylor.org/course/bus210",
+      "language": "en",
+      "duration_minutes": 1980,
+      "difficulty": null,
+      "skills": [
+        "Business Communication"
+      ],
+      "skill_evidence": "Effective communication takes preparation, practice, and persistence.",
+      "source_url": "https://learn.saylor.org/course/bus210"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "BUS103",
+      "title": "BUS103: Introduction to Financial Accounting",
+      "official_url": "https://learn.saylor.org/course/bus103",
+      "language": "en",
+      "duration_minutes": 3780,
+      "difficulty": null,
+      "skills": [
+        "Accounting"
+      ],
+      "skill_evidence": "You will learn how to compile and analyze these financial statements from the accounting data you have created.",
+      "source_url": "https://learn.saylor.org/course/bus103"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "BUS402",
+      "title": "BUS402: Project Management",
+      "official_url": "https://learn.saylor.org/course/bus402",
+      "language": "en",
+      "duration_minutes": 3120,
+      "difficulty": null,
+      "skills": [
+        "Project Management"
+      ],
+      "skill_evidence": "introduces foundational concepts, tools, and techniques",
+      "source_url": "https://learn.saylor.org/course/bus402"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "BUS203",
+      "title": "Principles of Marketing",
+      "official_url": "https://learn.saylor.org/course/bus203",
+      "language": "en",
+      "duration_minutes": 1800,
+      "difficulty": null,
+      "skills": [
+        "Marketing"
+      ],
+      "skill_evidence": "the marketing process and the range of decisions an organization makes to sell its products and services",
+      "source_url": "https://learn.saylor.org/course/bus203"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "BUS601",
+      "title": "Financial Management",
+      "official_url": "https://learn.saylor.org/course/bus601",
+      "language": "en",
+      "duration_minutes": 3300,
+      "difficulty": null,
+      "skills": [
+        "Financial Management"
+      ],
+      "skill_evidence": "financial decision-making in both personal and business contexts",
+      "source_url": "https://learn.saylor.org/course/bus601"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "BUS301",
+      "title": "BUS301: Human Resource Management",
+      "official_url": "https://learn.saylor.org/course/bus301",
+      "language": "en",
+      "duration_minutes": 1440,
+      "difficulty": null,
+      "skills": [
+        "Human Resource Management"
+      ],
+      "skill_evidence": "define Human Resource Management;",
+      "source_url": "https://learn.saylor.org/course/bus301"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "BUS107",
+      "title": "BUS107: Customer Service",
+      "official_url": "https://learn.saylor.org/course/bus107",
+      "language": "en",
+      "duration_minutes": 1560,
+      "difficulty": null,
+      "skills": [
+        "Customer Service"
+      ],
+      "skill_evidence": "teach you about the customer service work environment, methods for successful customer relations, and career advancement tactics",
+      "source_url": "https://learn.saylor.org/course/bus107"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "BUS204",
+      "title": "BUS204: Business Statistics",
+      "official_url": "https://learn.saylor.org/course/bus204",
+      "language": "en",
+      "duration_minutes": 2400,
+      "difficulty": null,
+      "skills": [
+        "Statistics"
+      ],
+      "skill_evidence": "This course will introduce you to business statistics: the application of statistics in the workplace.",
+      "source_url": "https://learn.saylor.org/course/bus204"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "BUS305",
+      "title": "BUS305: Foundations of Entrepreneurship",
+      "official_url": "https://learn.saylor.org/course/bus305",
+      "language": "en",
+      "duration_minutes": 2340,
+      "difficulty": null,
+      "skills": [
+        "Entrepreneurship"
+      ],
+      "skill_evidence": "teaching you how to write a business plan, launch a new venture, identify market opportunities",
+      "source_url": "https://learn.saylor.org/course/bus305"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "BUS401",
+      "title": "BUS401: Strategic Leadership Management",
+      "official_url": "https://learn.saylor.org/course/bus401",
+      "language": "en",
+      "duration_minutes": 4260,
+      "difficulty": null,
+      "skills": [
+        "Leadership"
+      ],
+      "skill_evidence": "All managers are leaders. All leaders are managers.",
+      "source_url": "https://learn.saylor.org/course/bus401"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "BUS606",
+      "title": "BUS606: Operations and Supply Chain Management",
+      "official_url": "https://learn.saylor.org/course/bus606",
+      "language": "en",
+      "duration_minutes": 5760,
+      "difficulty": null,
+      "skills": [
+        "Supply Chain Management"
+      ],
+      "skill_evidence": "Operations and supply chain management (OSCM) studies how a firm produces goods and services efficiently.",
+      "source_url": "https://learn.saylor.org/course/bus606"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "BUS632",
+      "title": "BUS632: Digital Marketing and Advertising",
+      "official_url": "https://learn.saylor.org/course/bus632",
+      "language": "en",
+      "duration_minutes": 1920,
+      "difficulty": null,
+      "skills": [
+        "Digital Marketing",
+        "Marketing"
+      ],
+      "skill_evidence": "This digital marketing and advertising course will cover the essential concepts and skills you need | This digital marketing and advertising course will cover the essential concepts and skills you need",
+      "source_url": "https://learn.saylor.org/course/bus632"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "BUS250",
+      "title": "BUS250: Introduction to Business Intelligence and Analytics",
+      "official_url": "https://learn.saylor.org/course/bus250",
+      "language": "en",
+      "duration_minutes": 2760,
+      "difficulty": null,
+      "skills": [
+        "Data Analysis"
+      ],
+      "skill_evidence": "how information systems that store, collect, and manage data can be paired with analytic techniques",
+      "source_url": "https://learn.saylor.org/course/bus250"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "PRDV217",
+      "title": "PRDV217: Introduction to Sales",
+      "official_url": "https://learn.saylor.org/course/prdv217",
+      "language": "en",
+      "duration_minutes": 1320,
+      "difficulty": null,
+      "skills": [
+        "Sales"
+      ],
+      "skill_evidence": "examines communication practices in the professional sales occupation",
+      "source_url": "https://learn.saylor.org/course/prdv217"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "PRDV251",
+      "title": "PRDV251: Introduction to HTML and CSS",
+      "official_url": "https://learn.saylor.org/course/prdv251",
+      "language": "en",
+      "duration_minutes": 900,
+      "difficulty": null,
+      "skills": [
+        "HTML",
+        "CSS"
+      ],
+      "skill_evidence": "Introduction to HTML and CSS | covers HTML and CSS as foundational web languages",
+      "source_url": "https://learn.saylor.org/course/prdv251"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "PRDV003",
+      "title": "PRDV003: Word Processing",
+      "official_url": "https://learn.saylor.org/course/prdv003",
+      "language": "en",
+      "duration_minutes": 300,
+      "difficulty": null,
+      "skills": [
+        "Microsoft Word"
+      ],
+      "skill_evidence": "This course will teach you how to create documents using Microsoft Word and Google Docs.",
+      "source_url": "https://learn.saylor.org/course/prdv003"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "PRDV008",
+      "title": "PRDV008: Preparing and Delivering Presentations",
+      "official_url": "https://learn.saylor.org/course/prdv008",
+      "language": "en",
+      "duration_minutes": 1380,
+      "difficulty": null,
+      "skills": [
+        "Public Speaking"
+      ],
+      "skill_evidence": "you will practice your skills to become a more proficient and confident presenter",
+      "source_url": "https://learn.saylor.org/course/prdv008"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "PRDV304",
+      "title": "PRDV304: Introduction to Supply Chain Management",
+      "official_url": "https://learn.saylor.org/course/prdv304",
+      "language": "en",
+      "duration_minutes": 240,
+      "difficulty": null,
+      "skills": [
+        "Supply Chain Management"
+      ],
+      "skill_evidence": "In this course, we will explore the steps organizations use to select suppliers for raw materials",
+      "source_url": "https://learn.saylor.org/course/prdv304"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "PRDV002",
+      "title": "PRDV002: Professional Writing",
+      "official_url": "https://learn.saylor.org/course/prdv002",
+      "language": "en",
+      "duration_minutes": 720,
+      "difficulty": null,
+      "skills": [
+        "Business Writing"
+      ],
+      "skill_evidence": "This short course provides adult learners with the skills they need to write effectively",
+      "source_url": "https://learn.saylor.org/course/prdv002"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "MA121",
+      "title": "MA121: Introduction to Statistics",
+      "official_url": "https://learn.saylor.org/course/ma121",
+      "language": "en",
+      "duration_minutes": 900,
+      "difficulty": null,
+      "skills": [
+        "Statistics"
+      ],
+      "skill_evidence": "The purpose of this course is to introduce you to the subject of statistics as a science of data.",
+      "source_url": "https://learn.saylor.org/course/ma121"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "ESL005",
+      "title": "ESL005: Business-Proficient English as a Second Language",
+      "official_url": "https://learn.saylor.org/course/esl005",
+      "language": "en",
+      "duration_minutes": 480,
+      "difficulty": null,
+      "skills": [
+        "English",
+        "Business Writing"
+      ],
+      "skill_evidence": "Doing business in English has its own set of guidelines and challenges. | By the end of ESL005, you'll be able to recognize different business writing styles and know when to use them.",
+      "source_url": "https://learn.saylor.org/course/esl005"
+    },
+    {
+      "provider": "Saylor University",
+      "provider_course_key": "ESL002",
+      "title": "ESL002: Intermediate English as a Second Language",
+      "official_url": "https://learn.saylor.org/course/esl002",
+      "language": "en",
+      "duration_minutes": 900,
+      "difficulty": "intermediate",
+      "skills": [
+        "English"
+      ],
+      "skill_evidence": "use different tenses to describe past experiences",
+      "source_url": "https://learn.saylor.org/course/esl002"
+    },
+    {
+      "provider": "OpenLearn",
+      "provider_course_key": "business-communication-writing-swot-analysis",
+      "title": "Business communication: writing a SWOT analysis",
+      "official_url": "https://www.open.edu/openlearn/money-business/business-communication-writing-swot-analysis/content-section-0?active-tab=description-tab",
+      "language": "en",
+      "duration_minutes": 480,
+      "difficulty": "beginner",
+      "skills": [
+        "Business Writing",
+        "Business Communication"
+      ],
+      "skill_evidence": "teaches business writing skills through the process of producing a SWOT analysis | Use appropriate language and structure to write a SWOT analysis report for a business context.",
+      "source_url": "https://www.open.edu/openlearn/money-business/business-communication-writing-swot-analysis/content-section-0?active-tab=description-tab"
+    },
+    {
+      "provider": "OpenLearn",
+      "provider_course_key": "leadership-and-followership",
+      "title": "Leadership and followership",
+      "official_url": "https://www.open.edu/openlearn/education-development/learning/leadership-and-followership/content-section-overview?active-tab=description-tab",
+      "language": "en",
+      "duration_minutes": 1440,
+      "difficulty": "beginner",
+      "skills": [
+        "Leadership"
+      ],
+      "skill_evidence": "describe a variety of leadership styles and approaches and analyse how they fit with personal preferences",
+      "source_url": "https://www.open.edu/openlearn/education-development/learning/leadership-and-followership/content-section-overview?active-tab=description-tab"
+    },
+    {
+      "provider": "OpenLearn",
+      "provider_course_key": "effective-communication-the-workplace",
+      "title": "Effective communication in the workplace",
+      "official_url": "https://www.open.edu/openlearn/money-business/effective-communication-the-workplace/content-section-overview?active-tab=description-tab",
+      "language": "en",
+      "duration_minutes": 1440,
+      "difficulty": "beginner",
+      "skills": [
+        "Business Communication"
+      ],
+      "skill_evidence": "describe different types of communication and how they are used in the workplace",
+      "source_url": "https://www.open.edu/openlearn/money-business/effective-communication-the-workplace/content-section-overview?active-tab=description-tab"
+    },
+    {
+      "provider": "OpenLearn",
+      "provider_course_key": "marketing-communications-the-digital-age",
+      "title": "Marketing communications in the digital age",
+      "official_url": "https://www.open.edu/openlearn/money-business/marketing/marketing-communications-the-digital-age/content-section-0?active-tab=description-tab",
+      "language": "en",
+      "duration_minutes": 720,
+      "difficulty": "intermediate",
+      "skills": [
+        "Marketing",
+        "Digital Marketing"
+      ],
+      "skill_evidence": "recognise various models of marketing communication | identify different digital marketing communication tools and understand media selection",
+      "source_url": "https://www.open.edu/openlearn/money-business/marketing/marketing-communications-the-digital-age/content-section-0?active-tab=description-tab"
+    },
+    {
+      "provider": "OpenLearn",
+      "provider_course_key": "entrepreneurship-ideas-reality",
+      "title": "Entrepreneurship - from ideas to reality",
+      "official_url": "https://www.open.edu/openlearn/money-business/entrepreneurship-ideas-reality/content-section-overview?active-tab=description-tab",
+      "language": "en",
+      "duration_minutes": 1440,
+      "difficulty": "intermediate",
+      "skills": [
+        "Entrepreneurship"
+      ],
+      "skill_evidence": "evaluate, develop and refine a business idea and create a business model",
+      "source_url": "https://www.open.edu/openlearn/money-business/entrepreneurship-ideas-reality/content-section-overview?active-tab=description-tab"
+    },
+    {
+      "provider": "OpenLearn",
+      "provider_course_key": "introduction-bookkeeping-and-accounting",
+      "title": "Introduction to bookkeeping and accounting",
+      "official_url": "https://www.open.edu/openlearn/money-business/introduction-bookkeeping-and-accounting/content-section-0?active-tab=description-tab",
+      "language": "en",
+      "duration_minutes": 480,
+      "difficulty": "beginner",
+      "skills": [
+        "Accounting"
+      ],
+      "skill_evidence": "record transactions in the appropriate ledger accounts using the double-entry bookkeeping system",
+      "source_url": "https://www.open.edu/openlearn/money-business/introduction-bookkeeping-and-accounting/content-section-0?active-tab=description-tab"
+    },
+    {
+      "provider": "OpenLearn",
+      "provider_course_key": "data-analysis-visualisations-excel",
+      "title": "Data analysis: visualisations in Excel",
+      "official_url": "https://www.open.edu/openlearn/science-maths-technology/data-analysis-visualisations-excel/content-section-0?active-tab=description-tab",
+      "language": "en",
+      "duration_minutes": 360,
+      "difficulty": "beginner",
+      "skills": [
+        "Microsoft Excel",
+        "Data Analysis"
+      ],
+      "skill_evidence": "explore the functionalities of Excel that are used for problem solving in a business context | use graphical techniques (histograms and scatter diagrams) to provide a visual summary of available data",
+      "source_url": "https://www.open.edu/openlearn/science-maths-technology/data-analysis-visualisations-excel/content-section-0?active-tab=description-tab"
+    },
+    {
+      "provider": "OpenLearn",
+      "provider_course_key": "introduction-cyber-security-stay-safe-online",
+      "title": "Introduction to cyber security: stay safe online",
+      "official_url": "https://www.open.edu/openlearn/digital-computing/introduction-cyber-security-stay-safe-online/content-section-overview?active-tab=description-tab",
+      "language": "en",
+      "duration_minutes": 1440,
+      "difficulty": "beginner",
+      "skills": [
+        "Cybersecurity"
+      ],
+      "skill_evidence": "recognise threats to your online safety",
+      "source_url": "https://www.open.edu/openlearn/digital-computing/introduction-cyber-security-stay-safe-online/content-section-overview?active-tab=description-tab"
+    },
+    {
+      "provider": "OpenLearn",
+      "provider_course_key": "data-analysis-hypothesis-testing",
+      "title": "Data analysis: hypothesis testing",
+      "official_url": "https://www.open.edu/openlearn/science-maths-technology/data-analysis-hypothesis-testing/content-section-0?active-tab=description-tab",
+      "language": "en",
+      "duration_minutes": 540,
+      "difficulty": "beginner",
+      "skills": [
+        "Statistics",
+        "Data Analysis"
+      ],
+      "skill_evidence": "understand the principle of hypothesis testing | understand hypothesis testing of means and proportions",
+      "source_url": "https://www.open.edu/openlearn/science-maths-technology/data-analysis-hypothesis-testing/content-section-0?active-tab=description-tab"
+    },
+    {
+      "provider": "OpenLearn",
+      "provider_course_key": "project-management-the-start-the-project-journey",
+      "title": "Project management: the start of the project journey",
+      "official_url": "https://www.open.edu/openlearn/money-business/leadership-management/project-management-the-start-the-project-journey/content-section-0",
+      "language": "en",
+      "duration_minutes": 2100,
+      "difficulty": "advanced",
+      "skills": [
+        "Project Management"
+      ],
+      "skill_evidence": "list the main activities and tasks of a project manager",
+      "source_url": "https://www.open.edu/openlearn/money-business/leadership-management/project-management-the-start-the-project-journey/content-section-0"
+    },
+    {
+      "provider": "OpenLearn",
+      "provider_course_key": "human-resource-management-and-edi",
+      "title": "Human Resource Management and EDI",
+      "official_url": "https://www.open.edu/openlearn/money-business/human-resource-management-and-edi/content-section-0?active-tab=description-tab",
+      "language": "en",
+      "duration_minutes": 120,
+      "difficulty": "advanced",
+      "skills": [
+        "Human Resource Management"
+      ],
+      "skill_evidence": "understand key HR policies and training in relation to EDI",
+      "source_url": "https://www.open.edu/openlearn/money-business/human-resource-management-and-edi/content-section-0?active-tab=description-tab"
+    },
+    {
+      "provider": "OpenLearn",
+      "provider_course_key": "everyday-english-1",
+      "title": "Everyday English 1",
+      "official_url": "https://www.open.edu/openlearn/languages/everyday-english-1/content-section-overview?active-tab=description-tab",
+      "language": "en",
+      "duration_minutes": 2880,
+      "difficulty": "beginner",
+      "skills": [
+        "English"
+      ],
+      "skill_evidence": "utilise accurate spelling, punctuation and grammar to communicate clearly in writing",
+      "source_url": "https://www.open.edu/openlearn/languages/everyday-english-1/content-section-overview?active-tab=description-tab"
+    },
+    {
+      "provider": "OpenLearn",
+      "provider_course_key": "fundamentals-cost-accounting-and-environmental-management-accounting",
+      "title": "Fundamentals of cost accounting and environmental management accounting",
+      "official_url": "https://www.open.edu/openlearn/money-business/fundamentals-cost-accounting-and-environmental-management-accounting/content-section-0?active-tab=description-tab",
+      "language": "en",
+      "duration_minutes": 480,
+      "difficulty": "intermediate",
+      "skills": [
+        "Accounting"
+      ],
+      "skill_evidence": "describe how fixed, variable, stepped fixed and semi-variable costs behave and interpret cost-behaviour graphs",
+      "source_url": "https://www.open.edu/openlearn/money-business/fundamentals-cost-accounting-and-environmental-management-accounting/content-section-0?active-tab=description-tab"
+    },
+    {
+      "provider": "OpenLearn",
+      "provider_course_key": "talk-the-talk",
+      "title": "Talk the talk",
+      "official_url": "https://www.open.edu/openlearn/education-development/talk-the-talk",
+      "language": "en",
+      "duration_minutes": 720,
+      "difficulty": "beginner",
+      "skills": [
+        "Public Speaking"
+      ],
+      "skill_evidence": "understand the key elements of a good presentation",
+      "source_url": "https://www.open.edu/openlearn/education-development/talk-the-talk"
+    },
+    {
+      "provider": "OpenLearn",
+      "provider_course_key": "supply-chain-sustainability",
+      "title": "Supply chain sustainability",
+      "official_url": "https://www.open.edu/openlearn/money-business/leadership-management/supply-chain-sustainability/content-section-0",
+      "language": "en",
+      "duration_minutes": 480,
+      "difficulty": "beginner",
+      "skills": [
+        "Supply Chain Management"
+      ],
+      "skill_evidence": "understand what is meant by sustainability in the context of the supply chain",
+      "source_url": "https://www.open.edu/openlearn/money-business/leadership-management/supply-chain-sustainability/content-section-0"
+    },
+    {
+      "provider": "OpenLearn",
+      "provider_course_key": "understanding-your-customers",
+      "title": "Understanding your customers",
+      "official_url": "https://www.open.edu/openlearn/money-business/understanding-your-customers/content-section-0",
+      "language": "en",
+      "duration_minutes": 480,
+      "difficulty": "intermediate",
+      "skills": [
+        "Marketing"
+      ],
+      "skill_evidence": "understand some essential concepts of consumer and business buying behaviour",
+      "source_url": "https://www.open.edu/openlearn/money-business/understanding-your-customers/content-section-0"
+    },
+    {
+      "provider": "MIT OpenCourseWare",
+      "provider_course_key": "15.501",
+      "title": "Introduction to Financial and Managerial Accounting",
+      "official_url": "https://ocw.mit.edu/courses/15-501-introduction-to-financial-and-managerial-accounting-spring-2004/",
+      "language": "en",
+      "duration_minutes": null,
+      "difficulty": null,
+      "skills": [
+        "Accounting"
+      ],
+      "skill_evidence": "This course studies basic concepts of financial and managerial reporting.",
+      "source_url": "https://ocw.mit.edu/courses/15-501-introduction-to-financial-and-managerial-accounting-spring-2004/"
+    },
+    {
+      "provider": "MIT OpenCourseWare",
+      "provider_course_key": "15.760B",
+      "title": "Introduction to Operations Management",
+      "official_url": "https://ocw.mit.edu/courses/15-760b-introduction-to-operations-management-spring-2004/",
+      "language": "en",
+      "duration_minutes": null,
+      "difficulty": null,
+      "skills": [
+        "Supply Chain Management"
+      ],
+      "skill_evidence": "problems and analysis related to the design, planning, control, and improvement of manufacturing and service operations",
+      "source_url": "https://ocw.mit.edu/courses/15-760b-introduction-to-operations-management-spring-2004/"
+    },
+    {
+      "provider": "MIT OpenCourseWare",
+      "provider_course_key": "15.963",
+      "title": "Management Accounting and Control",
+      "official_url": "https://ocw.mit.edu/courses/15-963-management-accounting-and-control-spring-2007/",
+      "language": "en",
+      "duration_minutes": null,
+      "difficulty": null,
+      "skills": [
+        "Accounting"
+      ],
+      "skill_evidence": "an introduction to the use of accounting information by managers for decision making",
+      "source_url": "https://ocw.mit.edu/courses/15-963-management-accounting-and-control-spring-2007/"
+    },
+    {
+      "provider": "MIT OpenCourseWare",
+      "provider_course_key": "15.772J",
+      "title": "D-Lab: Supply Chains",
+      "official_url": "https://ocw.mit.edu/courses/15-772j-d-lab-supply-chains-fall-2014/",
+      "language": "en",
+      "duration_minutes": null,
+      "difficulty": null,
+      "skills": [
+        "Supply Chain Management"
+      ],
+      "skill_evidence": "This course introduces concepts of supply chain design and operations",
+      "source_url": "https://ocw.mit.edu/courses/15-772j-d-lab-supply-chains-fall-2014/"
+    },
+    {
+      "provider": "MIT OpenCourseWare",
+      "provider_course_key": "18.05",
+      "title": "Introduction to Probability and Statistics",
+      "official_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+      "language": "en",
+      "duration_minutes": null,
+      "difficulty": null,
+      "skills": [
+        "Statistics"
+      ],
+      "skill_evidence": "This course provides an elementary introduction to probability and statistics with applications.",
+      "source_url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
+    },
+    {
+      "provider": "MIT OpenCourseWare",
+      "provider_course_key": "15.390",
+      "title": "New Enterprises",
+      "official_url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/",
+      "language": "en",
+      "duration_minutes": null,
+      "difficulty": null,
+      "skills": [
+        "Entrepreneurship"
+      ],
+      "skill_evidence": "This course covers the process of identifying and quantifying market opportunities",
+      "source_url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/"
+    },
+    {
+      "provider": "MIT OpenCourseWare",
+      "provider_course_key": "15.810",
+      "title": "Marketing Management: Analytics, Frameworks, and Applications",
+      "official_url": "https://ocw.mit.edu/courses/15-810-marketing-management-analytics-frameworks-and-applications-fall-2015/",
+      "language": "en",
+      "duration_minutes": null,
+      "difficulty": null,
+      "skills": [
+        "Marketing"
+      ],
+      "skill_evidence": "This course helps students develop skills in marketing analysis and planning",
+      "source_url": "https://ocw.mit.edu/courses/15-810-marketing-management-analytics-frameworks-and-applications-fall-2015/"
+    },
+    {
+      "provider": "MIT OpenCourseWare",
+      "provider_course_key": "1.040",
+      "title": "Project Management",
+      "official_url": "https://ocw.mit.edu/courses/1-040-project-management-spring-2009/",
+      "language": "en",
+      "duration_minutes": null,
+      "difficulty": null,
+      "skills": [
+        "Project Management",
+        "Construction Management"
+      ],
+      "skill_evidence": "focuses on the management and implementation of construction projects, primarily infrastructure projects | focuses on the management and implementation of construction projects, primarily infrastructure projects",
+      "source_url": "https://ocw.mit.edu/courses/1-040-project-management-spring-2009/"
+    },
+    {
+      "provider": "MIT OpenCourseWare",
+      "provider_course_key": "6.0001",
+      "title": "Introduction to Computer Science and Programming in Python",
+      "official_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/",
+      "language": "en",
+      "duration_minutes": null,
+      "difficulty": null,
+      "skills": [
+        "Python"
+      ],
+      "skill_evidence": "The class uses the Python 3.5 programming language.",
+      "source_url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/"
+    }
+  ]
+}

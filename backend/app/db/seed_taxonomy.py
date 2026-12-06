@@ -20,6 +20,29 @@ CANONICAL_SKILLS = (
     "Tableau",
     "FastAPI",
     "Node.js",
+    # Perluasan katalog 6 Des: skill yang punya kursus di open_catalog.json.
+    "Project Management",
+    "Construction Management",
+    "Business Communication",
+    "Business Writing",
+    "Public Speaking",
+    "Accounting",
+    "Financial Management",
+    "Marketing",
+    "Digital Marketing",
+    "Customer Service",
+    "Sales",
+    "Human Resource Management",
+    "Statistics",
+    "Data Analysis",
+    "Microsoft Word",
+    "Leadership",
+    "Entrepreneurship",
+    "Supply Chain Management",
+    "HTML",
+    "CSS",
+    "Cybersecurity",
+    "English",
 )
 
 # These exact aliases are explicitly identified as review candidates in the H4 task.
@@ -29,10 +52,42 @@ REVIEWED_ALIASES = (
     ("React.js", "React"),
     ("MS Excel", "Microsoft Excel"),
     ("Excel", "Microsoft Excel"),
+    ("MS Word", "Microsoft Word"),
+    ("Cyber Security", "Cybersecurity"),
+    ("Supply Chain", "Supply Chain Management"),
 )
 # Padanan bahasa Indonesia untuk lowongan berbahasa Indonesia (language="id").
-REVIEWED_ALIASES_ID: tuple[tuple[str, str], ...] = ()
-ALIAS_PROVENANCE = "reviewed: FixKarier H4 alias list, 2026-12-05"
+# "analisis data" sengaja tidak dipetakan: kalimat seperti "Python untuk analisis data"
+# akan memuat dua skill sehingga tidak ada yang dipilih.
+REVIEWED_ALIASES_ID = (
+    ("manajemen proyek", "Project Management"),
+    ("manajemen konstruksi", "Construction Management"),
+    ("komunikasi", "Business Communication"),
+    ("komunikasi bisnis", "Business Communication"),
+    ("penulisan bisnis", "Business Writing"),
+    ("berbicara di depan umum", "Public Speaking"),
+    ("presentasi", "Public Speaking"),
+    ("akuntansi", "Accounting"),
+    ("pembukuan", "Accounting"),
+    ("manajemen keuangan", "Financial Management"),
+    ("pemasaran", "Marketing"),
+    ("pemasaran digital", "Digital Marketing"),
+    ("layanan pelanggan", "Customer Service"),
+    ("pelayanan pelanggan", "Customer Service"),
+    ("penjualan", "Sales"),
+    ("manajemen sumber daya manusia", "Human Resource Management"),
+    ("manajemen sdm", "Human Resource Management"),
+    ("hrd", "Human Resource Management"),
+    ("statistik", "Statistics"),
+    ("kepemimpinan", "Leadership"),
+    ("kewirausahaan", "Entrepreneurship"),
+    ("rantai pasok", "Supply Chain Management"),
+    ("manajemen rantai pasok", "Supply Chain Management"),
+    ("keamanan siber", "Cybersecurity"),
+    ("bahasa inggris", "English"),
+    ("berbahasa inggris", "English"),
+)
+ALIAS_PROVENANCE = "reviewed: FixKarier alias list (H4 2026-12-05, perluasan katalog 2026-12-06)"
 
 
 def seed_development_taxonomy(settings: Settings | None = None) -> tuple[int, int]:

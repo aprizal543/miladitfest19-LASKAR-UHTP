@@ -28,7 +28,10 @@ REVIEWED_ALIASES = (
     ("Postgres", "PostgreSQL"),
     ("React.js", "React"),
     ("MS Excel", "Microsoft Excel"),
+    ("Excel", "Microsoft Excel"),
 )
+# Padanan bahasa Indonesia untuk lowongan berbahasa Indonesia (language="id").
+REVIEWED_ALIASES_ID: tuple[tuple[str, str], ...] = ()
 ALIAS_PROVENANCE = "reviewed: FixKarier H4 alias list, 2026-12-05"
 
 
@@ -61,11 +64,14 @@ def seed_development_taxonomy(settings: Settings | None = None) -> tuple[int, in
                     inserted_skills += 1
             db.flush()
 
-            aliases = db.scalars(select(SkillAlias).where(SkillAlias.language == "en")).all()
-            by_alias = {item.alias.casefold(): item for item in aliases}
-            for alias, canonical in REVIEWED_ALIASES:
+            aliases = db.scalars(select(SkillAlias)).all()
+            by_alias = {(item.alias.casefold(), item.language): item for item in aliases}
+            for alias, canonical, language in [
+                *((a, c, "en") for a, c in REVIEWED_ALIASES),
+                *((a, c, "id") for a, c in REVIEWED_ALIASES_ID),
+            ]:
                 target = by_name[canonical.casefold()]
-                existing = by_alias.get(alias.casefold())
+                existing = by_alias.get((alias.casefold(), language))
                 if existing is not None:
                     if existing.skill_id != target.id or existing.verification_status != "verified":
                         raise RuntimeError(
@@ -76,7 +82,7 @@ def seed_development_taxonomy(settings: Settings | None = None) -> tuple[int, in
                     SkillAlias(
                         skill_id=target.id,
                         alias=alias,
-                        language="en",
+                        language=language,
                         provenance=ALIAS_PROVENANCE,
                         verification_status="verified",
                     )

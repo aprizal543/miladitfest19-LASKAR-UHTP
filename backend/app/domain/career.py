@@ -34,6 +34,25 @@ def normalize_skill(
     alias = verified_aliases.get(key)
     if alias is not None and alias[0] in canonical_skills:
         return SkillNormalization(source_text, alias[0], source_text, alias[1])
+    # Label lowongan sering berupa kalimat ("Wajib menguasai Python untuk analisis data").
+    # Cocokkan nama kanonis atau alias terverifikasi sebagai kata utuh; hanya dipakai kalau
+    # tepat satu skill yang ditemukan, supaya kalimat berisi beberapa skill tidak ditebak.
+    # Nama terpanjang dicocokkan dulu lalu dibuang dari teks, supaya "pemasaran digital"
+    # tidak ikut terbaca sebagai "pemasaran".
+    candidates = [
+        *((_key(n), n, None, "contained") for n in canonical_skills),
+        *((k, v[0], k, v[1]) for k, v in verified_aliases.items() if v[0] in canonical_skills),
+    ]
+    found: dict[str, tuple[str | None, str]] = {}
+    text = key
+    for name, canonical, alias_text, provenance in sorted(candidates, key=lambda c: -len(c[0])):
+        pattern = rf"(?<!\w){re.escape(name)}(?!\w)"
+        if re.search(pattern, text):
+            found.setdefault(canonical, (alias_text, provenance))
+            text = re.sub(pattern, " ", text)
+    if len(found) == 1:
+        canonical, (alias_text, provenance) = next(iter(found.items()))
+        return SkillNormalization(source_text, canonical, alias_text, provenance)
     return SkillNormalization(source_text, None, None, None)
 
 
@@ -209,6 +228,14 @@ def build_learning_needs(
             key.startswith("or:") and any(item["status"] == "supported" for item in relevant)
         ):
             continue
+        normalized_members = [
+            normalize_skill(member["text"], canonical_skills or [], aliases or {})
+            for member in members
+        ]
+        # Hanya keterampilan di taksonomi yang bisa dipelajari lewat kursus. Syarat pendidikan,
+        # pengalaman kerja, industri, atau domisili tetap tampil di analisis tahap 4.
+        if not any(item.canonical_name for item in normalized_members):
+            continue
         need_id = uuid5(NAMESPACE_URL, f"fixkarier:{session_id}:{analysis_revision}:{key}")
         status = (
             "uncertain"
@@ -221,10 +248,10 @@ def build_learning_needs(
         )
         normalized_names = []
         alias_notes = []
-        for member in members:
-            normalized = normalize_skill(member["text"], canonical_skills or [], aliases or {})
-            name = normalized.canonical_name or member["text"]
-            if name not in normalized_names:
+        for normalized in normalized_members:
+            # Kartu hanya menampilkan nama skill; teks persyaratan lengkap ada di tahap 4.
+            name = normalized.canonical_name
+            if name and name not in normalized_names:
                 normalized_names.append(name)
             if normalized.alias_used and normalized.canonical_name:
                 alias_notes.append(
@@ -308,7 +335,8 @@ def rank_courses(
         if course["next_check_at"] <= now:
             continue
         price = course.get("access_price_amount")
-        if preferences.get("max_budget") is not None:
+        # Kursus gratis lolos anggaran apa pun, apa pun mata uangnya.
+        if preferences.get("max_budget") is not None and price != 0:
             if price is None or course.get("currency") != preferences.get("currency"):
                 continue
             if price > preferences["max_budget"]:

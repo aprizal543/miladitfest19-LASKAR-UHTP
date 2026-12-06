@@ -261,3 +261,10 @@
 - **Perubahan:** menambahkan `cv-sintetis-kompleks.docx` dengan bagian profil, pendidikan, pengalaman, proyek, keterampilan, organisasi, pelatihan, dan bahasa. Allowlist mode sintetis kini membaca dua nama fixture CV yang ditetapkan eksplisit; dokumen lain tetap ditolak. Semua identitas, kontak, kampus, dan organisasi bersifat fiktif. Tidak ada CV asli atau respons provider yang digunakan.
 - **Pemeriksaan:** parser DOCX menghasilkan 35 blok dan seluruh blok cocok dengan allowlist sintetis; panjang teks 2.652 karakter. Tidak menjalankan inference live atau suite test.
 - **Tahap berikutnya:** restart backend yang berjalan, lalu pengguna dapat mengunggah fixture ini setelah login tersedia; pilih judul target yang diizinkan oleh mode sintetis.
+
+## H6.9 — Aktivasi mode AI sintetis lokal
+
+- **ID:** H6.9; **waktu:** 6 Desember 2026, 09.31 WIB; **modul:** konfigurasi runtime lokal.
+- **Temuan:** unggah CV berulang kali mencapai `PUT /api/v1/sessions/{id}/cv` lalu menerima 503. Auth dan pembuatan sesi berhasil. Root cause adalah `FIXKARIER_LOCAL_SYNTHETIC_AI` kosong, sehingga backend fail-closed dengan `ai_processing_policy_verified=false` sebelum membaca berkas.
+- **Perubahan lokal:** mengaktifkan `FIXKARIER_LOCAL_SYNTHETIC_AI=true` pada `backend/.env` yang diabaikan Git setelah memastikan target `development`, origin loopback, dan key Gemini tersedia. Backend dimulai ulang dan mencatat mode sintetis aktif; `/health` dan auth `/health` merespons 200. Nilai secret tidak dibaca atau dicatat.
+- **Status:** tidak ada request provider pada perbaikan ini. Percobaan ulang dengan fixture yang diizinkan akan mengirim konten sintetis ke Gemini; CV lain tetap ditolak adapter. Login/OAuth penuh dan hasil provider belum diverifikasi pada retry.

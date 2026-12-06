@@ -102,12 +102,10 @@ def _schema(array_name: str, fields: dict[str, dict]) -> dict:
                     "type": "object",
                     "properties": fields,
                     "required": list(fields),
-                    "additionalProperties": False,
                 },
             }
         },
         "required": [array_name],
-        "additionalProperties": False,
     }
 
 

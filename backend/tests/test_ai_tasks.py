@@ -6,6 +6,7 @@ import pytest
 from app.ai.tasks import (
     CV_SCHEMA,
     JOB_SCHEMA,
+    MAP_SCHEMA,
     AIValidationError,
     FactResponse,
     RequirementResponse,
@@ -200,7 +201,7 @@ def test_invalid_json_is_distinct_from_domain_validation():
         asyncio.run(extract_cv(RawAdapter(), CV))
 
 
-def test_provider_schemas_have_explicit_enums_and_closed_objects():
+def test_provider_schemas_have_explicit_enums_without_additional_properties():
     cv_item = CV_SCHEMA["properties"]["facts"]["items"]
     job_item = JOB_SCHEMA["properties"]["requirements"]["items"]
     assert cv_item["properties"]["category"]["enum"] == [
@@ -213,8 +214,9 @@ def test_provider_schemas_have_explicit_enums_and_closed_objects():
     ]
     assert job_item["properties"]["importance"]["enum"] == ["required", "preferred", "unspecified"]
     assert job_item["properties"]["group_logic"]["enum"] == ["NONE", "AND", "OR"]
-    assert cv_item["additionalProperties"] is False
-    assert job_item["additionalProperties"] is False
+    # Gemini responseSchema tidak mengenal additionalProperties; extra field ditolak Pydantic.
+    for schema in (CV_SCHEMA, JOB_SCHEMA, MAP_SCHEMA):
+        assert "additionalProperties" not in json.dumps(schema)
     assert "maxItems" not in CV_SCHEMA["properties"]["facts"]
     assert "maxItems" not in JOB_SCHEMA["properties"]["requirements"]
     assert FactResponse.model_fields["facts"].metadata[0].max_length == 100

@@ -284,17 +284,25 @@ function useLiveAnalysisSession(enabled: boolean): AnalysisSession {
               etag: createdEtag,
             })
           }
-          setSessionId(activeId)
         }
+        const isNewSession = activeId !== sessionId
 
         // Dipanggil panel hanya setelah checkbox persetujuan pemrosesan CV dicentang.
         const formData = new FormData()
         formData.append("consent", "true")
         formData.append("file", file)
-        await mutateSession(activeId, `/api/v1/sessions/${activeId}/cv`, {
-          method: "PUT",
-          body: formData,
-        })
+        try {
+          await mutateSession(activeId, `/api/v1/sessions/${activeId}/cv`, {
+            method: "PUT",
+            body: formData,
+          })
+        } finally {
+          // Backend memberi ETag baru di setiap GET. ID sesi baru disimpan setelah PUT supaya
+          // GET sesi tidak balapan dengan unggahan pertama (dulu selalu 412).
+          if (isNewSession) {
+            setSessionId(activeId)
+          }
+        }
         setCvFileName(file.name)
         setAnalysisStarted(false)
       }),

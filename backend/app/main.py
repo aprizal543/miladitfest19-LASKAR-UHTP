@@ -78,7 +78,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = settings
     app.state.revocation_registry = RevocationRegistry()
-    app.state.analysis_sessions = AnalysisSessionStore()
+    # ponytail: angka besar = praktis tanpa batas selama FIXKARIER_DISABLE_LIMITS.
+    unlimited = 1000 if settings.disable_limits else None
+    app.state.analysis_sessions = AnalysisSessionStore(max_sessions_per_user=unlimited or 3)
     app.state.rate_limiter = InMemoryRateLimiter()
     app.state.ai_processing_policy_verified = False
     app.state.ai_adapter = None
@@ -104,7 +106,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         logging.getLogger(__name__).warning(
             "Mode AI sintetis lokal aktif: hanya fixture sintetis yang diteruskan ke Gemini."
         )
-    app.state.ai_capacity = InferenceCapacity(max_inflight=2)
+    app.state.ai_capacity = InferenceCapacity(max_inflight=unlimited or 2)
+    if settings.disable_limits:
+        logging.getLogger(__name__).warning("Semua rate limit dan batas kapasitas dimatikan.")
     app.state.analysis_tasks = set()
     app.state.catalog_loader = None
     app.state.canonical_skills = None
@@ -172,6 +176,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         RequestBodyLimitMiddleware,
         json_max_bytes=1024 * 1024,
         multipart_max_bytes=10 * 1024 * 1024 + 64 * 1024,
+        max_concurrent_bodies=unlimited or 2,
     )
     app.add_middleware(
         CORSMiddleware,

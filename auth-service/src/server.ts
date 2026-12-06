@@ -24,7 +24,13 @@ export function createAuthApp(
     next();
   });
   const authRateLimiter = new InMemoryRateLimiter();
+  // Masa uji tim: FIXKARIER_DISABLE_LIMITS=true mematikan rate limit auth (semua pengguna di balik proxy satu IP).
+  const limitsDisabled = process.env.FIXKARIER_DISABLE_LIMITS === "true";
   app.use("/api/auth", (request, response, next) => {
+    if (limitsDisabled) {
+      next();
+      return;
+    }
     // Use the socket peer only. X-Forwarded-For is untrusted unless a proxy is configured.
     const peer = request.socket.remoteAddress ?? "unknown";
     const route = request.originalUrl.split("?", 1)[0];

@@ -196,3 +196,15 @@ def test_ai_live_flag_opens_gate_for_all_input_without_guard():
     assert app.state.ai_processing_policy_verified is True
     assert isinstance(app.state.ai_adapter, GeminiAdapter)
     assert app.state.ai_adapter.allow_live is True
+
+
+def test_disable_limits_flag_skips_rate_limits_and_raises_capacity():
+    from types import SimpleNamespace
+
+    from app.core.rate_limit import enforce_user_rate_limit
+
+    app = create_app(Settings(_env_file=None, disable_limits=True))
+    request = SimpleNamespace(app=app)
+    for _ in range(20):
+        enforce_user_rate_limit(request, "user-a", "cv-update", limit=1, window_seconds=3600)
+    assert app.state.ai_capacity.max_inflight == 1000

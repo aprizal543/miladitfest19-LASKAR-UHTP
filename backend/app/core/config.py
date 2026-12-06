@@ -35,6 +35,8 @@ class Settings(BaseSettings):
     local_synthetic_ai: bool = False
     # Gerbang AI dibuka untuk semua CV/lowongan (keputusan Khairul, 6 Des). Data terkirim ke Gemini.
     ai_live: bool = False
+    # Masa uji tim (keputusan Khairul, 6 Des): semua rate limit dan batas kapasitas dimatikan.
+    disable_limits: bool = False
 
     @field_validator("frontend_origin")
     @classmethod

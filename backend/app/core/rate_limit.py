@@ -66,6 +66,8 @@ def enforce_user_rate_limit(
     window_seconds: float,
 ) -> None:
     """Apply a limit to a verified identity; never trust forwarded client IPs."""
+    if request.app.state.settings.disable_limits:
+        return
     limiter: InMemoryRateLimiter = request.app.state.rate_limiter
     retry_after = limiter.check(f"{user_id}:{action}", limit=limit, window_seconds=window_seconds)
     if retry_after is not None:

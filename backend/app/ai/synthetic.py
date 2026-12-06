@@ -7,6 +7,7 @@ from app.ai.gemini import ProviderError
 from app.parsers.documents import parse_cv, parse_job_description
 
 FIXTURES = Path(__file__).parents[2] / "tests" / "fixtures" / "synthetic"
+CV_FIXTURES = ("cv-sintetis.docx", "cv-sintetis-kompleks.docx")
 # Judul posisi diketik bebas di UI dan ikut ke prompt, jadi ikut dibatasi.
 TARGET_TITLES = ("Analis Data Junior", "Junior Data Analyst", "Data Analyst")
 
@@ -17,9 +18,13 @@ def _normalize(value: str) -> str:
 
 def synthetic_allowlist() -> frozenset[str]:
     """Teks blok dari parser yang sama dengan route, supaya identik dengan isi prompt."""
-    cv = FIXTURES / "cv-sintetis.docx"
     jd = (FIXTURES / "jd-sintetis.txt").read_text(encoding="utf-8")
-    blocks = parse_cv(cv.name, cv.read_bytes()).evidence + parse_job_description(jd).evidence
+    cv_blocks = tuple(
+        block
+        for filename in CV_FIXTURES
+        for block in parse_cv(filename, (FIXTURES / filename).read_bytes()).evidence
+    )
+    blocks = cv_blocks + parse_job_description(jd).evidence
     return frozenset(_normalize(block.text) for block in blocks) | frozenset(TARGET_TITLES)
 
 

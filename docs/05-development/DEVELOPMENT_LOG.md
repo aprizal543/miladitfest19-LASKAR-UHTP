@@ -254,3 +254,10 @@
 - **Runtime:** auth-service :3001, backend :8000 (1 worker, mode sintetis), frontend :5173 (`VITE_USE_FIXTURES=false`) berjalan; `/health`, `/api/auth/ok`, dan JWKS (1 key EdDSA Ed25519) 200; keenam endpoint bisnis menolak permintaan tanpa bearer atau dengan bearer palsu (401).
 - **Kendala/release gate:** browser E2E dengan login Google pemilik, katalog Neon development, dan revocation setelah logout belum dijalankan pada checkpoint ini. Kredensial yang sempat terlihat di screenshot perlu dirotasi oleh pemilik akun. `TEST_DATABASE_URL` auth-service belum tersedia. Privacy gate publik tetap tertutup; production dan deployment tidak diakses.
 - **Tahap berikutnya:** browser E2E alur penuh dengan fixture sintetis melalui Chrome pemilik, smoke test Playwright, lalu review Aprizal atas perubahan backend.
+
+## H6.8 — CV sintetis kompleks untuk demo lokal
+
+- **ID:** H6.8; **waktu:** 6 Desember 2026, 09.20 WIB; **modul:** fixture sintetis backend.
+- **Perubahan:** menambahkan `cv-sintetis-kompleks.docx` dengan bagian profil, pendidikan, pengalaman, proyek, keterampilan, organisasi, pelatihan, dan bahasa. Allowlist mode sintetis kini membaca dua nama fixture CV yang ditetapkan eksplisit; dokumen lain tetap ditolak. Semua identitas, kontak, kampus, dan organisasi bersifat fiktif. Tidak ada CV asli atau respons provider yang digunakan.
+- **Pemeriksaan:** parser DOCX menghasilkan 35 blok dan seluruh blok cocok dengan allowlist sintetis; panjang teks 2.652 karakter. Tidak menjalankan inference live atau suite test.
+- **Tahap berikutnya:** restart backend yang berjalan, lalu pengguna dapat mengunggah fixture ini setelah login tersedia; pilih judul target yang diizinkan oleh mode sintetis.

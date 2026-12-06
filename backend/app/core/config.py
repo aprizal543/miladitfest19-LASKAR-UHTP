@@ -33,6 +33,8 @@ class Settings(BaseSettings):
     )
     # Mode uji lokal: Gemini live hanya untuk fixture sintetis (lihat app/ai/synthetic.py).
     local_synthetic_ai: bool = False
+    # Gerbang AI dibuka untuk semua CV/lowongan (keputusan Khairul, 6 Des). Data terkirim ke Gemini.
+    ai_live: bool = False
 
     @field_validator("frontend_origin")
     @classmethod

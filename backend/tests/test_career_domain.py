@@ -76,14 +76,30 @@ def test_absent_evidence_is_not_found_and_or_group_has_one_learning_need():
     ]
     mappings = classify_evidence(requirements, [], {"facts": [], "evidence_blocks": []}, [], {})
     assert all(item["status"] == "not_found" for item in mappings)
-    needs = build_learning_needs("s1", 1, requirements, mappings)
+    skills = ["Power BI", "Tableau"]
+    needs = build_learning_needs("s1", 1, requirements, mappings, skills)
     assert len(needs) == 1
     assert needs[0]["skill_names"] == ["Power BI", "Tableau"]
     assert needs[0]["confirmation_state"] == "pending"
     assert (
         needs[0]["learning_need_id"]
-        == build_learning_needs("s1", 1, requirements, mappings)[0]["learning_need_id"]
+        == build_learning_needs("s1", 1, requirements, mappings, skills)[0]["learning_need_id"]
     )
+
+
+def test_non_skill_requirements_are_not_learning_needs():
+    requirements = [
+        {
+            "requirement_id": "r1",
+            "text": "Pendidikan S1 Teknik Informatika",
+            "importance": "required",
+        },
+        {"requirement_id": "r2", "text": "Pengalaman kerja 2-5 tahun", "importance": "required"},
+        {"requirement_id": "r3", "text": "Menguasai SQL", "importance": "required"},
+    ]
+    mappings = [{"requirement_id": f"r{i}", "status": "not_found"} for i in (1, 2, 3)]
+    needs = build_learning_needs("s1", 1, requirements, mappings, ["SQL"])
+    assert [need["skill_names"] for need in needs] == [["SQL"]]
 
 
 def test_or_group_does_not_create_learning_need_when_one_alternative_is_supported():
@@ -344,3 +360,42 @@ def test_mandatory_course_preferences_reject_unknown_and_mismatched_metadata(
             )
             == []
         )
+
+
+def test_normalization_finds_single_skill_inside_requirement_sentence():
+    skills = ["Python", "SQL", "PostgreSQL", "Microsoft Excel"]
+    aliases = {"excel": ("Microsoft Excel", "reviewed:alias-excel")}
+    assert (
+        normalize_skill("Wajib menguasai Python untuk analisis data.", skills, aliases)
+    ).canonical_name == "Python"
+    assert normalize_skill("Menguasai PostgreSQL", skills, aliases).canonical_name == "PostgreSQL"
+    excel = normalize_skill("Pengalaman dengan Excel", skills, aliases)
+    assert (excel.canonical_name, excel.provenance) == ("Microsoft Excel", "reviewed:alias-excel")
+    # Lebih dari satu skill dalam satu kalimat tidak ditebak.
+    assert normalize_skill("Python atau SQL", skills, aliases).canonical_name is None
+    assert normalize_skill("Sedang tidak bekerja", skills, aliases).canonical_name is None
+
+
+def test_free_course_passes_budget_in_any_currency():
+    now = datetime(2026, 12, 5, tzinfo=UTC)
+    course = {
+        "course_id": "1",
+        "eligible": True,
+        "skill_tags": ["Python"],
+        "metadata_verified_at": now,
+        "next_check_at": now + timedelta(days=1),
+        "access_price_amount": 0.0,
+        "currency": "USD",
+    }
+    needs = [
+        {
+            "requirement_id": "r1",
+            "skill_names": ["Python"],
+            "confirmation_state": "willing_to_learn",
+        }
+    ]
+    reqs = {"r1": {"importance": "required"}}
+    budget = {"max_budget": 1_000_000, "currency": "IDR"}
+    assert rank_courses([course], needs, reqs, budget, now=now)
+    paid = {**course, "access_price_amount": 10.0}
+    assert rank_courses([paid], needs, reqs, budget, now=now) == []

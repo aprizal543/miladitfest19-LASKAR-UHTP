@@ -459,7 +459,7 @@ def test_synthetic_end_to_end_analysis_uses_only_three_approved_tasks():
     app.state.ai_processing_policy_verified = True
     adapter = SyntheticWorkflowAdapter()
     app.state.ai_adapter = adapter
-    app.state.canonical_skills = ["Python"]
+    app.state.canonical_skills = ["Python", "SQL"]
     app.state.catalog_loader = lambda: (
         [
             {

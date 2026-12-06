@@ -4,6 +4,7 @@ import asyncio
 import copy
 import hashlib
 import json
+import logging
 import re
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, replace
@@ -15,6 +16,7 @@ from google.genai import types
 
 from app.core.config import Settings
 
+logger = logging.getLogger(__name__)
 SDK_VERSION = version("google-genai")
 # Hanya nama keyword schema ini yang boleh muncul di provider_reason.
 _SCHEMA_KEYWORDS = frozenset(
@@ -173,6 +175,7 @@ class GeminiAdapter:
                 None,
                 **shape,
             )
+            logger.warning("Gemini gagal: %s", self.last_diagnostic)
             raise ProviderError("timeout") from exc
         except Exception as exc:
             code = _classify(exc)
@@ -189,6 +192,7 @@ class GeminiAdapter:
                 provider_reason=_reason(exc, status),
                 **shape,
             )
+            logger.warning("Gemini gagal: %s", self.last_diagnostic)
             raise ProviderError(code) from exc
         self.last_diagnostic = Diagnostic(
             task,

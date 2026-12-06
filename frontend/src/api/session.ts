@@ -35,6 +35,7 @@ export type AnalysisSession = {
   // Nama file dan isian target hanya disimpan di memori tab ini (tidak ada di API), hilang saat reload.
   target: AnalysisRequest | null
   cvFileName: string | null
+  analysisFailed: boolean
   isPending: boolean
   error: Error | null
   refetch: () => Promise<unknown>
@@ -108,6 +109,7 @@ function useFixtureAnalysisSession(): AnalysisSession {
     session,
     target,
     cvFileName,
+    analysisFailed: false,
     isPending: stepMutation.isPending,
     error: null,
     refetch: async () => undefined,
@@ -147,6 +149,7 @@ function useLiveAnalysisSession(enabled: boolean): AnalysisSession {
   )
   const [target, setTarget] = useState<AnalysisRequest | null>(null)
   const [cvFileName, setCvFileName] = useState<string | null>(null)
+  const [analysisStarted, setAnalysisStarted] = useState(false)
 
   const setSessionId = useCallback((id: string | null) => {
     if (id) {
@@ -155,13 +158,25 @@ function useLiveAnalysisSession(enabled: boolean): AnalysisSession {
       sessionStorage.removeItem(SESSION_KEY)
       setTarget(null)
       setCvFileName(null)
+      setAnalysisStarted(false)
     }
     setSessionIdState(id)
   }, [])
 
   const query = useQuery<SessionSnapshot, Error>({
     queryKey: ["session", sessionId],
-    queryFn: () => fetchSession(sessionId!),
+    queryFn: async () => {
+      const snapshot = await fetchSession(sessionId!)
+      if (snapshot.view.state === "analysis_processing") {
+        setAnalysisStarted(true)
+      } else if (
+        snapshot.view.state === "analysis_ready" ||
+        snapshot.view.state === "recommendations_ready"
+      ) {
+        setAnalysisStarted(false)
+      }
+      return snapshot
+    },
     enabled: enabled && sessionId !== null,
     refetchInterval: (q) =>
       q.state.data?.view.state === "analysis_processing"
@@ -231,10 +246,18 @@ function useLiveAnalysisSession(enabled: boolean): AnalysisSession {
     })
   }
 
+  const session = sessionId ? (query.data?.view ?? null) : null
+  const analysisFailed =
+    analysisStarted &&
+    !query.error &&
+    session?.state === "awaiting_target" &&
+    !session.analysis
+
   return {
-    session: sessionId ? (query.data?.view ?? null) : null,
+    session,
     target,
     cvFileName,
+    analysisFailed,
     isPending: query.isLoading || actionMutation.isPending,
     error: query.error,
     refetch: query.refetch,
@@ -273,13 +296,28 @@ function useLiveAnalysisSession(enabled: boolean): AnalysisSession {
           body: formData,
         })
         setCvFileName(file.name)
+        setAnalysisStarted(false)
       }),
     confirmCv: (body) =>
-      actionMutation.mutateAsync(() => mutateJson("PUT", "cv", body)),
+      actionMutation.mutateAsync(async () => {
+        await mutateJson("PUT", "cv", body)
+        setAnalysisStarted(false)
+      }),
     startAnalysis: (body) =>
       actionMutation.mutateAsync(async () => {
+        setAnalysisStarted(false)
         await mutateJson("POST", "analysis", body)
         setTarget(body)
+        const latest = queryClient.getQueryData<SessionSnapshot>([
+          "session",
+          sessionId,
+        ])
+        if (
+          latest?.view.state !== "analysis_ready" &&
+          latest?.view.state !== "recommendations_ready"
+        ) {
+          setAnalysisStarted(true)
+        }
       }),
     requestRecommendations: (body) =>
       actionMutation.mutateAsync(() =>

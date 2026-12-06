@@ -56,7 +56,8 @@ def _constraints(preferences: dict) -> list[str]:
     result = []
     if preferences.get("max_budget") is not None:
         currency = preferences.get("currency")
-        result.append(f"Anggaran maksimum {preferences['max_budget']} {currency or ''}".strip())
+        amount = f"{preferences['max_budget']:,.0f}".replace(",", ".")
+        result.append(f"Anggaran maksimum {amount} {currency or ''}".strip())
     if preferences.get("language_mandatory"):
         result.append(f"Bahasa wajib: {preferences.get('language') or 'tidak ditentukan'}")
     if preferences.get("duration_mandatory"):

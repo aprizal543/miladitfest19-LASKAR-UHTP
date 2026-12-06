@@ -17,6 +17,8 @@ import { Textarea } from "@/components/ui/textarea"
 import { STAGES } from "@/lib/stages"
 
 const MAX_JOB_DESCRIPTION_LENGTH = 15000
+const ANALYSIS_FAILED_MESSAGE =
+  "Analisis belum berhasil diproses. Periksa kembali posisi dan persyaratan lowongan, lalu coba lagi."
 const JD_PLACEHOLDER = `Contoh:
 - Pendidikan minimal S1 semua jurusan
 - Menguasai SQL dan Microsoft Excel
@@ -26,10 +28,17 @@ const characterCountFormatter = new Intl.NumberFormat("id-ID")
 
 export type TargetPanelProps = {
   hasAnalysis: boolean
+  target: AnalysisRequest | null
+  analysisFailed: boolean
   onSubmit: (body: AnalysisRequest) => Promise<void>
 }
 
-export function TargetPanel({ hasAnalysis, onSubmit }: TargetPanelProps) {
+export function TargetPanel({
+  hasAnalysis,
+  target,
+  analysisFailed,
+  onSubmit,
+}: TargetPanelProps) {
   const stage = STAGES[2]
   const titleId = useId()
   const titleErrorId = useId()
@@ -37,8 +46,10 @@ export function TargetPanel({ hasAnalysis, onSubmit }: TargetPanelProps) {
   const jdDescriptionId = useId()
   const jdErrorId = useId()
 
-  const [targetTitle, setTargetTitle] = useState("")
-  const [jobDescription, setJobDescription] = useState("")
+  const [targetTitle, setTargetTitle] = useState(target?.target_title ?? "")
+  const [jobDescription, setJobDescription] = useState(
+    target?.job_description ?? ""
+  )
   const [touchedTitle, setTouchedTitle] = useState(false)
   const [touchedJd, setTouchedJd] = useState(false)
   const [submitted, setSubmitted] = useState(false)
@@ -139,10 +150,12 @@ export function TargetPanel({ hasAnalysis, onSubmit }: TargetPanelProps) {
           {jdError && <FieldError id={jdErrorId}>{jdError}</FieldError>}
         </Field>
 
-        {mutation.error && (
+        {(mutation.error || analysisFailed) && (
           <Alert variant="destructive">
             <AlertCircle aria-hidden="true" />
-            <AlertDescription>{mutation.error.message}</AlertDescription>
+            <AlertDescription>
+              {mutation.error?.message ?? ANALYSIS_FAILED_MESSAGE}
+            </AlertDescription>
           </Alert>
         )}
 

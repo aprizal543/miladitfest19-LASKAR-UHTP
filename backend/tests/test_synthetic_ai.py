@@ -189,3 +189,10 @@ def test_local_synthetic_mode_runs_fixture_flow_through_real_routes():
             time.sleep(0.02)
         assert view.json()["state"] == "analysis_ready"
         assert transport.calls == 3
+
+
+def test_ai_live_flag_opens_gate_for_all_input_without_guard():
+    app = create_app(Settings(_env_file=None, ai_live=True))
+    assert app.state.ai_processing_policy_verified is True
+    assert isinstance(app.state.ai_adapter, GeminiAdapter)
+    assert app.state.ai_adapter.allow_live is True

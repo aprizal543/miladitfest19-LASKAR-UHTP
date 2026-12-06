@@ -1,13 +1,13 @@
 """Mode AI sintetis lokal: hanya teks fixture sintetis yang boleh diteruskan ke Gemini."""
 
 import json
+import logging
 from pathlib import Path
 
 from app.ai.gemini import ProviderError
 from app.parsers.documents import parse_cv, parse_job_description
 
 FIXTURES = Path(__file__).parents[2] / "tests" / "fixtures" / "synthetic"
-CV_FIXTURES = ("cv-sintetis.docx", "cv-sintetis-kompleks.docx")
 # Judul posisi diketik bebas di UI dan ikut ke prompt, jadi ikut dibatasi.
 TARGET_TITLES = ("Analis Data Junior", "Junior Data Analyst", "Data Analyst")
 
@@ -17,14 +17,17 @@ def _normalize(value: str) -> str:
 
 
 def synthetic_allowlist() -> frozenset[str]:
-    """Teks blok dari parser yang sama dengan route, supaya identik dengan isi prompt."""
-    jd = (FIXTURES / "jd-sintetis.txt").read_text(encoding="utf-8")
-    cv_blocks = tuple(
-        block
-        for filename in CV_FIXTURES
-        for block in parse_cv(filename, (FIXTURES / filename).read_bytes()).evidence
-    )
-    blocks = cv_blocks + parse_job_description(jd).evidence
+    """Teks blok dari parser yang sama dengan route, supaya identik dengan isi prompt.
+
+    Semua .docx/.pdf (CV) dan .txt (lowongan) di FIXTURES ikut, termasuk subfolder lokal/
+    yang diabaikan git untuk CV uji yang tidak boleh masuk repo publik.
+    """
+    blocks = []
+    for path in sorted(FIXTURES.rglob("*")):
+        if path.suffix in {".docx", ".pdf"}:
+            blocks += parse_cv(path.name, path.read_bytes()).evidence
+        elif path.suffix == ".txt":
+            blocks += parse_job_description(path.read_text(encoding="utf-8")).evidence
     return frozenset(_normalize(block.text) for block in blocks) | frozenset(TARGET_TITLES)
 
 
@@ -53,8 +56,15 @@ class SyntheticOnlyAdapter:
             raise ProviderError("synthetic_only") from None
         if title is not None:
             texts.append(title)
-        if not texts or any(
-            not isinstance(text, str) or _normalize(text) not in self.allowlist for text in texts
-        ):
+        rejected = sum(
+            1
+            for text in texts
+            if not isinstance(text, str) or _normalize(text) not in self.allowlist
+        )
+        if not texts or rejected:
+            # Hanya jumlah yang dicatat, bukan isi teks.
+            logging.getLogger(__name__).warning(
+                "synthetic_only (%s): %d dari %d teks di luar allowlist", task, rejected, len(texts)
+            )
             raise ProviderError("synthetic_only")
         return await self.inner.generate(task, prompt, schema)

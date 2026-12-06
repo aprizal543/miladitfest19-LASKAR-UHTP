@@ -176,6 +176,8 @@ export function Analysis() {
       return (
         <TargetPanel
           hasAnalysis={!!session?.analysis}
+          target={analysis.target}
+          analysisFailed={analysis.analysisFailed}
           onSubmit={async (body) => {
             await analysis.startAnalysis(body)
             selectPanel(4)
